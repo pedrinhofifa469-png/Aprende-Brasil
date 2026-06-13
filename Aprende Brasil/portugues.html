@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Português</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Português</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Gramática, Literatura e Redação com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: crase, regência, adjunto, modernismo)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+       
+        const lista160TopicosPortugues = [
+            { t: "Fonética e Fonologia", s: "fonetica-e-fonologia", c: "Fundamental", d: "Estudo dos fonemas, dígrafos, encontros vocálicos e consonantais na estrutura silábica básica das palavras." },
+            { t: "Acentuação Gráfica", s: "regras-de-acentuacao", c: "Fundamental", d: "Regras de classificação de palavras oxítonas, paroxítonas e proparoxítonas e aplicação do Novo Acordo Ortográfico." },
+            { t: "Estrutura e Formação de Palavras", s: "estrutura-e-formacao-de-palavras", v: "", c: "Fundamental", d: "Analisa radicais, prefixos, sufixos e os processos de derivação e composição de novos vocábulos." },
+            { t: "Substantivos e Classificações", s: "substantivo", c: "Fundamental", d: "Estudo da classe de palavras flexíveis que nomeia seres, objetos, lugares, sentimentos e entidades." },
+            { t: "Artigos Definidos e Indefinidos", s: "artigo", c: "Fundamental", d: "Análise da determinação ou indeterminação de substantivos e o impacto do contexto na construção de frases." },
+            { t: "Adjetivos e Locuções Adjetivas", s: "adjetivo", c: "Fundamental", d: "Classe responsável por atribuir qualidades, características e estados aos substantivos nas orações." },
+            { t: "Pronomes Pessoais e Tratamento", s: "pronomes", c: "Fundamental", d: "Estudo dos pronomes retos, oblíquos e formas de tratamento na indicação das pessoas do discurso." },
+            { t: "Numerais e Emprego", s: "numeral", c: "Fundamental", d: "Classificação de termos cardinais, ordinais, multiplicativos e fracionários na quantificação textual." },
+            { t: "Verbos: Modos e Tempos", s: "verbos", c: "Fundamental", d: "Introdução às flexões do modo indicativo, subjuntivo e imperativo e a expressão temporal das ações." },
+            { t: "Advérbios e Modificadores", s: "adverbios", c: "Fundamental", d: "Estudo das circunstâncias de tempo, lugar, modo e intensidade que alteram verbos e adjetivos." },
+            { t: "Preposições e Conectivos", s: "preposicao", c: "Fundamental", d: "Análise das palavras invariáveis que ligam termos estabelecendo relações de dependência sintática." },
+            { t: "Conjunções Coordenativas", s: "conjuncoes-coordenativas", c: "Fundamental", d: "Conectivos estruturais que unem orações independentes trazendo ideias aditivas, adversativas ou conclusivas." },
+            { t: "Interjeições e Expressões", s: "interjeicao", c: "Fundamental", d: "Palavras invariáveis que exprimem emoções, sentimentos e apelos diretos no fluxo de comunicação." },
+            { t: "Frase, Oração e Período", s: "frase-oracao-e-periodo", c: "Fundamental", d: "Definições básicas dos enunciados linguísticos e a distinção entre períodos simples e compostos." },
+            { t: "Sujeito e Tipos de Sujeito", s: "sujeito", c: "Fundamental", d: "Identificação do termo essencial da oração que realiza ou sofre a ação e suas variações lógicas." },
+            { t: "Predicado e Classificações", s: "predicado", c: "Fundamental", d: "Estudo do que se declara sobre o sujeito, dividindo-se em predicado verbal, nominal e verbo-nominal." },
+            { t: "Transitividade Verbal", s: "transitividade-verbal", c: "Fundamental", d: "Análise de verbos intransitivos, transitivos diretos e indiretos e a necessidade de complementação." },
+            { t: "Objetos Direto e Indireto", s: "objeto-direto-e-indireto", c: "Fundamental", d: "Estudo dos complementos verbais integrantes que preenchem o sentido de verbos transitivos." },
+            { t: "Adjunto Adnominal", s: "adjunto-adnominal", c: "Fundamental", d: "Termo acessório que determina, qualifica ou restringe o sentido de um substantivo na oração." },
+            { t: "Adjunto Adverbial", s: "adjunto-adverbial", c: "Fundamental", d: "Identificação dos termos que trazem circunstâncias de tempo, modo ou causa para o núcleo verbal." },
+            { t: "Aposto e Vocativo", s: "aposto-e-vocativo", c: "Fundamental", d: "Distinção entre o termo que explica ou resume outro (aposto) e o termo de chamamento direto (vocativo)." },
+            { t: "Sinais de Pontuação: Vírgula", s: "uso-da-virgula", c: "Fundamental", d: "Regras essenciais de pausa, deslocamento de termos e isolamento de elementos com a vírgula." },
+            { t: "Pontuação: Dois-pontos e Travessão", s: "ponto-e-virgula-dois-pontos-e-ponto-final", c: "Fundamental", d: "Uso de marcas gráficas estruturais para inserção de diálogos, citações e enumerações textuais." },
+            { t: "Ortografia: Uso do X e CH", s: "uso-de-x-e-ch", c: "Fundamental", d: "Padrões e regras fonéticas e etimológicas para a grafia correta de palavras com sons semelhantes." },
+            { t: "Ortografia: Uso do S, Z e Ç", s: "uso-de-s-z-ou-c-ss-and-c", c: "Fundamental", d: "Diretrizes ortográficas para evitar confusões na escrita de vocábulos com fonemas idênticos." },
+            { t: "Uso do Porquê", s: "uso-dos-porques", c: "Fundamental", d: "Estudo prático das quatro formas de escrita dos porquês em perguntas, respostas e substantivações." },
+            { t: "Sinonímia e Antonímia", s: "sinonimos-e-antonimos", c: "Fundamental", d: "Relações semânticas de semelhança (sinônimos) e oposição (antônimos) no vocabulário." },
+            { t: "Homonímia e Paronímia", s: "homonimos-e-paronimos", c: "Fundamental", d: "Diferenciação de palavras com som/grafia iguais mas sentidos diferentes ou termos parecidos." },
+            { t: "Denotação e Conotação", s: "denotacao-e-conotacao", c: "Fundamental", d: "Estudo do sentido literal e real das palavras em oposição ao sentido figurado e poético." },
+            { t: "Figuras de Linguagem: Metáfora", s: "metamorfose-figura-de-linguagem", c: "Fundamental", d: "Análise das comparações implícitas e construções metafóricas na expressividade do texto." },
+            { t: "Gêneros Textuais: Narrativo", s: "generos-textuais", c: "Fundamental", d: "Estrutura de crônicas, contos e romances baseados em narrador, tempo, espaço e enredo." },
+            { t: "Gêneros Textuais: Poético", s: "genero-lirico", c: "Fundamental", d: "Estudo de poemas, rimas, métricas e estrofes na construção do lirismo literário de base." },
+            { t: "Variabilidade Linguística", s: "variacao-linguistica", c: "Fundamental", d: "Introdução às variações regionais, históricas e sociais na comunicação oral e escrita." },
+            { t: "Coesão Textual Básica", s: "coesao-textual", c: "Fundamental", d: "Mecanismos práticos de repetição, substituição e uso de pronomes para conectar ideias." },
+            { t: "Coerência e Sentido", s: "coerencia-textual", c: "Fundamental", d: "Princípios lógicos de não contradição que garantem a unidade de sentido de uma produção escrita." },
+            { t: "Tipos de Discurso: Direto e Indireto", s: "tipos-de-discurso", c: "Fundamental", d: "Análise da reprodução da fala das personagens pelo narrador de forma direta ou parafraseada." },
+            { t: "Abreviaturas e Siglas", s: "abreviacao-abreviatura-e-sigla", c: "Fundamental", d: "Regras de redução vocabular e padronização gráfica de siglas e acrônimos corporativos." },
+            { t: "Vozes Verbais: Ativa e Passiva", s: "vozes-verbais", c: "Fundamental", d: "Estudo do papel do sujeito como agente ou paciente da ação expressa pelo núcleo verbal." },
+            { t: "Substantivação de Palavras", s: "substantivacao", c: "Fundamental", d: "Processo em que termos de outras classes gramaticais passam a operar como substantivos." },
+            { t: "Análise de Textos Jornalísticos", s: "texto-jornalistico", c: "Fundamental", d: "Leitura crítica de notícias, reportagens e lides identificando fatos e opiniões básicas." },
+
+          
+            { t: "Período Composto por Coordenação", s: "periodo-composto-por-coordenacao", c: "Ensino Médio", d: "Classificação profunda de orações coordenadas sindéticas e assindéticas e seus valores semânticos." },
+            { t: "Orações Subordinadas Substantivas", s: "oracoes-subordinadas-substantivas", c: "Ensino Médio", d: "Análise de orações que desempenham papel de sujeito, objeto ou predicativo da oração principal." },
+            { t: "Orações Subordinadas Adjetivas", s: "oracoes-subordinadas-adjetivas", c: "Ensino Médio", d: "Uso de pronomes relativos para introduzir trechos explicativos ou restritivos na estrutura." },
+            { t: "Orações Subordinadas Adverbiais", s: "oracoes-subordinadas-adverbiais", c: "Ensino Médio", d: "Classificação das orações condicionais, causais, consecutivas, temporais e concessivas avançadas." },
+            { t: "Concordância Nominal Avançada", s: "concordancia-nominal", c: "Ensino Médio", d: "Regras complexas de harmonização entre adjetivos, numerais e múltiplos substantivos da frase." },
+            { t: "Concordância Verbal Complexa", s: "concordancia-verbal", c: "Ensino Médio", d: "Ajuste do verbo com sujeitos compostos, coletivos, pronomes quem/que e expressões partitivas." },
+            { t: "Regência Nominal", s: "regencia-nominal", c: "Ensino Médio", d: "Estudo da relação de subordinação entre nomes (substantivos, adjetivos) e suas preposições obrigatórias." },
+            { t: "Regência Verbal", s: "regencia-verbal", c: "Ensino Médio", d: "Análise de verbos que mudam de sentido de acordo com a presença ou ausência de preposição." },
+            { t: "Crase e Condições de Ocorrência", s: "uso-da-crase", c: "Ensino Médio", d: "Estudo da fusão da preposição A com o artigo definido feminino A e pronomes demonstrativos." },
+            { t: "Colocação Pronominal: Próclise", s: "colocacao-pronominal", c: "Ensino Médio", d: "Regras de atração do pronome oblíquo átono para antes do verbo motivadas por palavras negativas." },
+            { t: "Colocação Pronominal: Ênclise e Mesóclise", s: "colocacao-pronominal", c: "Ensino Médio", d: "Emprego do pronome após o verbo ou intercalado no meio da estrutura em tempos do futuro." },
+            { t: "Funções da Palavra SE", s: "funcoes-da-palavra-se", c: "Ensino Médio", d: "Diferenciação do SE como partícula apassivadora, índice de indeterminação do sujeito ou conjunção." },
+            { t: "Funções da Palavra QUE", s: "funcoes-da-palavra-que", c: "Ensino Médio", d: "Análise sintática do QUE operando como pronome relativo, conjunção integrante ou advérbio." },
+            { t: "Figuras de Pensamento", s: "figuras-de-pensamento", c: "Ensino Médio", d: "Estudo de ironias, hipérboles, eufemismos, antíteses e paradoxos na expressividade literária." },
+            { t: "Figuras de Sintaxe ou Construção", s: "figuras-de-sintaxe", c: "Ensino Médio", d: "Análise de elipses, zeugmas, polissíndetos, assíndetos e inversões na estrutura das frases." },
+            { t: "Conceito de Literatura e Estilo", s: "o-que-e-literatura", c: "Ensino Médio", d: "A função estética da linguagem, os níveis de leitura de poemas e a evolução dos estilos de época." },
+            { t: "Trovadorismo e Cantigas", s: "trovadorismo", c: "Ensino Médio", d: "As primeiras produções poéticas medievais portuguesas divididas em cantigas de amor, amigo e escárnio." },
+            { t: "Humanismo e Teatro de Gil Vicente", s: "humanismo", c: "Ensino Médio", d: "A transição cultural para o Renascimento, a prosa historiográfica e as farsa satíricas vicentinas." },
+            { t: "Classicismo e Camões", s: "classicismo", c: "Ensino Médio", d: "A estética da simetria racional, os sonetos de medida nova e a epopeia nava d'Os Lusíadas." },
+            { t: "Quinhentismo no Brasil", s: "quinhentismo", c: "Ensino Médio", d: "A literatura de informação dos cronistas viajantes e as produções catequéticas do Padre Anchieta." },
+            { t: "Barroco: Gregório de Matos", s: "barroco", c: "Ensino Médio", d: "O dualismo entre sagrado e profano, a poesia satírica baiana e os conceitos de cultismo e conceptismo." },
+            { t: "Arcadismo e Poesia Buclólica", s: "arcadismo", c: "Ensino Médio", d: "O retorno à simplicidade pastoral e a produção dos poetas inconfidentes mineiros." },
+            { t: "Romantismo: Primeira Geração", s: "romantismo", c: "Ensino Médio", d: "O nacionalismo ufanista, o indianismo como herói idealizado e a exaltação da natureza pátria." },
+            { t: "Romantismo: Segunda Geração", s: "romantismo-segunda-geracao", c: "Ensino Médio", d: "O mal do século, o ultrarromantismo de Álvares de Azevedo marcado pelo egocentrismo e tédio." },
+            { t: "Romantismo: Terceira Geração", s: "romantismo", c: "Ensino Médio", d: "A poesia condoreira de Castro Alves engajada na luta abolicionista e nas causas sociais." },
+            { t: "Realismo e Machado de Assis", s: "realismo", c: "Ensino Médio", d: "A análise psicológica profunda, a ironia fina machadiana e a crítica à hipocrisia burguesa." },
+            { t: "Naturalismo e Aluísio Azevedo", s: "naturalismo", c: "Ensino Médio", d: "O determinismo biológico e social na descrição de comportamentos coletivos em O Cortiço." },
+            { t: "Parnasianismo e a Arte pela Arte", s: "parnasianismo", c: "Ensino Médio", d: "A busca pela perfeição formal da rima, métricas rígidas e descrição de objetos preciosos." },
+            { t: "Simbolismo e o Subconsciente", s: "simbolismo", c: "Ensino Médio", d: "A poesia mística de Cruz e Sousa marcada pela sinestesia, musicalidade e obsessão pela cor branca." },
+            { t: "Pré-Modernismo: Lima Barreto", s: "pre-modernismo", c: "Ensino Médio", d: "A literatura de transição, as denúncias sociais dos subúrbios e os sertões de Euclides da Cunha." },
+            { t: "Semana de Arte Moderna de 1922", s: "semana-de-arte-moderna", c: "Ensino Médio", d: "A ruptura estética no Teatro Municipal de SP e a busca por uma identidade artística brasileira." },
+            { t: "Modernismo: Primeira Geração", s: "modernismo-no-brasil-primeira-geracao", c: "Ensino Médio", d: "O espírito destruidor e inovador de Oswald de Andrade e Mário de Andrade e os manifestos antropofágicos." },
+            { t: "Modernismo: Segunda Geração (Prosa)", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "O romance regionalista nordestino de 1930 com Graciliano Ramos, Jorge Amado e Rachel de Queiroz." },
+            { t: "Modernismo: Segunda Geração (Poesia)", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "A maturidade poética de Carlos Drummond de Andrade, Vinicius de Moraes e Cecília Meireles." },
+            { t: "Modernismo: Terceira Geração de 1945", s: "modernismo-no-brasil-terceira-geracao", c: "Ensino Médio", d: "O experimentalismo linguístico de Guimarães Rosa e o mergulho intimista introspectivo de Clarice Lispector." },
+            { t: "Poesia Concreta e Vanguardas", s: "concretismo", c: "Ensino Médio", d: "A quebra da estrutura linear do verso explorando o espaço visual e gráfico da palavra na folha." },
+            { t: "Literatura Contemporânea Brasileira", s: "literatura-contemporanea", c: "Ensino Médio", d: "As tendências atuais da escrita urbana, crônicas marginais e representações de minorias sociais." },
+            { t: "Vozes Narrativas e Foco Narrativo", s: "foco-narrativo", c: "Ensino Médio", d: "Estudo analítico do narrador em primeira pessoa (personagem) ou terceira pessoa (observador/onisciente)." },
+            { t: "Ambiguidade e Polissemia", s: "ambiguidade", c: "Ensino Médio", d: "Diferenciação entre o erro de construção frasal (ambiguidade) e a multiplicidade legítima de sentidos." },
+            { t: "Intertextualidade e Diálogo Textual", s: "intertextualidade", c: "Ensino Médio", d: "Análise das relações de paráfrase, paródia e citação explícita ou implícita entre obras e autores." },
+
+        
+            { t: "Funções da Linguagem: Referencial", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "Foco na informação objetiva, uso de terceira pessoa e linguagem denotativa em notícias e artigos." },
+            { t: "Função Apelativa ou Conativa", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "Foco no receptor através de verbos no imperativo e vocativos em textos publicitários e discursos." },
+            { t: "Função Emotiva ou Expressiva", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "Foco no emissor, marcada pelo subjetivismo, uso de primeira pessoa e pontos de exclamação em diários." },
+            { t: "Função Poética e Estética", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "Foco na mensagem, explorando a sonoridade, ritmo, figuras de linguagem e arranjos visuais." },
+            { t: "Função Fática e Canal", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "Foco no canal de comunicação com o objetivo de testar, iniciar, prolongar ou interromper o contato." },
+            { t: "Função Metalinguística", s: "funcoes-da-linguagem", c: "Matriz ENEM", d: "O código explicando o próprio código: o poema falando sobre o ato de escrever ou o filme sobre o cinema." },
+            { t: "Variação Linguística Diatópica", s: "variacao-linguistica", c: "Matriz ENEM", d: "Diferenças regionais de vocabulário e pronúncia exploradas em sotaques e regionalismos nacionais." },
+            { t: "Variação Linguística Diastrásica", s: "variacao-linguistica", c: "Matriz ENEM", d: "Variações ligadas a grupos sociais, idade, gênero e gírias de comunidades específicas." },
+            { t: "Variação Linguística Diafásica", s: "variacao-linguistica", c: "Matriz ENEM", d: "Mudança de registro de acordo com a situação de comunicação: linguagem formal vs. informal." },
+            { t: "Estratégias de Argumentação", s: "argumentacao", c: "Matriz ENEM", d: "Uso de dados estatísticos, argumentos de autoridade e exemplificações para sustentar teses." },
+            { t: "Progressão Temática e Articulação", s: "coesao-textual", c: "Matriz ENEM", d: "Mecanismos de avanço do texto garantindo a inserção contínua de novas informações sobre o tema." },
+            { t: "Efeitos de Ironia e Humor no ENEM", s: "ironia", c: "Matriz ENEM", d: "Leitura crítica de charges, tirinhas e cartuns identificando críticas sociais implícitas." },
+            { t: "Linguagem Mista e Multimodal", s: "texto-multimodal", c: "Matriz ENEM", d: "Análise da integração entre textos verbais (palavras) e não verbais (imagens, cores) em anúncios." },
+            { t: "Estratégias de Coesão Referencial", s: "coesao-textual", c: "Matriz ENEM", d: "Uso de pronomes, sinônimos e elipses para retomar termos anteriores evitando repetições exaustivas." },
+            { t: "Estratégias de Coesão Sequencial", s: "coesao-textual", c: "Matriz ENEM", d: "Uso de operadores argumentativos e conjunções para encadear parágrafos e ideias lógicas." },
+            { t: "Intencionalidade Discursiva", s: "texto", c: "Matriz ENEM", d: "Análise do objetivo implícito do autor por trás das escolhas lexicais e adjetivações do texto." },
+            { t: "Efeitos de Sentido das Aspas", s: "sinais-de-pontuacao", c: "Matriz ENEM", d: "Uso de aspas para marcar citações diretas, ironias, neologismos ou estrangeirismos no fluxo." },
+            { t: "Efeitos de Sentido do Ponto de Exclamação", s: "sinais-de-pontuacao", c: "Matriz ENEM", d: "Análise de pontuações que trazem estados emocionais como surpresa, ordem ou indignação." },
+            { t: "Gêneros Digitais: Memes e Posts", s: "generos-textuais", c: "Matriz ENEM", d: "Leitura analítica de produções das redes sociais, sua velocidade, hibridismo e alcance de público." },
+            { t: "Patrimônio Linguístico e Identidade", s: "variacao-linguistica", c: "Matriz ENEM", d: "Valorização das línguas indígenas, dialetos africanos e fala popular na construção da cultura nacional." },
+            { t: "Competência 1 da Redação ENEM", s: "redacao-do-enem", c: "Matriz ENEM", d: "Domínio técnico da modalidade escrita formal da Língua Portuguesa e desvios gramaticais." },
+            { t: "Competência 2 da Redação ENEM", s: "redacao-do-enem", c: "Matriz ENEM", d: "Compreensão do tema, aplicação de áreas do conhecimento e estrutura do texto dissertativo-argumentativo." },
+            { t: "Competência 3 da Redação ENEM", s: "redacao-do-enem", c: "Matriz ENEM", d: "Selecionar, relacionar, organizar e interpretar informações e dados em defesa de um ponto de vista." },
+            { t: "Competência 4 da Redação ENEM", s: "redacao-do-enem", c: "Matriz ENEM", d: "Demonstração de conhecimento dos mecanismos linguísticos necessários para a construção da argumentação." },
+            { t: "Competência 5 da Redação ENEM", s: "redacao-do-enem", c: "Matriz ENEM", d: "Elaboração de proposta de intervenção para o problema abordado respeitando os direitos humanos." },
+            { t: "Estrutura do Parágrafo de Introdução", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Técnicas de contextualização do tema (histórica, literária, midiática) e apresentação da tese." },
+            { t: "Desenvolvimento e Projeto de Texto", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Uso do tópico frasal, aprofundamento produtivo do repertório e fechamento crítico dos argumentos." },
+            { t: "Os 5 Elementos da Proposta de Intervenção", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Detalhamento obrigatório do Agente, Ação, Meio/Modo, Efeito e o detalhamento de um deles." },
+            { t: "Uso Produtivo do Repertório Legitimado", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Injeção de conceitos de filosofia, sociologia ou história conectados de forma direta ao problema." },
+            { t: "Operadores Argumentativos Interparágrafos", s: "coesao-textual", c: "Matriz ENEM", d: "Conectivos obrigatórios para iniciar os parágrafos de desenvolvimento e conclusão do texto." },
+            { t: "Paráfrase e Paródia no ENEM", s: "paraphrase-e-parodia", c: "Matriz ENEM", d: "Diferenciação entre reescrever um texto mantendo o sentido original ou subverter com teor humorístico." },
+            { t: "Análise de Campanhas Comunitárias", s: "texto-publicitario", c: "Matriz ENEM", d: "Leitura de cartazes governamentais de conscientização sobre saúde, trânsito ou meio ambiente." },
+            { t: "Linguagem e Inclusão Social", s: "variacao-linguistica", c: "Matriz ENEM", d: "Crítica ao preconceito linguístico que marginaliza falantes de variantes não padronizadas." },
+            { t: "Literatura da Era Vargas: Modernismo", s: "modernismo-no-brasil-segunda-geracao", c: "Matriz ENEM", d: "O engajamento social dos romances regionalistas na denúncia da seca e da exploração do trabalhador." },
+            { t: "A Estética do Oprimido na Literatura", s: "literatura-contemporanea", c: "Matriz ENEM", d: "Análise de obras contemporâneas que retratam a vida nas periferias e o cotidiano de classes operárias." },
+            { t: "Linguagem Não Verbal das Artes Visuais", s: "artes-visuais", c: "Matriz ENEM", d: "Interpretação de pinturas, esculturas e grafites urbanos correlacionando-os ao contexto de produção." },
+            { t: "Gêneros Textuais Administrativos", s: "generos-textuais", c: "Matriz ENEM", d: "Análise da estrutura de cartas abertas, manifestos e petições públicas na cidadania ativa." },
+            { t: "Polifonia Estrutural nos Textos", s: "texto", c: "Matriz ENEM", d: "A presença de múltiplas vozes, discursos e pontos de vista dialogando dentro de uma mesma obra." },
+            { t: "Textos de Divulgação Científica", s: "texto-cientifico", c: "Matriz ENEM", d: "Análise da tradução de conceitos acadêmicos complexos para uma linguagem acessível ao público geral." },
+            { t: "Estratégias de Persuasão Publicitária", s: "texto-publicitario", c: "Matriz ENEM", d: "Uso de gatilhos emocionais, cores e promessas de valor para induzir comportamentos de consumo." },
+
+    
+            { t: "Tipologia Textual: Dissertativo", s: "tipos-de-textos", c: "Concursos Públicos", d: "Estrutura lógica rígida baseada em premissas e conclusões para defesa técnica de teses." },
+            { t: "Tipologia Textual: Descritivo e Injunção", s: "tipos-de-textos", c: "Concursos Públicos", d: "Identificação de passagens focadas em retratar cenários ou emitir ordens e instruções imperativas." },
+            { t: "Significação das Palavras: Polissemia", s: "polissemia", c: "Concursos Públicos", d: "Análise de termos que assumem múltiplos sentidos dependendo estritamente do contexto sintático." },
+            { t: "Sentido Próprio e Figurado", s: "denotacao-e-conotacao", c: "Concursos Públicos", d: "Questões de bancas exigindo a marcação de trechos puramente denotativos ou conotativos." },
+            { t: "Ortografia Oficial e Hífen", s: "uso-do-hifen", c: "Concursos Públicos", d: "Regras minuciosas de emprego do hífen com prefixos terminados em vogais ou consoantes idênticas." },
+            { t: "Acentuação de Vocábulos Oxítonos", s: "regras-de-acentuacao", c: "Concursos Públicos", d: "Cobrança detalhada de justificativas de acentuação de oxítonas e monossílabos tónicos pelas bancas." },
+            { t: "Acentuação de Paroxítonas e Proparoxítonas", s: "regras-de-acentuacao", c: "Concursos Públicos", d: "Regras específicas de terminação de paroxítonas e o princípio de que todas as proparoxítonas são acentuadas." },
+            { t: "Emprego do Sinal Indicativo de Crase", s: "uso-da-crase", c: "Concursos Públicos", d: "Casos obrigatórios, proibidos e facultativos de crase diante de nomes de lugares ou pronomes possessivos." },
+            { t: "Regência Verbal: Verbo Assistir e Visar", s: "regencia-verbal", c: "Concursos Públicos", d: "Cobrança clássica de concursos sobre verbos que mudam de sentido e regência preposicional." },
+            { t: "Regência Verbal: Verbo Aspirar e Responder", s: "regencia-verbal", c: "Concursos Públicos", d: "Análise da sintaxe padrão e preposições corretas exigidas por verbos de alta incidência em certames." },
+            { t: "Concordância Verbal: Verbo Haver e Fazer", s: "concordancia-verbal", c: "Concursos Públicos", d: "Regras de impessoalidade de verbos que indicam tempo decorrido ou existência, permanecendo no singular." },
+            { t: "Concordância com Partícula SE", s: "concordancia-verbal", c: "Concursos Públicos", d: "Ajuste verbal determinado pela presença de partícula apassivadora (plural) ou índice de indeterminação (singular)." },
+            { t: "Concordância Nominal: Expressão É Proibido", s: "concordancia-nominal", c: "Concursos Públicos", d: "Flexão de adjetivos de acordo com a presença ou ausência de artigo determinante anterior." },
+            { t: "Colocação Pronominal Próclise Obrigatória", s: "colocacao-pronominal", c: "Concursos Públicos", d: "Mapeamento rigoroso dos fatores de atração pronominal como advérbios e pronomes relativos." },
+            { t: "Colocação Pronominal com Locuções Verbais", s: "colocacao-pronominal", c: "Concursos Públicos", d: "Regras de posicionamento dos pronomes oblíquos junto a verbos auxiliares e principais no infinitivo ou gerúndio." },
+            { t: "Sintaxe do Período: Coordenação Assindética", s: "periodo-composto-por-coordenacao", c: "Concursos Públicos", d: "Orações unidas apenas por pausas de pontuação sem a presença de conectivos explícitos." },
+            { t: "Orações Coordenadas Adversativas", s: "conjuncoes-coordenativas", c: "Concursos Públicos", d: "Oposição e quebra de expectativa trazida por conectivos como mas, porém, contudo e todavia." },
+            { t: "Orações Coordenadas Concessivas", s: "oracoes-subordinadas-adverbiais", c: "Concursos Públicos", d: "Conectivos de oposição atenuada como embora, ainda que e apesar de, de altíssima incidência em RLM/Português." },
+            { t: "Orações Subordinadas Substantivas Objetivas", s: "oracoes-subordinadas-substantivas", c: "Concursos Públicos", d: "Análise sintática do trecho que opera como objeto direto do verbo da oração principal." },
+            { t: "Orações Reduzidas de Infinitivo e Gerúndio", s: "oracoes-reduzidas", c: "Concursos Públicos", d: "Identificação e desenvolvimento de orações subordinadas apresentadas sem conectivos explícitos nas formas nominais." },
+            { t: "Funções Sintáticas do Pronome Relativo", s: "pronomes-relativos", c: "Concursos Públicos", d: "Análise do papel do pronome relativo operando como sujeito, objeto ou adjunto dentro da oração subordinada." },
+            { t: "Agente da Passiva estrutural", s: "vozes-verbais", c: "Concursos Públicos", d: "Identificação do termo que realiza a ação de forma explícita em frases estruturadas na voz passiva analítica." },
+            { t: "Complemento Nominal vs Adjunto Adnominal", s: "complemento-nominal", c: "Concursos Públicos", d: "Diferenciação sutil baseada na natureza paciente (complemento) ou agente (adjunto) de termos preposicionados." },
+            { t: "Predicativo do Objeto", s: "predicado", c: "Concursos Públicos", d: "Termo que atribui uma característica ou estado momentâneo ao objeto direto ou indireto da oração." },
+            { t: "Uso dos Sinais de Pontuação: Ponto e vírgula", s: "ponto-e-virgula-dois-pontos-e-ponto-final", c: "Concursos Públicos", d: "Regras de separação de itens de enumeração complexa ou trechos que já possuem vírgulas internas." },
+            { t: "Pontuação do Adjunto Adverbial Deslocado", s: "uso-da-virgula", c: "Concursos Públicos", d: "Obrigatoriedade ou facultatividade da vírgula de acordo com a extensão da locução adverbial antecipada." },
+            { t: "Crase Facultativa", s: "uso-da-crase", c: "Concursos Públicos", d: "Mapeamento das três condições clássicas onde o acento grave é opcional (nomes femininos, até a, possessivos)." },
+            { t: "Crase Diante de Pronomes", s: "uso-da-crase", c: "Concursos Públicos", d: "Casos de proibição do acento grave diante da maioria dos pronomes pessoais e demonstrativos." },
+            { t: "Verbos Irregulares: Verbo Ter e Vir", s: "verbos", c: "Concursos Públicos", d: "Uso do acento circunflexo diferencial para marcar a terceira pessoa do plural do presente do indicativo." },
+            { t: "Verbos Defectivos e Conjugação", s: "verbos-defectivos", c: "Concursos Públicos", d: "Estudo de verbos que não possuem conjugação completa em determinados modos ou pessoas gramaticais." },
+            { t: "Valor Semântico das Conjunções Condicionais", s: "oracoes-subordinadas-adverbiais", c: "Concursos Públicos", d: "Identificação de hipóteses e requisitos estruturais trazidos por conectivos como caso, contanto que e se." },
+            { t: "Conjunções Consecutivas e Efeito", s: "oracoes-subordinadas-adverbiais", c: "Concursos Públicos", d: "Operadores lógicos que traduzem a consequência de uma ação anterior, como a estrutura de tal... que." },
+            { t: "Coesão por Anáfora e Catáfora", s: "coesao-textual", c: "Concursos Públicos", d: "Retomada de termos já citados (anáfora) ou antecipação de novos elementos textuais (catáfora) por pronomes." },
+            { t: "Vícios de Linguagem: Pleonasmo e Cacófato", s: "vicios-de-linguagem", c: "Concursos Públicos", d: "Identificação de repetições desnecessárias redundantes ou sons desagradáveis gerados pela junção de palavras." },
+            { t: "Ambiguidades de Construção Sintática", s: "ambiguidade", c: "Concursos Públicos", d: "Erros de posicionamento de pronomes possessivos ou adjuntos que geram duplo sentido interpretativo." },
+            { t: "Reescrita de Frases com Manutenção de Sentido", s: "texto", c: "Concursos Públicos", d: "Questões complexas exigindo a troca de estruturas verbais e conectivos preservando a correção gramatical." },
+            { t: "Paráfrases em Textos Jurídicos", s: "texto", c: "Concursos Públicos", d: "Interpretação e tradução de termos formais de leis e editais para uma linguagem direta sem perda de valor." },
+            { t: "Identificação da Ideia Central de Parágrafos", s: "texto", c: "Concursos Públicos", d: "Técnicas de leitura analítica para isolar o tópico principal eliminando trechos puramente secundários." },
+            { t: "Pressupostos e Subentendidos", s: "texto", c: "Concursos Públicos", d: "Diferenciação crítica entre dados textuais explícitos (pressupostos) e conclusões lógicas implícitas (subentendidos)." },
+            { t: "Voz Passiva Pragmática ou Sintética", s: "vozes-verbais", c: "Concursos Públicos", d: "Estruturação de orações pacíficas compactadas com o uso do pronome se e núcleo verbal na terceira pessoa." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosPortugues[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} A compreensão técnica deste tema aprimora a competência comunicativa, o projeto de texto e a precisão interpretativa essencial para gabaritar exames oficiais.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Português " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+  
+        function gerarQuestaoDinamicaLinguagens(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Determinação do valor estrutural correto baseado nas normas cultas gramaticais.", correto: true },
+                { texto: "Inadequação sintática por quebra de coesão sequencial e elipse.", correto: false },
+                { texto: "Vício de linguagem caracterizado por redundância estilística.", correto: false },
+                { texto: "Desvio semântico gerado por erro crasso de regência preposicional.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Analisando de forma analítica e crítica as regras e os preceitos teóricos sobre o tema de ${tema}, assinale a alternativa correta de interpretação:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">📖 Abrir Artigo Completo</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleQuizVisibilidade(idCard) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            painel.style.display = painel.style.display === "block" ? "none" : "block";
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 SIMULADO FINALIZADO!";
+                perguntaTxt.innerText = `Parabéns! Você concluiu as 20 questões sobre ${progresso.tema}. Aproveitamento final: ${progresso.acertos} acertos.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaLinguagens(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

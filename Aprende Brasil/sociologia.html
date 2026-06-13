@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Sociologia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Sociologia</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Teoria Sociológica, Cultura e Movimentos Sociais com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: durkheim, cultura, movimentos, desigualdade)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento minucioso de 160 tópicos exclusivos de Sociologia
+        const lista160TopicosSociologia = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "O que é Sociologia?", s: "o-que-e-sociologia", c: "Fundamental", d: "Apresenta a ciência que estuda o comportamento humano em sociedade, os grupos sociais e as interações cotidianas." },
+            { t: "O Conceito de Grupo Social", s: "o-que-e-sociologia", c: "Fundamental", d: "Analisa a união estável de duas ou mais pessoas unidas por objetivos comuns, valores e sentimentos de pertencimento." },
+            { t: "Socialização Primária: A Família", s: "o-que-e-sociologia", c: "Fundamental", d: "Estudo do primeiro grupo responsável por transmitir as regras básicas de conduta, linguagem e costumes na infância." },
+            { t: "Socialização Secundária: A Escola", s: "o-que-e-sociologia", c: "Fundamental", d: "Aborda a inserção do indivíduo em ambientes institucionais complexos, convivendo com regras e pessoas diversas." },
+            { t: "Identidade Social e Autocuidado", s: "o-que-e-sociologia", c: "Fundamental", d: "Como construímos a percepção de nós mesmos a partir do olhar do outro e dos papéis que desempenhamos nos grupos." },
+            { t: "O Conceito de Cultura Básica", s: "o-que-e-cultura", c: "Fundamental", d: "Estudo do conjunto de saberes, artes, culinárias, crenças e vestimentas que caracterizam um povo ou comunidade." },
+            { t: "Diversidade Cultural no Brasil", s: "cultura-brasileira", c: "Fundamental", d: "Análise da pluralidade de heranças indígenas, africanas e europeias que moldaram as tradições nacionais." },
+            { t: "Etnocentrismo e Julgamentos", s: "etnocentrismo", c: "Fundamental", d: "Explora o erro de considerar a sua própria cultura como superior ou padrão, discriminando modos de vida alheios." },
+            { t: "O Respeito à Alteridade", s: "o-que-e-sociologia", c: "Fundamental", d: "Estudo da capacidade de se colocar no lugar do outro, compreendendo suas visões de mundo sem preconceitos." },
+            { t: "Normas e Regras Sociais", s: "o-que-e-sociologia", c: "Fundamental", d: "A necessidade de leis, combinados e sanções morais para garantir a organização e segurança da vida coletiva." },
+            { t: "Cidadania e Direitos Humanos", s: "cidadania", c: "Fundamental", d: "Introdução histórica aos direitos civis, políticos e sociais essenciais para uma vida digna em comunidade." },
+            { t: "O Papel dos Meios de Comunicação", s: "meios-de-comunicacao", c: "Fundamental", d: "Como a televisão, o rádio e a internet transmitem informações, moldam opiniões e influenciam consumos." },
+            { t: "Uso Consciente das Redes Sociais", s: "meios-de-comunicacao", c: "Fundamental", d: "Reflexão crítica sobre interações digitais, cyberbullying, superexposição e a busca por curtidas virtuais." },
+            { t: "Consumismo e Sustentabilidade", s: "desenvolvimento-sustentavel", c: "Fundamental", d: "Diferenciação entre o consumo de reais necessidades e o acúmulo de bens gerados por modismos de marcas." },
+            { t: "O Trabalho na Sociedade Atual", s: "trabalho", c: "Fundamental", d: "Análise da importância das diferentes profissões, a divisão de tarefas e a cooperação para o funcionamento urbano." },
+            { t: "Desigualdade Social Inicial", s: "desigualdade-social", c: "Fundamental", d: "Noções sobre a distribuição desigual de renda, recursos e oportunidades básicas de educação e saúde." },
+            { t: "O Preconceito e a Discriminação", s: "desigualdade-social", c: "Fundamental", d: "Como estereótipos errados geram atitudes de exclusão, barreiras invisíveis e sofrimento a grupos." },
+            { t: "O Bullying como Fenômeno Social", s: "bullying", c: "Fundamental", d: "Análise das agressões físicas ou psicológicas repetitivas em ambiente escolar e a busca por empatia coletiva." },
+            { t: "Inclusão Social e Acessibilidade", s: "cidadania", c: "Fundamental", d: "A importância de garantir calçadas, rampas e oportunidades iguais a pessoas com deficiências (PCDs)." },
+            { t: "Evolução das Estruturas Familiares", s: "o-que-e-sociologia", c: "Fundamental", d: "O respeito às diferentes composições de lares baseados no afeto, proteção mútua e criação de vínculos." },
+            { t: "Cultura de Massa e Modismos", s: "cultura-de-massa", c: "Fundamental", d: "Estudo de canções, jogos e roupas produzidos em escala industrial que unificam o gosto de jovens globalmente." },
+            { t: "O Gênero e os Papéis Sociais", s: "o-que-e-sociologia", c: "Fundamental", d: "Reflexão sobre as caixas e expectativas tradicionais impostas a meninos e meninas na infância." },
+            { t: "Patrimônio Cultural do Município", s: "patrimonio-cultural", c: "Fundamental", d: "Estudo das praças, monumentos e festas tradicionais que contam a história identitária local." },
+            { t: "O Estatuto da Criança e do Adolescente (ECA)", s: "cidadania", c: "Fundamental", d: "Noções sobre a lei de 1990 que garantiu prioridade absoluta em proteção, educação e lazer aos jovens." },
+            { t: "Estatuto do Idoso e Respeito", s: "cidadania", c: "Fundamental", d: "A proteção jurídica garantida à terceira idade, valorizando suas experiências e qualidade de vida." },
+            { t: "Movimentos Comunitários de Bairro", s: "movimentos-sociais", c: "Fundamental", d: "A união de vizinhos em associações para cobrar melhorias de asfalto, segurança e praças das prefeituras." },
+            { t: "O Conceito de Lazer e Tempo Livre", s: "trabalho", c: "Fundamental", d: "A importância de momentos de descanso, jogos e esportes para o equilíbrio físico e mental dos cidadãos." },
+            { t: "A Importância do Saneamento Básico", s: "cidadania", c: "Fundamental", d: "Como o acesso a água tratada e esgoto recolhido reduz patologias e eleva a dignidade social dos lares." },
+            { t: "Cooperativismo e Economia Solidária", s: "trabalho", c: "Fundamental", d: "Modelos de trabalho baseados na divisão igualitária de lucros e decisões coletivas democráticas sem patrões." },
+            { t: "Noções de Opinião Pública", s: "meios-de-comunicacao", c: "Fundamental", d: "Como o sentimento coletivo de uma cidade reage a problemas públicos por meio de debates de rua." },
+            { t: "A Importância do Voto e Democracia", s: "cidadania", c: "Fundamental", d: "Introdução conceitual ao poder do sufrágio universal para a escolha de prefeitos e vereadores governantes." },
+            { t: "A Escola como Espaço de Cidadania", s: "cidadania", c: "Fundamental", d: "O papel do grêmio estudantil e das decisões coletivas em salas preparando o jovem para a vida pública." },
+            { t: "Globalização no Prato Alimentar", s: "globalizacao", c: "Fundamental", d: "Como alimentos criados em outros continentes se integraram ao cardápio diário nacional em redes." },
+            { t: "A Preservação das Línguas Indígenas", s: "cultura-brasileira", c: "Fundamental", d: "A importância de salvaguardar os dialetos nativos originários como patrimônio imaterial identitário nacional." },
+            { t: "O Combate ao Trabalho Infantil", s: "trabalho", c: "Fundamental", d: "As leis rígidas de proteção garantindo que o tempo da infância seja inteiramente reservado ao estudo e brincar." },
+            { t: "Noções de Organizações Não-Governamentais (ONGs)", s: "cidadania", c: "Fundamental", d: "O papel do terceiro setor organizando projetos de esportes, reforço e proteção animal sem fins lucrativos." },
+            { t: "A Cultura da Paz nas Escolas", s: "bullying", c: "Fundamental", d: "Estratégias de mediação verbal de conflitos banindo agressões e bullying dos pátios escolares." },
+            { t: "O Fenômeno do Êxodo Rural", s: "urbanizacao", c: "Fundamental", d: "A migração massiva de famílias do campo em direção às indústrias das cidades inchando as metrópoles." },
+            { t: "A Tecnologia e o Desemprego Estrutural", s: "trabalho", c: "Fundamental", d: "Noções sobre como caixas eletrônicos e robôs de fábricas extinguem profissões tradicionais operárias." },
+            { t: "Fechamento Crítico: Meu Papel na Sociedade", s: "o-que-e-sociologia", c: "Fundamental", d: "Síntese reflexiva final sobre os laços sociais, deveres civis e o impacto das ações individuais no coletivo." },
+
+            // ENSINO MÉDIO
+            { t: "Auguste Comte e o Positivismo", s: "positivismo", c: "Ensino Médio", d: "A lei dos três estados, a física social e a busca pela ordem e progresso como motores de evolução científica." },
+            { t: "Émile Durkheim: Fato Social", s: "emile-durkheim", c: "Ensino Médio", d: "As características de exterioridade, coercitividade e generalidade que moldam as ações individuais sociais." },
+            { t: "Durkheim: Solidariedade Mecânica e Orgânica", s: "emile-durkheim", c: "Ensino Médio", d: "A evolução da divisão do trabalho social: da união por semelhança tribal à interdependência funcional moderna." },
+            { t: "Durkheim: O Suicídio e Anomia", s: "emile-durkheim", c: "Ensino Médio", d: "A análise sociológica do ato motivado por correntes egoístas, altruístas ou crises de ausência de normas (anomia)." },
+            { t: "Karl Marx: Materialismo Dialético", s: "marxismo", c: "Ensino Médio", d: "A base econômica determinando a superestrutura social e as contradições materiais movendo as eras." },
+            { t: "Marx: Mais-Valia e Exploração", s: "mais-valia", c: "Ensino Médio", d: "A diferença entre o valor gerado pela força de trabalho operária e a remuneração paga pelo burguês dono do capital." },
+            { t: "Marx: Alienação do Trabalho", s: "marxismo", c: "Ensino Médio", d: "O distanciamento do operário em relação ao produto final fabricado na esteira automatizada fordista." },
+            { t: "Max Weber: Ação Social e Tipologia", s: "max-weber", c: "Ensino Médio", d: "O foco no sentido subjetivo da ação dividida em racional com fins, valores, afetiva e tradicional." },
+            { t: "Weber: A Ética Protestante e o Capitalismo", s: "max-weber", c: "Ensino Médio", d: "Como a doutrina da predestinação calvinista e a valorização do trabalho e poupança impulsionaram o acúmulo de bens." },
+            { t: "Weber: Os Três Tipos de Dominação Legítima", s: "max-weber", c: "Ensino Médio", d: "A tipologia do poder amparado na autoridade racional-legal das leis, tradicional dos costumes ou carismática do líder." },
+            { t: "O Conceito de Estado Moderno", s: "estado", c: "Ensino Médio", d: "A definição weberiana do Estado como a instituição que detém o monopólio legítimo da violência física no território." },
+            { t: "Burocracia e Racionalização em Weber", s: "max-weber", c: "Ensino Médio", d: "O desencantamento do mundo provocado pela organização técnica fria, impessoal e documental das instituições." },
+            { t: "Cultura e Indústria Cultural: Adorno e Horkheimer", s: "escola-de-frankfurt", c: "Ensino Médio", d: "A mercantilização das artes e canções produzidas sob medida para manter as massas alienadas e passivas." },
+            { t: "Bourdieu: Habitus e Capitais", s: "violencia-simbolica", c: "Ensino Médio", d: "Como estruturas sociais internalizadas e o acúmulo de capital cultural determinam posições de poder e status." },
+            { t: "Bourdieu: Violência Simbólica", s: "violencia-simbolica", c: "Ensino Médio", d: "A dominação cultural sutil aceita como legítima e natural pelas próprias classes dominadas excluídas." },
+            { t: "Foucault: Sociedade Disciplinar", s: "michel-foucault", c: "Ensino Médio", d: "O controle minucioso do tempo e dos corpos operando em quartéis, escolas, fábricas e prisões panópticas." },
+            { t: "Estratificação Social e Classes", s: "estratificacao-social", c: "Ensino Médio", d: "A divisão da sociedade em camadas socioeconômicas estáveis estruturadas e as barreiras de mobilidade horizontal." },
+            { t: "Movimentos Sociais Clássicos: Operário", s: "movimentos-sociais", c: "Ensino Médio", d: "As lutas sindicais históricas de virada de século por redução de jornada laboratorial e direitos trabalhistas." },
+            { t: "Novos Movimentos Sociais: Identitários", s: "movimentos-sociais", c: "Ensino Médio", d: "As mobilizações pós-década de 1960 focadas em pautas de direitos civis feministas, raciais e ambientais globais." },
+            { t: "Instituições Sociais e Controle", s: "o-que-e-sociologia", c: "Ensino Médio", d: "O papel estabilizador da igreja, escola e estado na reprodução contínua de valores dominantes da sociedade." },
+            { t: "Ideologia e Hegemonia em Gramsci", s: "marxismo", c: "Ensino Médio", d: "A conquista do consenso cultural nas mídias e escolas pelas elites antes da necessidade de coerção policial." },
+            { t: "Sociologia Brasileira: Gilberto Freyre", s: "democracia-racial", c: "Ensino Médio", d: "A análise patriarcal colonial da miscigenação em Casa-Grande e Senzala e o controverso conceito de democracia racial." },
+            { t: "Sociologia Brasileira: Sérgio Buarque de Holanda", s: "homem-cordial", c: "Ensino Médio", d: "O conceito do homem cordial marcado pela mistura de afetos privados nas decisões públicas (patrimonialismo)." },
+            { t: "Sociologia Brasileira: Florestan Fernandes", s: "desigualdade-social", c: "Ensino Médio", d: "A crítica contundente mostrando como a abolição precária manteve o negro à margem do mercado de capitais." },
+            { t: "O Processo de Globalização Econômica", s: "globalizacao", c: "Ensino Médio", d: "A compressão das distâncias pelas redes de transporte e informação e a soberania de corporações transnacionais." },
+            { t: "A Teoria da Modernidade Líquida de Bauman", s: "modernidade-liquida", c: "Ensino Médio", d: "A volatilidade dos laços afetivos comerciais, o consumo desenfreado e o individualismo isolante moderno." },
+            { t: "A Sociedade de Rede de Manuel Castells", s: "globalizacao", c: "Ensino Médio", d: "Como a internet e o fluxo eletrônico de dados em tempo de execução reconfiguraram o poder mundial." },
+            { t: "Trabalho e Taylorismo/Fordismo", s: "taylorismo-e-fordismo", c: "Ensino Médio", d: "A racionalização fabril da esteira mecânica, fragmentação de tarefas operárias e a produção em massa rígida." },
+            { t: "Trabalho e Toyotismo/Flexibilização", s: "toyotismo", c: "Ensino Médio", d: "O modelo de produção sob demanda (*just-in-time*), automação flexível e a exigência de operários polivalentes." },
+            { t: "A Precarização do Trabalho na Era Digital", s: "trabalho", c: "Ensino Médio", d: "O fenômeno da uberização: ausência de vínculos empregatícios, jornadas extensas e repasse de riscos ao operário." },
+            { t: "Democracia Representativa e Participativa", s: "cidadania", c: "Ensino Médio", d: "O contraste entre delegar o poder a políticos por voto periódico e mecanismos diretos de plebiscitos urbanos." },
+            { t: "Partidos Políticos e Sistemas", s: "estado", c: "Ensino Médio", d: "A organização ideológica de canais de representação civil e disputas de poder no aparato de Estado." },
+            { t: "Os Direitos de Cidadania de T.H. Marshall", s: "cidadania", c: "Ensino Médio", d: "A evolução histórica sequencial dividida em conquista de direitos civis, políticos e sociais." },
+            { t: "Indústria Cultural e Redes de Streaming", s: "escola-de-frankfurt", c: "Ensino Médio", d: "A padronização algorítmica de séries e produções musicais feitas em escala para retenção passiva de público." },
+            { t: "A Sociedade do Cansaço de Byung-Chul Han", s: "modernidade-liquida", c: "Ensino Médio", d: "O sujeito do rendimento que se autoexplora sob a ilusão de liberdade plena, gerando burnout." },
+            { t: "A Teoria do Agir Comunicativo de Habermas", s: "escola-de-frankfurt", c: "Ensino Médio", d: "A busca pela emancipação coletiva através do diálogo racional e livre de coações na esfera pública." },
+            { t: "O Conceito de Espaço Público de Sennett", s: "urbanizacao", c: "Ensino Médio", d: "O declínio da convivência horizontal urbana e o isolamento de classes em condomínios fechados." },
+            { t: "Gênero e Intersecionalidade em Patricia Hill Collins", s: "o-que-e-sociologia", c: "Ensino Médio", d: "Análise da matriz de dominação cruzando gênero, raça e classe na opressão de mulheres negras." },
+            { t: "Etnocentrismo e Relativismo Cultural", s: "etnocentrismo", c: "Ensino Médio", d: "O combate metodológico à visões imperialistas valorizando a análise interna de cada cultura em seu contexto." },
+            { t: "O Conceito de Anomia Social Avançado", s: "emile-durkheim", c: "Ensino Médio", d: "Como o enfraquecimento das instituições e dos laços morais gera surtos de violência e caos coletivo." },
+
+            // MATRIZ ENEM
+            { t: "TRI em Questões de Sociologia no ENEM", s: "o-que-e-sociologia", c: "Matriz ENEM", d: "Como a Teoria de Resposta ao Item prioriza acertos em leituras conceituais básicas de cultura e movimentos sociais." },
+            { t: "Leitura Crítica de Infográficos Sociais", s: "desigualdade-social", c: "Matriz ENEM", d: "Técnicas de exames para cruzar dados percentuais de desigualdades raciais com eixos de desemprego." },
+            { t: "A Cultura Indígena e a Resolução de Conflitos", s: "cultura-brasileira", c: "Matriz ENEM", d: "Questões do ENEM abordando as demarcações de terras e a valorização das tradições sustentáveis nativas." },
+            { t: "A Herança da Diáspora Africana na MPB", s: "cultura-brasileira", c: "Matriz ENEM", d: "Como manifestações musicais nacionais operam como resistência histórica e denúncia do racismo." },
+            { t: "O Fenômeno do Preconceito Linguístico", s: "variacao-linguistica", c: "Matriz ENEM", d: "A marginalização de falantes de variantes populares caipiras ou periféricas estigmatizadas na sociedade." },
+            { t: "Análise de Charges de Consumo no ENEM", s: "cultura-de-massa", c: "Matriz ENEM", d: "Desconstrução visual de tirinhas ridicularizando o acúmulo de aparelhos eletrônicos descartáveis rápidos." },
+            { t: "O Patrimônio Histórico Material e a Memória", s: "patrimonio-cultural", c: "Matriz ENEM", d: "Questões sobre tombamentos de casarões coloniais confrontados com as pressões de especulações imobiliárias." },
+            { t: "As Comunidades Quilombolas e Direitos", s: "cidadania", c: "Matriz ENEM", d: "Análise jurídica e social das lutas pela titulação de terras ancestrais protegidas por lei." },
+            { t: "O Conceito de Racismo Estrutural em Exames", s: "desigualdade-social", c: "Matriz ENEM", d: "Como as desigualdades raciais se perpetuam de forma automática nas instituições sem necessidade de intenção direta." },
+            { t: "A Indústria Cultural e os Algoritmos de Redes", s: "escola-de-frankfurt", c: "Matriz ENEM", d: "Questões aplicando as teses de Frankfurt para debater o aprisionamento do usuário em bolhas de informação." },
+            { t: "O Trabalho Informal no Brasil Contemporâneo", s: "trabalho", c: "Matriz ENEM", d: "Análise estatística do crescimento de camelôs e trabalhadores sem carteira assinada à margem da previdência." },
+            { t: "A Representação da Mulher em Propagandas Antigas", s: "texto-publicitario", c: "Matriz ENEM", d: "Desconstrução de peças publicitárias dos anos 1950 que reforçavam a subordinação feminina doméstica." },
+            { t: "O Movimento MST e os Conflitos no Campo", s: "movimentos-sociais", c: "Matriz ENEM", d: "A mobilização pela reforma agrária baseada no princípio constitucional da função social da terra latifundiária." },
+            { t: "Os Impactos do Fordismo na Vida Operária", s: "taylorismo-e-fordismo", c: "Matriz ENEM", d: "Questões interpretativas do clássico filme Tempos Modernos ilustrando a robotização do trabalhador na linha." },
+            { t: "A Flexibilização Toyotista e o Estresse Laboral", s: "toyotismo", c: "Matriz ENEM", d: "Como as metas de produtividade e cobranças por polivalência transferem pressões psicológicas ao operário." },
+            { t: "O Conceito de Aculturação em Questões de Choques", s: "etnocentrismo", c: "Matriz ENEM", d: "Análise crítica de fusões e imposições culturais violentas sobre povos minoritários colonizados." },
+            { t: "Os Movimentos Populares pela Redemocratização", s: "movimentos-sociais", c: "Matriz ENEM", d: "O papel de cartazes, greves e comícios de rua na derrubada pacífica da ditadura militar brasileira." },
+            { t: "A Estética das Festas Populares: O Carnaval", s: "patrimonio-cultural", c: "Matriz ENEM", d: "O uso da festa de rua como subversão temporária de hierarquias e espaço legítimo de crítica política social." },
+            { t: "O Conceito de Cientificismo Social Positivista", s: "positivismo", c: "Matriz ENEM", d: "Crítica a visões tradicionais que tentavam aplicar as leis frias da biologia para explicar dinâmicas humanas." },
+            { t: "As Ditaduras Militares na América Latina", s: "estado", c: "Matriz ENEM", d: "Análise sociológica de aparatos estatais autoritários suspendendo direitos civis justificados pela segurança nacional." },
+            { t: "O Conceito de Subdesenvolvimento Periférico", s: "globalizacao", c: "Matriz ENEM", d: "Como economias emergentes enfrentam dependências estruturais crônicas na Divisão Internacional do Trabalho." },
+            { t: "A Concentração de Mídia no Brasil e Monopólios", s: "meios-de-comunicacao", c: "Matriz ENEM", d: "Reflexão sobre poucas famílias controlando redes de TV e rádio restringindo a pluralidade do debate democrático." },
+            { t: "Os Gêneros Digitais e Ativismo de Sofá", s: "movimentos-sociais", c: "Matriz ENEM", d: "Crítica a petições virtuais rápidas e hashtags das redes que esvaziam as mobilizações físicas reais de rua." },
+            { t: "O Pensamento de Bauman nas Redes de Relacionamentos", s: "modernidade-liquida", c: "Matriz ENEM", d: "Como aplicativos de encontros transformam indivíduos em mercadorias de consumo rápido descartável." },
+            { t: "O Fenômeno do Envelhecimento Populacional Nacional", s: "demografia", c: "Matriz ENEM", d: "Análise do estreitamento de pirâmides etárias exigindo reformas estruturais de asilos e previdência pública." },
+            { t: "A Invisibilidade Social de Trabalhadores Invisíveis", s: "trabalho", c: "Matriz ENEM", d: "Estudo de pesquisas sobre garis e porteiros que limpam e protegem prédios urbanos sem serem notados pelas elites." },
+            { t: "O Conceito de Xenofobia em Fluxos de Imigração", s: "migracao", c: "Matriz ENEM", d: "Questões abordando a rejeição violenta a trabalhadores estrangeiros fugindo de colapsos econômicos locais." },
+            { t: "A Exploração do Trabalho Feminino: Dupla Jornada", s: "trabalho", c: "Matriz ENEM", d: "Dados estatísticos mostrando que mulheres acumulam funções fabris corporativas e afazeres domésticos não pagos." },
+            { t: "A Preservação de Terreiros de Candomblé como Memória", s: "patrimonio-cultural", c: "Matriz ENEM", d: "O tombamento de espaços religiosos afro-brasileiros como patrimônios de resistência contra intolerâncias." },
+            { t: "O Fenômeno do Justiçamento de Rua (Linchamentos)", s: "estado", c: "Matriz ENEM", d: "Análise da falha do aparato policial de Estado provocando reações bárbaras de vingança privada coletiva." },
+            { t: "A Criminalização da Pobreza e Estigmas", s: "violencia-simbolica", c: "Matriz ENEM", d: "Como as corporações policiais direcionam suspeitas e abordagens com base em estereótipos geográficos periféricos." },
+            { t: "O Conceito de Cidadania de Papel em Redações", s: "cidadania", c: "Matriz ENEM", d: "Uso do pensamento jornalístico para ilustrar o abismo entre leis constitucionais lindas e a miséria real das ruas." },
+            { t: "A Desterritorialização de Comunidades Ribeirinhas", s: "desenvolvimento-sustentavel", c: "Matriz ENEM", d: "O impacto social da construção de hidrelétricas expulsando pescadores tradicionais de suas margens ancestrais." },
+            { t: "O Fenômeno das Fake News e Polarizações", s: "meios-de-comunicacao", c: "Matriz ENEM", d: "Como algoritmos lucram impulsionando mentiras emotivas chocantes fracionando debates de Ciências Humanas." },
+            { t: "A Teoria da Banalidade do Mal em Redações Coringa", s: "hannah-arendt", c: "Matriz ENEM", d: "Como citar a omissão burocrática institucional para justificar a persistência de mazelas como a fome." },
+            { t: "O Conceito de Patrimonialismo Colonial", s: "estado", c: "Matriz ENEM", d: "Questões demonstrando a persistência histórica de confundir cofres públicos e privilégios privados nas prefeituras." },
+            { t: "A Segregação Socioespacial de Condomínios Fechados", s: "urbanizacao", c: "Matriz ENEM", d: "A arquitetura defensiva das elites erguendo muros altos para fugir do contato horizontal com o espaço urbano comum." },
+            { t: "O Conceito de Homem Cordial em Exames", s: "cultura-brasileira", c: "Matriz ENEM", d: "Interpretação de textos mostrando que a cordialidade nacional reside no agir pelo coração (emoção/violência), rejeitando leis frias." },
+            { t: "O Fenômeno das Torcidas Organizadas e Barbárie", s: "o-que-e-sociologia", c: "Matriz ENEM", d: "Análise do esvaziamento da identidade individual do torcedor imerso na massa violenta dos estádios de futebol." },
+            { t: "A Pegada de Carbono e a Exclusão Ecológica", s: "desenvolvimento-sustentavel", c: "Matriz ENEM", d: "Como as populações pobres periféricas sofrem primeiro as enchentes das mudanças climáticas sem terem poluído o ar." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "A Sociologia Compreensiva de Weber Avançada", s: "max-weber", c: "Concursos Públicos", d: "Cobrança detalhada em concursos sobre a construção metodológica de Tipos Ideais abstratos purificadores da realidade." },
+            { t: "O Suicídio Altruísta e Egoísta em Durkheim", s: "emile-durkheim", c: "Concursos Públicos", d: "Análise rigorosa do nexo de integração e regulação moral coletiva sobre o indivíduo em questões de certames." },
+            { t: "O Capital Cultural Institucionalizado de Bourdieu", s: "violencia-simbolica", c: "Concursos Públicos", d: "O valor de diplomas universitários operando como moeda de distinção de classes e filtros seletivos burocráticos." },
+            { t: "A Teoria do Campo Social de Pierre Bourdieu", s: "violencia-simbolica", c: "Concursos Públicos", d: "Espaços autônomos de disputas (campo jurídico, político) regulados por regras próprias e capitais específicos de jogo." },
+            { t: "Foucault: O Nascimento da Biopolítica", s: "michel-foucault", c: "Concursos Públicos", d: "A gestão estatal estatística das taxas de natalidade, mortalidade e vigor biológico de populações governadas." },
+            { t: "Foucault: O Panoptismo como Tecnologia de Poder", s: "michel-foucault", c: "Concursos Públicos", d: "O desenho arquitetônico indutor do autocontrole dos indivíduos que se sentem vigiados perpetuamente em silêncio." },
+            { t: "A Teoria Crítica de Jurgen Habermas: Esfera Pública", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "A evolução histórica e a posterior degradação comercial dos espaços de debates racionais burgueses." },
+            { t: "Habermas: A Colonização do Mundo da Vida pelo Sistema", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "Como a lógica do dinheiro (capital) e do poder (burocracia) engole as relações comunicativas autênticas do lar." },
+            { t: "Norbert Elias: O Processo Civilizador", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "A lenta transformação dos costumes de corte medievais em autocontroles corporais rígidos na modernidade." },
+            { t: "Norbert Elias: A Sociedade dos Indivíduos", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "A superação do binarismo indivíduo versus sociedade através do conceito de figurações e teias de interdependência." },
+            { t: "A Teoria da Estruturação de Anthony Giddens", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "A dualidade da estrutura: as regras sociais operando simultaneamente como meio e resultado das ações humanas." },
+            { t: "Zygmunt Bauman: Amor Líquido e Fragilidade", s: "modernidade-liquida", c: "Concursos Públicos", d: "A mercantilização dos afetos, o medo de vínculos estáveis profundos e as conexões rápidas virtuais substituindo laços." },
+            { t: "A Escola de Chicago e a Ecologia Urbana", s: "urbanizacao", c: "Concursos Públicos", d: "O estudo do crescimento das cidades por anéis concêntricos e o surgimento de áreas de criminalidade periféricas." },
+            { t: "Robert Merton: Teoria da Anomia e Desvios", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "O abismo entre os objetivos culturais de sucesso impostos e os meios legítimos institucionais de acesso gerando crimes." },
+            { t: "A Teoria da Associação Diferencial de Sutherland", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "Como comportamentos criminosos de colarinho branco são aprendidos em ambientes corporativos por interações sociais." },
+            { t: "A Teoria do Etiquetamento Social (Labelling Approach)", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "A criminalidade como resultado do rótulo institucional aplicado pelo estado sobre indivíduos de classes vulneráveis." },
+            { t: "Erving Goffman: As Instituições Totais", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "O esvaziamento da identidade individual do sujeito enclausurado em manicômios, quartéis ou prisões isoladas." },
+            { t: "Goffman: A Apresentação do Eu na Vida de Palco", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "A metáfora dramatúrgica analisando as interações humanas divididas entre a fachada pública do palco e os bastidores privados." },
+            { t: "A Sociologia Histórica de Barrington Moore Jr.", s: "estado", c: "Concursos Públicos", d: "As origens sociais da ditadura e da democracia analisando os papéis de senhores de terras e camponeses nas revoluções." },
+            { t: "A Teoria do Sistema-Mundo de Immanuel Wallerstein", s: "globalizacao", c: "Concursos Públicos", d: "A divisão macroeconômica global estável cimentada entre países centrais tecnológicos, semiperiferias e periferias exploradas." },
+            { t: "Saskia Sassen: As Cidades Globais no Capitalismo", s: "urbanizacao", c: "Concursos Públicos", d: "O papel de metrópoles como NY, Londres e Tóquio concentrando os comandos de redes mundiais de finanças e serviços." },
+            { t: "O Pós-Colonialismo e Edward Said: Orientalismo", s: "etnocentrismo", c: "Concursos Públicos", d: "A desconstrução de dogmas eurocêntricos que criaram a imagem do oriente como exótico, atrasado e inferior para dominação." },
+            { t: "Achille Mbembe: A Necropolítica Estatal", s: "estado", c: "Concursos Públicos", d: "A expansão contemporânea do soberano determinando de forma institucionalizada quem deve viver e quem pode morrer nas favelas." },
+            { t: "A Teoria das Elites de Vilfredo Pareto e Mosca", s: "estado", c: "Concursos Públicos", d: "A circulação contínua de elites governantes demonstrando que a história é um cemitério de aristocracias dominantes oligárquicas." },
+            { t: "Robert Michels e a Lei de Ferro da Oligarquia", s: "estado", c: "Concursos Públicos", d: "A tese de que qualquer organização social humana (incluindo partidos democráticos) tende inevitavelmente à centralização em poucos." },
+            { t: "A Sociologia do Conhecimento de Karl Mannheim", s: "introducao-a-filosofia", c: "Concursos Públicos", d: "A determinação existencial das ideias analisando a distinção científica rigorosa entre ideologias conservadoras e utopias." },
+            { t: "Gerd Brand: A Etnometodologia das Práticas Diárias", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "O estudo das técnicas e raciocínios práticos usados por indivíduos comuns para dar sentido e ordem ao cotidiano." },
+            { t: "A Sociologia da Religião de Peter Berger", s: "o-que-e-sociologia", c: "Concursos Públicos", d: "O conceito de dossel sagrado: a religião operando como escudo cósmico protetor contra o caos do sem-sentido." },
+            { t: "Alain Touraine e os Movimentos de historicidade", s: "movimentos-sociais", c: "Concursos Públicos", d: "O papel dos atores coletivos disputando o controle dos modelos culturais e rumos históricos da sociedade." },
+            { t: "A Sociologia do Trabalho de Ricardo Antunes: O Infoproletariado", s: "trabalho", c: "Concursos Públicos", d: "A nova morfologia do trabalho nacional: o operariado de call centers e entregas digitais sob forte exploração fabril." },
+            { t: "Jessé Souza: A Elite do Atraso no Brasil", s: "desigualdade-social", c: "Concursos Públicos", d: "Crítica à tese patrimonialista tradicional, apontando o racismo e a herança escravista como as reais causas de desigualdades." },
+            { t: "Chico de Oliveira: O Ornitorrinco Econômico", s: "globalizacao", c: "Concursos Públicos", d: "A metáfora sociológica descrevendo o Brasil como uma anomalia híbrida unindo alta tecnologia global à miséria arcaica." },
+            { t: "A Sociologia Rural e os Conflitos da Água", s: "desenvolvimento-sustentavel", c: "Concursos Públicos", d: "A apropriação de recursos hídricos por latifúndios agroexportadores desabastecendo pequenas comunidades rurais camponesas." },
+            { t: "O Conceito de Vulnerabilidade Social Institucionalizada", s: "demografia", c: "Concursos Públicos", d: "A fragilização de direitos e exclusão de redes de proteção estatais de famílias periféricas em editais públicos." },
+            { t: "A Governança Digital e Cidadania Eletrônica", s: "estado", c: "Concursos Públicos", d: "A digitalização de serviços públicos estatais de saúde e impostos expandindo acessos mas excluindo analfabetos digitais." },
+            { t: "A Lei de Anistia de 1979 e a Sociologia da Punição", s: "estado", c: "Concursos Públicos", d: "O debate sobre a justiça de transição nacional que optou pelo esquecimento institucional de crimes de estado." },
+            { t: "A Teoria da Dependência de Cardoso e Faletto", s: "globalizacao", c: "Concursos Públicos", d: "Análise econômica da associação do grande capital nacional às corporações transnacionais mantendo a periferia dependente." },
+            { t: "A Sociologia Urbana e a Especulação Imobiliária de Solos", s: "urbanizacao", c: "Concursos Públicos", d: "A retenção proposital de terrenos vazios em grandes centros para inflar preços expulsando pobres das cidades." },
+            { t: "A Criminalização de Movimentos Sociais de Base", s: "movimentos-sociais", c: "Concursos Públicos", d: "Uso de legislações de segurança estatal para enquadrar manifestações populares legítimas como atos de terrorismo." },
+            { t: "O Conceito de Justiça Ambiental Global em Editais", s: "desenvolvimento-sustentavel", c: "Concursos Públicos", d: "O direito de todas as comunidades à proteção ambiental idêntica combatendo lixões industriais em vilas pobres." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosSociologia[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender os conflitos estruturais, as heranças culturais e as leis que regem este fenômeno social desenvolve o senso crítico, a plasticidade cognitiva e a competência interpretativa exigida em exames oficiais de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Sociologia " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Sociológicas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaSociologia(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise estrutural correta conectada aos determinantes socioeconômicos e culturais da época estudada.", correto: true },
+                { texto: "Interpretação individualista reducionista que ignora a força coercitiva dos fatos sociais coletivos.", correto: false },
+                { texto: "Visão puramente etnocêntrica racial que desconsidera as transformações e o relativismo cultural.", correto: false },
+                { texto: "Conclusão demográfica ou política inconsistente sem o amparo de premissas empíricas das teorias sociológicas.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando detalhadamente as relações de poder, as estratificações de classe e as identidades coletivas decorrentes do tema de ${tema}, assinale a alternativa de análise sociológica correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaSociologia(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

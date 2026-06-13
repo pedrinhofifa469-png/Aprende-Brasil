@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Biologia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Biologia</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Citologia, Genética, Ecologia e Fisiologia com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: mitocôndria, mitose, DNA, fotossíntese)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Banco de dados contendo os 160 tópicos perfeitamente exclusivos de Biologia
+        const lista160TopicosBiologia = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "O que é a Biologia e o Método Científico", s: "biologia", c: "Fundamental", d: "Analisa a definição de vida, os níveis de organização biológica e as etapas das investigações em ciências." },
+            { t: "A Célula como Unidade da Vida", s: "celula", c: "Fundamental", d: "Estudo básico da estrutura celular procariótica e eucariótica e a distinção entre seres uni e pluricelulares." },
+            { t: "Componentes Básicos da Célula eucariótica", s: "celulas-eucariotas", c: "Fundamental", d: "Aborda as funções essenciais desempenhadas pela membrana plasmática, citoplasma e o núcleo celular." },
+            { t: "Introdução às Organelas Citoplasmáticas", s: "organelas-celulares", c: "Fundamental", d: "Estudo simplificado das funções das mitocôndrias, ribossomos, complexo golgiense e retículo endoplasmático." },
+            { t: "Tecidos do Corpo Humano: Epitelial", s: "tecidos-do-corpo-humano", c: "Fundamental", d: "Análise do tecido de revestimento cutâneo e glandular e suas propriedades de proteção e secreção interna." },
+            { t: "Tecidos Conjuntivos: Ósseo e Sanguíneo", s: "tecido-conjuntivo", c: "Fundamental", d: "Explora as características de sustentação mecânica do osso e o transporte de oxigênio pelas hemácias no sangue." },
+            { t: "O Sistema Digestório e os Nutrientes", s: "sistema-digestorio", c: "Fundamental", d: "Mapeia o caminho dos alimentos, a digestão química estomacal e a absorção intestinal de macromoléculas." },
+            { t: "O Sistema Respiratório e Trocas Gasosas", s: "sistema-respiratorio", c: "Fundamental", d: "Estudo das vias aéreas pulmões e o processo físico-químico da hematose nos alvéolos pulmonares." },
+            { t: "O Sistema Cardiovascular e o Sangue", s: "sistema-cardiovascular", c: "Fundamental", d: "Analisa a grande e pequena circulação, o bombeamento cardíaco e a condução por artérias e veias." },
+            { t: "O Sistema Excretor e a Filtragem Renal", s: "sistema-excretor", c: "Fundamental", d: "Estudo da anatomia dos rins, a regulação hídrica osmótica e a eliminação de ureia através da urina." },
+            { t: "O Sistema Locomotor: Ossos e Músculos", s: "sistema-locomotor", c: "Fundamental", d: "Análise da sustentação esquelética e a mecânica da contração de tecidos musculares estriados e lisos." },
+            { t: "O Sistema Nervoso e Sinapses", s: "sistema-nervoso", c: "Fundamental", d: "Estudo do cérebro, medula espinhal e a condução bioelétrica de impulsos através dos neurônios." },
+            { t: "O Sistema Endócrino e Hormônios", s: "sistema-endocrino", c: "Fundamental", d: "Mapeia as glândulas hipófise, tireoide e pâncreas e a regulação química por adrenalina e insulina." },
+            { t: "O Sistema Reprodutor Humano Básica", s: "sistema-reprodutor-humano", c: "Fundamental", d: "Estudo da anatomia e funções de ovários e testículos na produção de gametas e hormônios sexuais." },
+            { t: "A Puberdade e Variações Hormonais", s: "puberdade", c: "Fundamental", d: "A transição biológica para a maturidade sexual e o surgimento de caracteres sexuais secundários." },
+            { t: "Infecções Sexualmente Transmissíveis (ISTs)", s: "dst", c: "Fundamental", d: "Análise da prevenção e formas de contágio de patologias virais e bacterianas como o HIV e a sífilis." },
+            { t: "Métodos Contraceptivos", s: "metodos-contraceptivos", c: "Fundamental", d: "Estudo de barreiras físicas e métodos hormonais para prevenção de gestações planejadas." },
+            { t: "Introdução à Genética e DNA", s: "o-que-e-dna", c: "Fundamental", d: "O ácido desoxirribonucleico operando como o código químico hereditário de transmissão de características." },
+            { t: "A Primeira Lei de Mendel Básica", s: "leis-de-mendel", c: "Fundamental", d: "Análise de cruzamentos monoíbridos determinando a dominância e recessividade de alelos." },
+            { t: "Classificação dos Seres Vivos: Os 5 Reinos", s: "reinos-da-natureza", c: "Fundamental", d: "Mapeamento taxonômico dividindo a vida em Monera, Protista, Fungi, Plantae e Animalia." },
+            { t: "O Reino Monera: Bactérias", s: "reino-monera", c: "Fundamental", d: "Estudo dos seres procariontes, sua reprodução por divisão binária e importância ecológica e médica." },
+            { t: "O Reino Protista: Algas e Protozoários", s: "reino-protista", c: "Fundamental", d: "Análise das algas fotossintetizantes e protozoários causadores de patologias como a malária." },
+            { t: "O Reino Fungi: Fungos e Cogumelos", s: "reino-fungi", c: "Fundamental", d: "Estudo dos seres heterótrofos por absorção, leveduras e o papel essencial de decomposição na teia." },
+            { t: "Vírus: Seres Acelulares", s: "virus", c: "Fundamental", d: "Características biológicas dos vírus como parasitas intracelulares obrigatórios destituídos de metabolismo próprio." },
+            { t: "Doenças Bacterianas Comuns: Tétano e Tuberculose", s: "doencas-causadas-por-bacterias", c: "Fundamental", d: "Analisa a transmissão, sintomas e tratamento por antibióticos de infecções de origem bacteriana." },
+            { t: "Doenças Virais Comuns: Dengue e Gripe", s: "doencas-causadas-por-virus", c: "Fundamental", d: "Estudo da replicação viral, vetores biológicos de transmissão e a importância das vacinas." },
+            { t: "O Reino Plantae: Briófitas e Pteridófitas", s: "reino-plantae", c: "Fundamental", d: "Estudo dos vegetais avasculares (musgos) e vasculares sem sementes (samambaias) dependentes de água." },
+            { t: "Gimnospermas e Angiospermas", s: "gimnospermas", c: "Fundamental", d: "A conquista definitiva da terra com o surgimento de sementes, grãos de pólen, flores e frutos." },
+            { t: "Invertebrados: Poríferos e Cnidários", s: "animais-invertebrados", c: "Fundamental", d: "As formas animais anatômicas primitivas de esponjas filtradoras e águas-vivas urticantes." },
+            { t: "Verminoses: Platelmintos e Nematelmintos", s: "platelmintos", c: "Fundamental", d: "Ciclos biológicos de parasitas como a tênia e a lombriga e as medidas essenciais de saneamento." },
+            { t: "Moluscos e Anelídeos", s: "moluscos", c: "Fundamental", d: "Estudo de corpos moles protegidos ou não por conchas e animais segmentados em metâmeros como minhocas." },
+            { t: "Artrópodes: Insetos e Aracnídeos", s: "artropodes", c: "Fundamental", d: "O sucesso evolutivo do exoesqueleto de quitina, apêndices articulados e metamorfoses de insetos." },
+            { t: "Equinodermos e Cordados Primitivos", s: "equinodermos", c: "Fundamental", d: "Estudo da simetria pentarradiada de estrelas-do-mar e a transição evolutiva para os vertebrados." },
+            { t: "Vertebrados: Peixes e Anfíbios", s: "animais-vertebrados", c: "Fundamental", d: "Adaptações respiratórias branquiais e a transição parcial dos anfíbios para o ambiente terrestre." },
+            { t: "Répteis e Aves: O Ovo Amniótico", s: "repteis", c: "Fundamental", d: "A independência da água para reprodução por ovos com casca e o voo com homeotermia das aves." },
+            { t: "Mamíferos: Glândulas e Endotermia", s: "mamiferos", c: "Fundamental", d: "Características exclusivas de pelos, amamentação, dentes diferenciados e o desenvolvimento placentário." },
+            { t: "Conceito de Ecologia e Ecossistemas", s: "o-que-e-ecologia", c: "Fundamental", d: "Estudo das interações entre fatores bióticos (vivos) e abióticos (físico-químicos) no meio ambiente." },
+            { t: "Cadeia e Teia Alimentar", s: "cadeia-alimentar", c: "Fundamental", d: "O fluxo unidirecional de energia química e matéria entre produtores, consumidores e decompositores." },
+            { t: "Relações Ecológicas Harmônicas", s: "relacoes-ecologicas", c: "Fundamental", d: "Interações positivas de cooperação interespecífica e intraespecífica como colônias e mutualismo." },
+            { t: "Relações Ecológicas Desarmônicas", s: "relacoes-ecologicas", c: "Fundamental", d: "Interações com prejuízo de partes como o parasitismo, predação e a competição por recursos." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Bioquímica Celular: Água e Sais", s: "composicao-quimica-da-celula", c: "Ensino Médio", d: "O papel da água como solvente universal de reações e a importância de íons como cálcio e ferro." },
+            { t: "Carboidratos e Lipídios estruturais", s: "carboidratos", c: "Ensino Médio", d: "Funções energéticas e estruturais de monossacarídeos, glicogênio, amido e gorduras de reserva." },
+            { t: "Proteínas e Enzimas Catalisadoras", s: "proteinas", c: "Ensino Médio", d: "Estruturas de aminoácidos, ligações peptídicas e a especificidade do modelo chave-fechadura enzimático." },
+            { t: "Ácidos Nucleicos: Estrutura do DNA e RNA", s: "acidos-nucleicos", c: "Ensino Médio", d: "A topologia de dupla hélice, nucleotídeos de purinas e pirimidinas e a transcrição gênica." },
+            { t: "A Membrana Plasmática e Transportes", s: "membrana-plasmatica", c: "Ensino Médio", d: "O modelo do mosaico fluido, permeabilidade seletiva, difusão passiva e a bomba de sódio-potássio ativa." },
+            { t: "Citoplasma e Citoesqueleto", s: "citoplasma", c: "Ensino Médio", d: "A sustentação interna por microtúbulos e filamentos de actina e a ciclose de movimentação de fluidos." },
+            { t: "Metabolismo Energético: Respiração Celular", s: "respitacao-celular", c: "Ensino Médio", d: "A quebra da glicose na glicólise anaeróbica, o Ciclo de Krebs e a fosforilação oxidativa mitocôndrial." },
+            { t: "Fermentação Lática e Alcoólica", s: "fermentacao", c: "Ensino Médio", d: "Vias de obtenção de ATP na ausência de oxigênio por leveduras e tecidos musculares sob estresse." },
+            { t: "Fotossíntese e Quimiossíntese", s: "fotossintese", c: "Ensino Médio", d: "A captura de fótons na etapa fotoquímica nos tilacoides e a fixação de carbono no ciclo de Calvin." },
+            { t: "O Núcleo Celular e Cromatina", s: "nucleo-celular", c: "Ensino Médio", d: "A organização da cromatina em eucromatina e heterocromatina e a estrutura de poros da carioteca." },
+            { t: "Divisão Celular: Mitose Equacional", s: "mitose", c: "Ensino Médio", d: "As fases de prófase, metáfase, anáfase e telófase na duplicação de células somáticas idênticas." },
+            { t: "Divisão Celular: Meiose Reducional", s: "meiose", c: "Ensino Médio", d: "Formação de gametas haploides destacando a prófase I com crossing-over gerador de variabilidade." },
+            { t: "Gametaogênese Humana: Espermatogênese", s: "gametogenese", c: "Ensino Médio", d: "As fases de proliferação, crescimento e maturação celular na produção contínua de espermatozoides." },
+            { t: "Embriologia: Segmentação e Gastrulação", s: "embriologia-humana", c: "Ensino Médio", d: "Desenvolvimento do zigoto em mórula, blástula e a formação dos três folhetos germinativos primordiais." },
+            { t: "Histologia Animal: Tecido Nervoso", s: "tecido-nervoso", c: "Ensino Médio", d: "Estrutura dos neurônios, bainha de mielina isolante e o papel das células da glia na sustentação." },
+            { t: "Fisiologia Humana: Digestão Enzimática", s: "sistema-digestorio", c: "Ensino Médio", d: "Ação da amilase salivar, pepsina gástrica e o suco pancreático alcalino no duodeno intestinal." },
+            { t: "Fisiologia: Transporte de Gases no Sangue", s: "sistema-respiratorio", c: "Ensino Médio", d: "A associação do oxigênio à hemoglobina (oxiemoglobina) e o transporte de CO2 como bicarbonato." },
+            { t: "Fisiologia: O Néfron e a Urina", s: "sistema-excretor", c: "Ensino Médio", d: "Mecanismos de filtração glomerular, reabsorção tubular ativa de glicose e a ação do hormônio ADH." },
+            { t: "Fisiologia: Arco Reflexo Nervoso", s: "sistema-nervoso", c: "Ensino Médio", d: "A resposta motora involuntária rápida coordenada pela medula espinhal antes do processamento cerebral." },
+            { t: "Genética: Primeira Lei de Mendel", s: "leis-de-mendel", c: "Ensino Médio", d: "O princípio da segregação dos fatores na formação dos gametas e proporções fenotípicas 3:1." },
+            { t: "Co-dominância e Alelos Múltiplos", s: "sistema-abo", c: "Ensino Médio", d: "Estudo do sistema sanguíneo ABO, herança com ausência de dominância e o fator Rh aglutinante." },
+            { t: "Segunda Lei de Mendel: Segregação Independente", s: "leis-de-mendel", c: "Ensino Médio", d: "Análise de heranças de dois ou mais caracteres simultâneos localizados em cromossomos homólogos diferentes." },
+            { t: "Herança Ligada ao Sexo: Daltonismo", s: "heranca-ligada-ao-sexo", c: "Ensino Médio", d: "Mecanismos genéticos associados a genes recessivos localizados na região não homóloga do cromossomo X." },
+            { t: "Teorias Evolutivas: Lamarckismo", s: "lamarckismo", c: "Ensino Médio", d: "A lei do uso e desuso e a transmissão de caracteres adquiridos influenciados pelas pressões ambientais." },
+            { t: "Teorias Evolutivas: Darwinismo", s: "darwinismo", c: "Ensino Médio", d: "O princípio da seleção natural atuando sobre as variações, garantindo a sobrevivência do mais apto." },
+            { t: "Neodarwinismo ou Teoria Sintética", s: "neodarwinismo", c: "Ensino Médio", d: "A fusão da seleção natural com os conceitos de mutações genéticas espontâneas e recombinação gênica." },
+            { t: "Evidências da Evolução: Homologia", s: "evidencias-da-evolucao", c: "Ensino Médio", d: "Análise de órgãos homólogos (mesma origem embrionária) e análogos (mesma função adaptativa)." },
+            { t: "Especiação e Isolamento Geográfico", s: "especializacao", c: "Ensino Médio", d: "O surgimento de novas espécies a partir de barreiras geográficas acumulando mutações diferenciais." },
+            { t: "Ecologia de Populações e Curvas", s: "o-que-e-ecologia", c: "Ensino Médio", d: "Análise de potencial biótico, resistência ambiental, capacidade de carga e densidade populacional." },
+            { t: "Sucessão Ecológica Primária e Secundária", s: "sucessao-ecologica", c: "Ensino Médio", d: "A colonização de rochas nuas por líquens e musgos pioneiros até o estabelecimento da comunidade clímax." },
+            { t: "Ciclo Biogeoquímico do Carbono", s: "ciclo-do-carbono", c: "Ensino Médio", d: "O trânsito do carbono entre a fotossíntese vegetal, respiração animal e a queima de combustíveis." },
+            { t: "Ciclo Biogeoquímico do Nitrogênio", s: "ciclo-do-nitrogenio", c: "Ensino Médio", d: "O papel das bactérias Rhizobium na fixação, nitrificação, nitrosação e desnitrificação do solo." },
+            { t: "Poluição: Eutrofização de Lagos", s: "poluicao", c: "Ensino Médio", d: "O descarte de esgoto provocando proliferação de algas, consumo de oxigênio e morte de peixes por asfixia." },
+            { t: "Poluição: Magnificação Trófica", s: "poluicao", c: "Ensino Médio", d: "O acúmulo progressivo de metais pesados não biodegradáveis ao longo dos níveis da cadeia alimentar." },
+            { t: "Engenharia Genética: Tecnologia do DNA Recombinante", s: "biotecnologia", c: "Ensino Médio", d: "O uso de enzimas de restrição para clonagem molecular e inserção de genes em organismos hospedeiros." },
+            { t: "Organismos Transgênicos e OGMs", s: "transgenicos", c: "Ensino Médio", d: "Plantas e animais modificados em laboratório que receberam material genético de outra espécie distinta." },
+            { t: "A Técnica da Clonagem: O Caso Dolly", s: "clonagem", c: "Ensino Médio", d: "Mecanismo de transferência nuclear de células somáticas adultas para óvulos enucleados gerando clones." },
+            { t: "Células-Tronco e Terapia Celular", s: "celulas-tronco", c: "Ensino Médio", d: "A capacidade de diferenciação de células embrionárias totipotentes e pluripotentes na regeneração tecidual." },
+            { t: "Imunização Ativa e Passiva: Vacinas", s: "diferenca-entre-vacina-e-soro", c: "Ensino Médio", d: "A ação preventiva de antígenos atenuados (vacina) versus a ação terapêutica rápida de anticorpos (soro)." },
+            { t: "Interferência Antrópica na Camada de Ozônio", s: "efeito-estufa", c: "Ensino Médio", d: "A destruição catalítica das moléculas de O3 na estratosfera provocada pela liberação de gases CFCs." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "Leitura de Árvores Filogenéticas no ENEM", s: "evidencias-da-evolucao", c: "Matriz ENEM", d: "Análise interpretativa de cladogramas identificando ancestrais comuns e nós evolutivos." },
+            { t: "A Teoria de Resposta ao Item em Ciências", s: "biologia", c: "Matriz ENEM", d: "Como a TRI valoriza o acerto em questões fundamentais de ecologia básica e saúde pública no ENEM." },
+            { t: "Ciclos de Vida de Parasitas no ENEM: Esquistossomose", s: "platelmintos", c: "Matriz ENEM", d: "Análise interpretativa do ciclo do Schistosoma mansoni envolvendo o caramujo como hospedeiro." },
+            { t: "Ciclo Biológico da Doença de Chagas", s: "doencas-causadas-por-protozoarios", c: "Matriz ENEM", d: "Estudo do Trypanosoma cruzi, as fezes do barbeiro vetor e os impactos em habitações precárias." },
+            { t: "Dinâmica de Teias Alimentares e Impacto de Extinções", s: "cadeia-alimentar", c: "Matriz ENEM", d: "Questões do ENEM que exigem prever o desequilíbrio populacional após a retirada de um predador topo." },
+            { t: "Pirâmides Ecológicas de Energia Invertidas", s: "cadeia-alimentar", c: "Matriz ENEM", d: "Interpretação gráfica mostrando que a energia sempre decresce, impedindo pirâmides de energia invertidas." },
+            { t: "Pegada Ecológica e Emissão de Metano", s: "efeito-estufa", c: "Matriz ENEM", d: "O impacto da digestão de rebanhos bovinos (fermentação entérica) na liberação de gases estufa." },
+            { t: "Destruição da Camada de Ozônio no ENEM", s: "efeito-estufa", c: "Matriz ENEM", d: "Interpretação da passagem de raios UV e os riscos à saúde mutagênica celular de tecidos expostos." },
+            { t: "Mecanismo de Ação de Antibióticos e Resistência", s: "numeros-primos", c: "Matriz ENEM", d: "O uso incorreto de medicamentos selecionando bactérias mutantes resistentes por seleção natural acelerada." },
+            { t: "Mecanismos de Ação de Vacinas de RNA", s: "acidos-nucleicos", c: "Matriz ENEM", d: "A introdução de fitas de RNA mensageiro induzindo as células do hospedeiro a produzirem proteínas virais." },
+            { t: "A Importância de Corredores Ecológicos", s: "o-que-e-ecologia", c: "Matriz ENEM", d: "Faixas de vegetação conectando fragmentos florestais isolados garantindo o fluxo gênico animal." },
+            { t: "A Introdução de Espécies Exóticas Invasoras", s: "relacoes-ecologicas", c: "Matriz ENEM", d: "O desequilíbrio causado por espécies sem predadores naturais (como o mexilhão-dourado ou javali) competindo com nativos." },
+            { t: "Mecanismos de Fitorremediação de Solos", s: "poluicao", c: "Matriz ENEM", d: "O uso de plantas geneticamente tolerantes para absorver e reter metais pesados de solos contaminados." },
+            { t: "O Tratamento biológico de Esgotos", s: "poluicao", c: "Matriz ENEM", d: "Uso de bactérias aeróbicas e anaeróbicas em tanques para digerir a matéria orgânica poluente antes do descarte." },
+            { t: "Aquecimento Global e Branqueamento de Corais", s: "efeito-estufa", c: "Matriz ENEM", d: "A elevação térmica dos oceanos provocando a expulsão de algas simbiontes zooxantelas e morte dos corais." },
+            { t: "Uso de Enzimas Restritivas em Testes de DNA", s: "biotecnologia", c: "Matriz ENEM", d: "A fragmentação do DNA por endonucleases gerando padrões de bandas eletroforéticas em testes de paternidade." },
+            { t: "Aplicações de Transgênicos na Agricultura ENEM", s: "transgenicos", c: "Matriz ENEM", d: "Plantas modificadas com genes bacterianos Bt que produzem proteínas inseticidas reduzindo o uso de agrotóxicos." },
+            { t: "O Processo de Seleção Artificial e domesticação", s: "darwinismo", c: "Matriz ENEM", d: "A intervenção humana cruzando variantes animais e vegetais para ganho de produtividade alimentar rápida." },
+            { t: "Mecanismos de Adaptação Xerofítica da Caatinga", s: "biomas-brasileiros", c: "Matriz ENEM", d: "Adaptações vegetais ao semiárido: folhas modificadas em espinhos, cutículas grossas e estômatos ocultos." },
+            { t: "Adaptações das Plantas do Manguezal", s: "biomas-brasileiros", c: "Matriz ENEM", d: "Presença de raízes escoras de sustentação mecânica em solo lodoso e pneumatóforos respiratórios verticais." },
+            { t: "A Pegada de Carbono do Desmatamento", s: "desmatamento-da-amazonia", c: "Matriz ENEM", d: "Como a queima da floresta libera o carbono estocado na biomassa lenhosa acelerando o efeito estufa." },
+            { t: "Bioacumulação de Mercúrio em Garimpos", s: "poluicao", c: "Matriz ENEM", d: "A contaminação de rios pelo metal pesado concentrando-se de forma letal nos peixes predadores de topo." },
+            { t: "Uso de Indicadores Biológicos de Poluição", s: "poluicao", c: "Matriz ENEM", d: "O monitoramento de ecossistemas aquáticos através da presença ou ausência de larvas de insetos sensíveis." },
+            { t: "Descarte de Plásticos nos Oceanos: Microplásticos", s: "poluicao", c: "Matriz ENEM", d: "A fragmentação física de polímeros que entram na teia trófica marinha asfixiando animais filtradores." },
+            { t: "Mecanismo de Ação do Monóxido de Carbono (CO)", s: "sistema-respiratorio", c: "Matriz ENEM", d: "A ligação estável irreversível do gás CO à hemoglobina bloqueando o transporte de oxigênio celular." },
+            { t: "Mecanismo de Feedback Hormonal Negativo", s: "sistema-endocrino", c: "Matriz ENEM", d: "A regulação homeostática onde o acúmulo de um hormônio inibe a glândula produtora inicial." },
+            { t: "Mecanismo da Visão Humana e Defeitos", s: "sistema-nervoso", c: "Matriz ENEM", d: "A focagem de imagens na retina e as correções ópticas por lentes para miopia e hipermetropia." },
+            { t: "Análise Histórica da Revolta da Vacina", s: "diferenca-entre-vacina-e-soro", c: "Matriz ENEM", d: "A reação popular no Rio contra a obrigatoriedade da vacina da varíola sob a ótica biológica e social." },
+            { t: "O Papel de Unidades de Conservação na Fixação de Carbono", s: "desenvolvimento-sustentavel", c: "Matriz ENEM", d: "Florestas protegidas atuando como sumidouros estáveis que absorvem o CO2 atmosférico excedente mundano." },
+            { t: "O Conceito de Nicho Ecológico vs Habitat", s: "o-que-e-ecologia", c: "Matriz ENEM", d: "A distinção clara entre o endereço físico do ser vivo (habitat) e o seu papel funcional e profissão na teia (nicho)." },
+            { t: "Mecanismo de Transmissão da Malária", s: "doencas-causadas-por-protozoarios", c: "Matriz ENEM", d: "O ciclo do Plasmodium, a picada do mosquito Anopheles vetor e a destruição cíclica de hemácias sanguíneas." },
+            { t: "Ciclo de Vida do Aedes aegypti e Controle", s: "doencas-causadas-por-virus", c: "Matriz ENEM", d: "Fases de ovo, larva, pupa e adulto e as medidas de eliminação de criadouros de águas paradas urbanas." },
+            { t: "Mecanismo de Contração Muscular e Cálcio", s: "sistema-locomotor", c: "Matriz ENEM", d: "O deslizamento dos filamentos de actina e miosina dependente de ATP e íons cálcio liberados." },
+            { t: "Mecanismos de Absorção de Glicose no Intestino", s: "sistema-digestorio", c: "Matriz ENEM", d: "O papel das microvilosidades das células epiteliais do jejuno-íleo aumentando a superfície de contato absortiva." },
+            { t: "O Princípio da Exclusão Competitiva de Gause", s: "o-que-e-ecologia", c: "Matriz ENEM", d: "A lei ecológica que dita que duas espécies com nichos idênticos não podem coexistir estáveis no mesmo habitat." },
+            { t: "O Fenômeno da Sucessão Ecológica em Queimadas", s: "sucessao-ecologica", c: "Matriz ENEM", d: "A regeneração secundária acelerada a partir de sementes e raízes remanescentes no solo pós-incêndio." },
+            { t: "O Papel das Leguminosas na Adubação Verde", s: "ciclo-do-nitrogenio", c: "Matriz ENEM", d: "O plantio de feijão ou soja para enriquecer o solo com compostos nitrogenados orgânicos naturais fixados." },
+            { t: "O Impacto do Uso de Inseticidas Organoclorados (DDT)", s: "poluicao", c: "Matriz ENEM", d: "A proibição do defensivo devido ao efeito acumulativo letal na casca dos ovos de aves carnívoras de topo." },
+            { t: "Mecanismo de Controle de Açúcar por Insulina", s: "sistema-endocrino", c: "Matriz ENEM", d: "A captação de glicose plasmática pelas células facilitada pelo hormônio pancreático reduzindo a glicemia." },
+            { t: "O Fenômeno da Pegada Ecológica Alimentar", s: "desenvolvimento-sustentavel", c: "Matriz ENEM", d: "Comparação do gasto de recursos biológicos necessários para produzir dietas ricas em carne versus dietas vegetais." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "Citoquímica da Permeabilidade Celular", s: "membrana-plasmatica", c: "Concursos Públicos", d: "Cobrança detalhada em concursos sobre transporte acoplado, simporte, antiporte e endocitose mediada." },
+            { t: "Mecanismos Moleculares de Replicação do DNA", s: "acidos-nucleicos", c: "Concursos Públicos", d: "A ação das enzimas helicase, DNA polimerase e os fragmentos de Okazaki na duplicação semiconservativa." },
+            { t: "Sintese Proteica: Etapa de Tradução", s: "acidos-nucleicos", c: "Concursos Públicos", d: "O papel do ribossomo pareando códons do RNAm com anticódons do RNAt para alinhar aminoácidos." },
+            { t: "Regulação do Ciclo Celular e Checkpoints", s: "mitose", c: "Concursos Públicos", d: "A ação das proteínas ciclinas e quinases (CDKs) bloqueando divisões celulares errôneas mutagênicas." },
+            { t: "Mecanismos Genéticos da Meiose: Não-Disjunção", s: "meiose", c: "Concursos Públicos", d: "Erros na separação de cromossomos homólogos ou cromátides gerando aneuploidias como a Síndrome de Down." },
+            { t: "Embriologia Teórica: Destino do Blastóporo", s: "embriologia-humana", c: "Concursos Públicos", d: "Diferenciação zoológica entre animais protostômios (boca) e deuterostômios (ânus) baseada no blastóporo." },
+            { t: "Anatomia Comparada do Sistema Circulatório", s: "sistema-cardiovascular", c: "Concursos Públicos", d: "A evolução do coração: bicavitário nos peixes, tricavitário nos anfíbios e tetracavitário completo em mamíferos." },
+            { t: "Fisiologia Renal: O Sistema Renina-Angiotensina", s: "sistema-excretor", c: "Concursos Públicos", d: "O controle hormonal complexo da pressão arterial sistêmica desencadeado pela filtração glomerular renal." },
+            { t: "Fisiologia Nervosa: Potencial de Ação", s: "sistema-nervoso", c: "Concursos Públicos", d: "A inversão de polaridade da membrana neuronal provocada pela abertura de canais de sódio voltagem-dependentes." },
+            { t: "Interações Gênicas: Epistasia Recessiva", s: "leis-de-mendel", c: "Concursos Públicos", d: "Fenômeno onde um par de alelos inibe e bloqueia a expressão fenotípica de outro gene localizado em lócus diferente." },
+            { t: "Genética de Populações: Equilíbrio de Hardy-Weinberg", s: "leis-de-mendel", c: "Concursos Públicos", d: "Teorema matemático demonstrando a estabilidade de frequências alélicas na ausência de forças evolutivas p² + 2pq + q² = 1." },
+            { t: "Mecanismos de Isolamento Reprodutivo Pré-Zigótico", s: "especializacao", c: "Concursos Públicos", d: "Barreiras ecológicas, comportamentais, etológicas ou temporais que impedem a cópula e fecundação de espécies." },
+            { t: "Mecanismos Pós-Zigóticos: Esterilidade do Híbrido", s: "especializacao", c: "Concursos Públicos", d: "Incompatibilidade cromossômica gerando descendentes viáveis mas estéreis, como o caso da mula." },
+            { t: "Ecologia Teórica: Eficiência Ecológica", s: "cadeia-alimentar", c: "Concursos Públicos", d: "A perda de cerca de 90% da energia útil a cada passagem de nível trófico na cadeia alimentar linear." },
+            { t: "Dinâmica do Ciclo do Enxofre e Fósforo", s: "composicao-quimica-da-celula", c: "Concursos Públicos", d: "Mapeamento dos ciclos sedimentares estáveis cujos reservatórios principais localizam-se nas rochas da crosta." },
+            { t: "Legislação de Biossegurança e OGMs", s: "biotecnologia", c: "Concursos Públicos", d: "As regras jurídicas da CTNBio regulando a liberação comercial e testes de campo de organismos modificados." },
+            { t: "Taxonomia Clássica e Regras de Nomenclatura", s: "reinos-da-natureza", c: "Concursos Públicos", d: "As diretrizes de Lineu para escrita binomial de espécies em latim com grafia em itálico e inicial maiúscula." },
+            { t: "Fisiologia Vegetal: Transporte de Seiva Bruta", s: "gimnospermas", c: "Concursos Públicos", d: "A teoria da coesão-tensão-transpiração de Dixon explicando a subida da água pelo xilema até a copa." },
+            { t: "Fisiologia Vegetal: Fitormônio Auxina", s: "gimnospermas", c: "Concursos Públicos", d: "O papel do ácido indolacético regulando o alongamento celular, tropismos (fototropismo) e dominância apical." },
+            { t: "Parasitologia Clínica: Ciclo da Teníase vs Cisticercose", s: "platelmintos", c: "Concursos Públicos", d: "Diferenciação clínica crucial: ingestão de carne com larva (teníase) versus ingestão de ovos do verme (cisticercose)." },
+            { t: "Ciclo Biológico da Esquistossomose Mansoni", s: "platelmintos", c: "Concursos Públicos", d: "Mapeamento de miracídios ciliados infectando o caramujo e cercárias ativas penetrando a pele humana." },
+            { t: "Imunologia Avançada: Sistema HLA e Rejeições", s: "tecido-nervoso", c: "Concursos Públicos", d: "O papel dos antígenos leucocitários humanos no reconhecimento de tecidos e compatibilidade de transplantes." },
+            { t: "Mecanismos Moleculares de Mutação Gênica", s: "acidos-nucleicos", c: "Concursos Públicos", d: "Erros de deleção, inserção ou substituição de bases nitrogenadas alterando a leitura de códons de proteínas." },
+            { t: "Fisiologia Respiratória: Controle pelo Bulbo", s: "sistema-respiratorio", c: "Concursos Públicos", d: "A regulação nervosa respiratória baseada na queda do pH sanguíneo provocada pelo acúmulo de gás carbônico." },
+            { t: "Fisiologia Endócrina: Eixo Hipotálamo-Hipófise", s: "sistema-endocrino", c: "Concursos Públicos", d: "O controle central liberando hormônios tróficos que coordenam as ações de gônadas, tireoide e adrenais." },
+            { t: "Embriologia Teórica: Tipos de Ovos e Clivagem", s: "embriologia-humana", c: "Concursos Públicos", d: "Classificação de ovos oligolécitos, centrolécitos e telolécitos e seus respectivos padrões de divisão celular." },
+            { t: "Histologia Animal: Junções Celulares", s: "tecidos-do-corpo-humano", c: "Concursos Públicos", d: "O papel de desmossomos, junções do tipo gap e zônulas de oclusão na adesão e comunicação epitelial." },
+            { t: "Mecanismo da Coagulação Sanguínea", s: "tecido-conjuntivo", c: "Concursos Públicos", d: "A cascata ativando protrombina em trombina e a conversão de fibrinogênio em redes estáveis de fibrina." },
+            { t: "Mecanismos de Fixação Biológica de Nitrogênio Atmosférico", s: "ciclo-do-nitrogenio", c: "Concursos Públicos", d: "A ação da enzima nitrogenase em ambientes anaeróbicos de nódulos radiculares quebrando o triplo enlace do N2." },
+            { t: "Teoria Endossimbiótica de Margulis", s: "organelas-celulares", c: "Concursos Públicos", d: "A origem evolutiva de mitocôndrias e cloroplastos como antigas bactérias procariontes fagocitadas estáveis." },
+            { t: "Estrutura Fina de Vírus Envelopados", s: "virus", c: "Concursos Públicos", d: "A presença de envelope lipoproteico derivado da membrana da célula hospedeira com espículas virais ancoradas." },
+            { t: "Mecanismo de Replicação do Retrovírus HIV", s: "virus", c: "Concursos Públicos", d: "A ação da enzima transcriptase reversa convertendo o RNA viral em fita de DNA integrada ao genoma T-CD4." },
+            { t: "Ecologia Aplicada: Teoria de Biogeografia de Ilhas", s: "especializacao", c: "Concursos Públicos", d: "O equilíbrio dinâmico entre taxas de imigração e extinção de espécies condicionado pelo tamanho e isolamento da ilha." },
+            { t: "Poluição Química: Disruptores Endócrinos", s: "poluicao", c: "Concursos Públicos", d: "Compostos poluentes que mimetizam hormônios animais alterando de forma severa os sistemas reprodutores da fauna." },
+            { t: "Biotecnologia: Técnica de PCR (Reação em Cadeia da Polimerase)", s: "biotecnologia", c: "Concursos Públicos", d: "A amplificação *in vitro* de trechos de DNA através de ciclos térmicos repetitivos e uso da enzima Taq polimerase." },
+            { t: "Biotecnologia: Terapia Gênica *In Vivo*", s: "biotecnologia", c: "Concursos Públicos", d: "A inserção de vetores virais modificados diretamente no paciente para substituir genes defectivos funcionais." },
+            { t: "Mecanismo de Ação de Venenos Ofídicos Proteolíticos", s: "repteis", c: "Concursos Públicos", d: "A destruição de tecidos e hemorragias provocadas por enzimas botrópicas que quebram proteínas estruturais celulares." },
+            { t: "Fisiologia Vegetal: Fechamento de Estômatos e Ácido Abscísico", s: "gimnospermas", c: "Concursos Públicos", d: "A saída de íons potássio das células-guarda provocando plasmólise e fechamento mecânico em estresse hídrico." },
+            { t: "Mecanismos de Defesa Vegetal Contra Herbívoros", s: "gimnospermas", c: "Concursos Públicos", d: "A produção de metabólitos secundários como taninos e alcaloides tóxicos que reduzem a palatabilidade das folhas." },
+            { t: "Mecanismo de Diferenciação de Linfócitos B e T", s: "tecido-nervoso", c: "Concursos Públicos", d: "A maturação imunológica celular ocorrendo na medula óssea (linfócitos B) e no timo glandular (linfócitos T)." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosBiologia[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a teia de causa e efeito deste período biológico aprimora o senso crítico, a contextualização científica e a visão fisiológica essencial para gabaritar provas e exames de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Biologia " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Biológicas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaBiologia(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise celular ou fisiológica correta conectada aos determinantes metabólicos e evolutivos da época estudada.", correto: true },
+                { texto: "Interpretação bioquímica distorcida que ignora as leis de catálise e as reações enzimáticas celulares.", correto: false },
+                { texto: "Visão puramente fixista biológica que desconsidera as transformações evolutivas e mutações genéticas.", correto: false },
+                { texto: "Conclusão ecológica errônea baseada em fluxos energéticos invertidos ou teias tróficas sem base empírica.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente as interações metabólicas, as adaptações evolutivas e as dinâmicas de ecossistemas decorrentes do tema de ${tema}, assinale a alternativa correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaBiologia(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

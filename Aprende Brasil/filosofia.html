@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Filosofia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Filosofia</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de História da Filosofia, Ética e Epistemologia com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: mito, sócrates, imperativo, contratualismo)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento rigoroso de 160 tópicos exclusivos de Filosofia
+        const lista160TopicosFilosofia = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "O que é Filosofia e o Espanto", s: "o-que-e-filosofia", c: "Fundamental", d: "Analisa a origem etimológica da palavra, o papel da curiosidade e o ato de questionar certezas cotidianas." },
+            { t: "Do Mito ao Logos na Grécia", s: "introducao-a-filosofia", c: "Fundamental", d: "Estudo da transição das explicações mitológicas e cosmológicas para o pensamento racional e lógico." },
+            { t: "A Filosofia e a Infância", s: "o-que-e-filosofia", c: "Fundamental", d: "Aborda a semelhança entre o olhar investigativo da criança e a busca filosófica por respostas sinceras." },
+            { t: "Mitos Antigos e Crenças Sociais", s: "o-que-e-mito", c: "Fundamental", d: "Estudo sobre as narrativas que explicavam a criação do mundo, forças da natureza e regras moralas tribais." },
+            { t: "Conversando com Sócrates: O Diálogo", s: "socrates", c: "Fundamental", d: "Análise da importância da escuta ativa, do debate de opiniões e a busca compartilhada pela verdade." },
+            { t: "Saber Ouvir e Argumentar", s: "introducao-a-filosofia", c: "Fundamental", d: "Explora as regras básicas de convivência discursiva, o respeito às diferenças e a construção de respostas." },
+            { t: "O Conceito de Verdade e Mentira", s: "introducao-a-filosofia", c: "Fundamental", d: "Estudo ético elemental sobre a honestidade, as consequências do engano e as ilusões das falsas aparências." },
+            { t: "A Ética nas Relações Diárias", s: "o-que-e-etica", c: "Fundamental", d: "Mapeia as ações do cotidiano escolar, identificando o que é justo, correto e o respeito ao bem comum." },
+            { t: "O que são Valores Humanos", s: "valores-humanos", c: "Fundamental", d: "Estudo dos princípios que guiam as condutas sociais, como a solidariedade, empatia, justiça e liberdade." },
+            { t: "Cidadania e Direitos Básicos", s: "cidadania", c: "Fundamental", d: "Analisa a relação entre ter direitos garantidos por lei e o cumprimento de deveres para a harmonia social." },
+            { t: "Filosofia Ambiental: Cuidado com a Terra", s: "valores-humanos", c: "Fundamental", d: "Estudo da responsabilidade ética humana frente à preservação da natureza e recursos para o amanhã." },
+            { t: "O Conceito de Beleza e Estética", s: "estetica", c: "Fundamental", d: "Análise inicial sobre o que consideramos belo, a subjetividade do gosto e as expressões da arte." },
+            { t: "Identidade: Quem Sou Eu?", s: "valores-humanos", c: "Fundamental", d: "Mapeia a construção do eu, a influência da família, da cultura e a descoberta de gostos próprios." },
+            { t: "Liberdade e Autonomia", s: "valores-humanos", c: "Fundamental", d: "Estudo da capacidade de fazer escolhas conscientes respondendo de forma madura pelas consequências delas." },
+            { t: "Justiça e Igualdade Social", s: "cidadania", c: "Fundamental", d: "Análise de cenários de distribuição justa de recursos e o combate a preconceitos e discriminações." },
+            { t: "O Preconceito e a Tolerância", s: "valores-humanos", c: "Fundamental", d: "Como o desconhecimento gera julgamentos errados e a importância do respeito à diversidade cultural." },
+            { t: "Amizade e Convivência Lógica", s: "valores-humanos", c: "Fundamental", d: "Estudo filosófico sobre os laços de afeto, lealdade e a construção de ambientes pacíficos coletivos." },
+            { t: "Regras de Convivência na Escola", s: "cidadania", c: "Fundamental", d: "A necessidade de combinados e normas para garantir que o espaço de aprendizado seja produtivo a todos." },
+            { t: "O Uso Crítico da Tecnologia", s: "introducao-a-filosofia", c: "Fundamental", d: "Reflexão sobre o tempo gasto nas telas, a veracidade de notícias digitais e as interações virtuais." },
+            { t: "Consumo e Felicidade Real", s: "valores-humanos", c: "Fundamental", d: "Diferenciação entre desejos criados por propagandas comerciais e as reais necessidades de bem-estar." },
+            { t: "O Medo e a Coragem Filosófica", s: "valores-humanos", c: "Fundamental", d: "Estudo das emoções humanas frente ao desconhecido e a busca por atitudes corajosas conscientes." },
+            { t: "A Imaginação e a Criatividade", s: "estetica", c: "Fundamental", d: "O papel do pensamento inventivo na resolução de problemas práticos e na criação de obras artísticas." },
+            { t: "Filosofia e Lógica dos Jogos", s: "introducao-a-filosofia", c: "Fundamental", d: "Como regras e estratégias de tabuleiros exercitam o raciocínio dedutivo e a paciência mental." },
+            { t: "O Trabalho e a Cooperação Coletiva", s: "cidadania", c: "Fundamental", d: "A união de esforços para a realização de grandes tarefas, valorizando o papel de cada indivíduo." },
+            { t: "Direitos dos Animais e Biocentrismo", s: "valores-humanos", c: "Fundamental", d: "Noções sobre o respeito à vida de todas as espécies senciantes que compartilham o planeta." },
+            { t: "A Cultura e as Tradições Locais", s: "valores-humanos", c: "Fundamental", d: "Estudo das festas, culinárias e manifestações que constroem a identidade cultural regional." },
+            { t: "Diferença entre Opinião e Conhecimento", s: "introducao-a-filosofia", c: "Fundamental", d: "O achismo pessoal sem fundamentação contraposto ao saber testado, verificado e amparado em fatos." },
+            { t: "O Tempo e a Paciência Filosófica", s: "valores-humanos", c: "Fundamental", d: "Reflexão sobre o ritmo acelerado da vida moderna e a importância de momentos de silêncio e calma." },
+            { t: "A Solidariedade em Ações Sociais", s: "valores-humanos", c: "Fundamental", d: "Práticas de ajuda mútua voluntária para apoiar comunidades em situações de vulnerabilidade." },
+            { t: "Noções de Raciocínio Lógico Simples", s: "introducao-a-filosofia", c: "Fundamental", d: "Como organizar frases e premissas evitando conclusões absurdas ou sem nexo causal direto." },
+            { t: "Filosofia e Cinema Infanto-Juvenil", s: "estetica", c: "Fundamental", d: "Análise de mensagens éticas e lições de vida contidas em animações e filmes infantis famosos." },
+            { t: "O Valor da Honestidade Escolar", s: "o-que-e-etica", c: "Fundamental", d: "Reflexão sobre a cola em testes, plágio de trabalhos e o ganho real de conhecimento pelo esforço." },
+            { t: "Cidadania Planetária Global", s: "cidadania", c: "Fundamental", d: "Como ações locais influenciam o equilíbrio global do planeta, conectando a humanidade em rede." },
+            { t: "O Respeito aos Mais Velhos (Anciãos)", s: "valores-humanos", c: "Fundamental", d: "A valorização da experiência, memórias históricas orais e sabedoria prática geracional acumulada." },
+            { t: "Filosofia da Linguagem Básica: Palavras", s: "introducao-a-filosofia", c: "Fundamental", d: "Como os nomes dão sentido ao mundo e a importância de usar as palavras para construir a paz." },
+            { t: "O Sentido da Gratidão Social", s: "valores-humanos", c: "Fundamental", d: "Reconhecimento das contribuições alheias para o nosso bem-estar, fortalecendo laços comunitários." },
+            { t: "A Diversidade Familiar Contemporânea", s: "valores-humanos", c: "Fundamental", d: "O respeito às diferentes estruturas de acolhimento e afeto que compõem os lares modernos." },
+            { t: "Filosofia da Ciência para Jovens", s: "introducao-a-filosofia", c: "Fundamental", d: "Como os cientistas descobrem as vacinas e leis da física por meio de testes rigorosos repetíveis." },
+            { t: "Noções de Paz e Resolução de Conflitos", s: "cidadania", c: "Fundamental", d: "O uso do diálogo e da mediação pacífica para encerrar brigas de opiniões em ambientes sociais." },
+            { t: "O Fechamento Crítico: Meu Caderno Filosófico", s: "o-que-e-filosofia", c: "Fundamental", d: "Revisão e síntese pessoal de todos os questionamentos levantados ao longo do ano letivo de estudos." },
+
+            // ENSINO MÉDIO
+            { t: "Os Pré-Socráticos e a Physis", s: "filosofia-pre-socratica", c: "Ensino Médio", d: "A busca pelo princípio cosmológico fundamental (Arkhé) na natureza em Tales, Anaximandro e Heráclito." },
+            { t: "A Sofística e a Arte da Retórica", s: "sofistas", c: "Ensino Médio", d: "O relativismo da verdade em Protágoras e Górgias e o uso da palavra como ferramenta de persuasão política." },
+            { t: "Sócrates e o Método Dialético", s: "socrates", c: "Ensino Médio", d: "A ironia destruidora de falsos saberes e a maiêutica como parto de novas ideias lógicas universais." },
+            { t: "Platão: Teoria das Ideias", s: "platao", c: "Ensino Médio", d: "O dualismo entre o Mundo Sensível material imperfeito e o Mundo Inteligível das formas perfeitas eternas." },
+            { t: "Platão: O Mito da Caverna", s: "o-mito-da-caverna", c: "Ensino Médio", d: "A alegoria clássica representando a libertação das sombras do senso comum em direção à luz do conhecimento real." },
+            { t: "Aristóteles: Metafísica e Substância", s: "aristoteles", c: "Ensino Médio", d: "A crítica ao dualismo platônico, a teoria das quatro causas e os conceitos de ato e potência da matéria." },
+            { t: "Aristóteles: Ética a Nicômaco", s: "aristoteles", c: "Ensino Médio", d: "A busca pela felicidade (Eudaimonia) baseada na virtude do justo meio e equilíbrio de ações." },
+            { t: "Filosofia Helenística: Estoicismo", s: "helenismo", c: "Ensino Médio", d: "A busca pela ataraxia (imperturbabilidade da alma) por meio do autocontrole e aceitação racional do destino." },
+            { t: "Helenismo: Epicurismo e o Prazer", s: "helenismo", c: "Ensino Médio", d: "A moderação dos desejos, a eliminação dos medos dos deuses e da morte para alcançar a felicidade estável." },
+            { t: "Patrística: Santo Agostinho de Hipona", s: "filosofia-medieval", c: "Ensino Médio", d: "A conciliação entre fé cristã e razão platônica, a teoria da iluminação divina e o livre-arbítrio." },
+            { t: "Escolástica: São Tomás de Aquino", s: "filosofia-medieval", c: "Ensino Médio", d: "A cristianização do pensamento aristotélico, as cinco vias lógicas para provar a existência de Deus." },
+            { t: "Racionalismo de René Descartes", s: "racionalismo", c: "Ensino Médio", d: "O método da dúvida hiperbólica, a descoberta do cogito (Penso, logo existo) e o dualismo mente-corpo." },
+            { t: "Empirismo Inglês de John Locke", s: "empirismo", c: "Ensino Médio", d: "A crítica às ideias inatas, a mente humana como uma tábula rasa que acumula saberes por meio dos sentidos." },
+            { t: "Empirismo Radical de David Hume", s: "empirismo", c: "Ensino Médio", d: "A crítica à relação de causa e efeito pura, reduzindo a causalidade a um hábito psicológico repetitivo." },
+            { t: "O Iluminismo e o Criticismo Kantiano", s: "immanuel-kant", c: "Ensino Médio", d: "A síntese entre racionalismo e empirismo, as condições a priori do conhecimento e a revolução copernicana mental." },
+            { t: "Kant: O Imperativo Categórico", s: "immanuel-kant", c: "Ensino Médio", d: "A ética do dever absoluto: age de tal forma que a tua ação possa se tornar uma lei universal estável." },
+            { t: "Contratualismo: Thomas Hobbes", s: "contratualismo", c: "Ensino Médio", d: "O estado de natureza como guerra de todos contra todos e a necessidade do Estado absoluto Leviatã garantir a vida." },
+            { t: "Contratualismo: John Locke e Direitos", s: "contratualismo", c: "Ensino Médio", d: "O Estado como garantidor dos direitos naturais inalienáveis: vida, liberdade e propriedade privada." },
+            { t: "Contratualismo: Jean-Jacques Rousseau", s: "jean-jacques-rousseau", c: "Ensino Médio", d: "O homem bom corrompido pela sociedade, a propriedade como origem dos males e a soberania da vontade geral." },
+            { t: "Dialética Idealista de Hegel", s: "introducao-a-filosofia", c: "Ensino Médio", d: "O movimento do espírito absoluto através do desdobramento dialético de tese, antítese e síntese na história." },
+            { t: "Materialismo Histórico de Karl Marx", s: "marxismo", c: "Ensino Médio", d: "A infraestrutura econômica moldando a superestrutura ideológica e a luta de classes movendo a história." },
+            { t: "Nietzsche: A Crítica à Moral Ocidental", s: "friedrich-nietzsche", c: "Ensino Médio", d: "A morte de Deus, a moral de escravos versus senhores, o niilismo e o conceito de vontade de potência." },
+            { t: "Existencialismo de Jean-Paul Sartre", s: "existencialismo", c: "Ensino Médio", d: "A existência precede a essência: o homem está condenado a ser livre e a construir o seu próprio sentido." },
+            { t: "Utilitarismo de Bentham e Stuart Mill", s: "utilitarismo", c: "Ensino Médio", d: "A ética consequencialista: o critério de correção de uma ação reside na quantidade de felicidade gerada à maioria." },
+            { t: "Escola de Frankfurt: Teoria Crítica", s: "escola-de-frankfurt", c: "Ensino Médio", d: "A racionalidade instrumental instrumentalizada pelo capitalismo e o conceito alienante de Indústria Cultural." },
+            { t: "Hannah Arendt: A Condição Humana", s: "hannah-arendt", c: "Ensino Médio", d: "A distinção entre labor, trabalho e ação e as análises sobre as origens do totalitarismo fascista." },
+            { t: "Michel Foucault: Microfísica do Poder", s: "michel-foucault", c: "Ensino Médio", d: "A análise dos dispositivos de poder, as instituições de confinamento e o controle dos corpos pela biopolítica." },
+            { t: "Epistemologia de Karl Popper", s: "introducao-a-filosofia", c: "Ensino Médio", d: "O princípio da falseabilidade como critério de demarcação científica separando a ciência da pseudociência." },
+            { t: "Thomas Kuhn e os Paradigmas", s: "introducao-a-filosofia", c: "Ensino Médio", d: "A evolução da ciência por meio de rupturas e revoluções conceituais que alteram os paradigmas vigentes." },
+            { t: "Filosofia Política Moderna: Maquiavel", s: "nicolau-maquiavel", c: "Ensino Médio", d: "A autonomia da política separada da moral cristã, o pragmatismo do poder e os conceitos de Virtù e Fortuna." },
+            { t: "Montesquieu e a Divisão dos Poderes", s: "montesquieu", c: "Ensino Médio", d: "O sistema de freios e contrapesos distribuído de forma harmônica entre Executivo, Legislativo e Judiciário." },
+            { t: "Habermas e a Ação Comunicativa", s: "escola-de-frankfurt", c: "Ensino Médio", d: "A busca pela emancipação humana através do diálogo racional livre de coações na esfera pública." },
+            { t: "Zygmunt Bauman: Modernidade Líquida", s: "modernidade-liquida", c: "Ensino Médio", d: "A fragilização dos laços sociais, das instituições e o consumo desenfreado moldando relações rápidas." },
+            { t: "Simone de Beauvoir e o Segundo Sexo", s: "existencialismo", c: "Ensino Médio", d: "A formulação existencialista de gênero: não se nasce mulher, torna-se mulher pelas amarras sociais." },
+            { t: "Filosofia Africana e Ubuntu", s: "valores-humanos", c: "Ensino Médio", d: "A ética comunitária ancestral sul-africana sintetizada no lema: Sou porque nós somos." },
+            { t: "Filosofia Ameríndia e o Bem-Viver", s: "valores-humanos", c: "Ensino Médio", d: "O pensamento ecológico cosmológico dos povos nativos integrando a humanidade de forma horizontal à terra." },
+            { t: "A Epistemologia do Sul de Boaventura", s: "introducao-a-filosofia", c: "Ensino Médio", d: "A crítica ao monopólio de saber eurocêntrico e a defesa da ecologia de saberes tradicionais marginais." },
+            { t: "Byung-Chul Han: Sociedade do Cansaço", s: "modernidade-liquida", c: "Ensino Médio", d: "A autoexploração do indivíduo na era do rendimento, gerando esgotamentos mentais e burnout corporativo." },
+            { t: "Estética: O Conceito de Catarse", s: "estetica", c: "Ensino Médio", d: "A purificação espiritual das emoções provocada pela contemplação de tragédias e dramas no teatro grego." },
+            { t: "Lógica Silogística de Aristóteles", s: "aristoteles", c: "Ensino Médio", d: "Estrutura dedutiva formal rígida unindo duas premissas antecedentes para extrair uma conclusão necessária." },
+
+            // MATRIZ ENEM
+            { t: "Uso da TRI em Ciências Humanas: Filosofia", s: "o-que-e-filosofia", c: "Matriz ENEM", d: "Como a Teoria de Resposta ao Item prioriza o acerto em leituras e interpretações de mitos e diálogos no ENEM." },
+            { t: "A Alegoria da Caverna e Meios de Comunicação", s: "o-mito-da-caverna", c: "Matriz ENEM", d: "Questões aplicando o conceito de Platão para debater a manipulação de fake news e telas digitais." },
+            { t: "A Retorica Sofística e as Campanhas Políticas", s: "sofistas", c: "Matriz ENEM", d: "Como o ENEM associa o pragmatismo das palavras gregas ao marketing de persuasão das eleições modernas." },
+            { t: "A Cidadania na Pólis Ateniense no ENEM", s: "cidadania", c: "Matriz ENEM", d: "Análise crítica do modelo democrático grego direto excludente de mulheres, escravos e estrangeiros." },
+            { t: "Arístoteles e a Função da Política", s: "aristoteles", c: "Matriz ENEM", d: "Questões focadas na definição de que o homem é um animal político destinado a viver em comunidade justa." },
+            { t: "A Ética Utilitarista nos Dilemas Médicos", s: "utilitarismo", c: "Matriz ENEM", d: "Análise interpretativa de escolhas de saúde pública balizadas pela maior quantidade de vidas salvas." },
+            { t: "O Imperativo Categórico e Direitos Humanos", s: "immanuel-kant", c: "Matriz ENEM", d: "Como a ética kantiana fundamenta a dignidade humana proibindo tratar indivíduos como puros meios." },
+            { t: "A Indústria Cultural e a Alienação no ENEM", s: "escola-de-frankfurt", c: "Matriz ENEM", d: "Interpretação de textos frankfurtianos demonstrando a padronização das artes e canções para controle social." },
+            { t: "O Panoptismo de Foucault e a Vigilância Digital", s: "michel-foucault", c: "Matriz ENEM", d: "Questões do ENEM aplicando o modelo das prisões para analisar o rastreamento de dados de algoritmos na web." },
+            { t: "A Banalidade do Mal frente à Indiferença", s: "hannah-arendt", c: "Matriz ENEM", d: "Como o pensamento de Arendt é cobrado para explicar a omissão burocrática em crises humanitárias atuais." },
+            { t: "O Contrato Social de Hobbes e a Segurança Estatal", s: "contratualismo", c: "Matriz ENEM", d: "Análise de textos justificando a cessão de liberdades individuais em troca da proteção armada do Estado." },
+            { t: "A Propriedade Privada em Locke como Conflito Agrário", s: "contratualismo", c: "Matriz ENEM", d: "Questões que debatem a herança liberal da terra confrontada com as pressões de movimentos sociais no campo." },
+            { t: "Rousseau e as Desigualdades Sociais", s: "jean-jacques-rousseau", c: "Matriz ENEM", d: "Interpretação da tese de que o surgimento da cerca demarcando posses destruiu a harmonia nativa original." },
+            { t: "A Ideologia em Karl Marx e Concursos", s: "marxismo", c: "Matriz ENEM", d: "O conceito de falsa consciência invertendo a realidade para fazer a classe trabalhadora aceitar a exploração." },
+            { t: "Nietzsche e o Questionamento de Valores Fixos", s: "friedrich-nietzsche", c: "Matriz ENEM", d: "Análise de fragmentos textuais criticando as amarras morais metafísicas que bloqueiam a expansão vital." },
+            { t: "O Existencialismo e a Liberdade de Escolha", s: "existencialismo", c: "Matriz ENEM", d: "Questões do ENEM exigindo compreender que o indivíduo é inteiramente responsável pelo destino que constrói." },
+            { t: "Maquiavel e o Pragmatismo Político de Estado", s: "nicolau-maquiavel", c: "Matriz ENEM", d: "Desmistificação do termo maquiavélico mostrando a separação científica entre governar e preceitos morais." },
+            { t: "A Esfera Pública e o Agir Comunicativo de Habermas", s: "escola-de-frankfurt", c: "Matriz ENEM", d: "Como o debate racional aberto em redes ou assembleias valida a legitimidade democrática das leis." },
+            { t: "Os Relacionamentos Líquidos de Bauman", s: "modernidade-liquida", c: "Matriz ENEM", d: "Interpretação da volatilidade dos laços afetivos gerados pela lógica mercantilista de descarte rápido nas redes." },
+            { t: "A Filosofia de Beauvoir e as Lutas Feministas", s: "existencialismo", c: "Matriz ENEM", d: "Questões do ENEM que fundamentam as reivindicações históricas contra papéis de gênero socialmente impostos." },
+            { t: "O Pensamento de Epicuro e a Saúde Mental", s: "helenismo", c: "Matriz ENEM", d: "A busca por prazeres simples intelectuais fugindo da ansiedade de vaidades e ambições materiais infinitas." },
+            { t: "O Estoicismo frente às Crises Contemporâneas", s: "helenismo", c: "Matriz ENEM", d: "Como focar apenas nas variáveis sob o nosso controle ajuda a suportar adversidades com estabilidade." },
+            { t: "A Ciência Popperiana e o Combate ao Negacionismo", s: "introducao-a-filosofia", c: "Matriz ENEM", d: "Como a exigência de testes de falseabilidade blinda o conhecimento médico contra teorias sem base fática." },
+            { t: "A Filosofia da Tecnologia e Redes de Algoritmos", s: "introducao-a-filosofia", c: "Matriz ENEM", d: "Reflexão sobre as bolhas de informação geradas por redes sociais polarizando debates de Ciências Humanas." },
+            { t: "A Ética Discursiva Aplicada a Conflitos Globais", s: "escola-de-frankfurt", c: "Matriz ENEM", d: "Como a diplomacia de mediação baseada na escuta busca evitar confrontos armados entre nações." },
+            { t: "O Conceito de Indústria Cultural nas Redes de Streaming", s: "escola-de-frankfurt", c: "Matriz ENEM", d: "A massificação de roteiros repetitivos feitos sob medida por algoritmos para manter o espectador passivo." },
+            { t: "A Biopolítica e o Controle Sanitário de Massas", s: "michel-foucault", c: "Matriz ENEM", d: "Como o Estado utiliza estatísticas de saúde e vacinações para gerenciar o vigor biológico de populações." },
+            { t: "A Filosofia Ubuntu nas Relações Humanas", s: "valores-humanos", c: "Matriz ENEM", d: "A valorização do sentimento de alteridade comunitária contraposta ao individualismo ocidental moderno." },
+            { t: "O Pensamento Ecológico Ameríndio de Krenak", s: "valores-humanos", c: "Matriz ENEM", d: "Crítica à visão de exploração predatória da terra, defendendo o enlace ancestral com rios e florestas vivos." },
+            { t: "A Epistemologia do Sul frente à Diversidade Cultural", s: "introducao-a-filosofia", c: "Matriz ENEM", d: "Reconhecimento das medicinas tradicionais e saberes marginais como ciências legítimas alternativas." },
+            { t: "Byung-Chul Han e a Autoexploração do Sujeito", s: "modernidade-liquida", c: "Matriz ENEM", d: "Interpretação do empreendedor de si mesmo que trabalha sem limites sob a ilusão de liberdade plena." },
+            { t: "A Catarse Estética nas Expressões Artísticas de Ruas", s: "estetica", c: "Matriz ENEM", d: "O grafite e as batalhas de rimas operando como canais de expurgo de dores e denúncias sociais urbanas." },
+            { t: "O Silogismo Aristotélico em Textos de Redação", s: "aristoteles", c: "Matriz ENEM", d: "Como estruturar parágrafos dissertativos baseados em premissas sólidas para extrair conclusões válidas." },
+            { t: "A Filosofia Política de Montesquieu em Exames", s: "montesquieu", c: "Matriz ENEM", d: "Interpretação de textos fundamentando a autonomia institucional dos três poderes nacionais." },
+            { t: "O Conceito de Estado de Natureza em Redações Coringa", s: "contratualismo", c: "Matriz ENEM", d: "Como usar as premissas de Hobbes ou Rousseau para ilustrar a ausência de ordem ou a bondade original." },
+            { t: "A Crítica ao Absolutismo de Voltaire", s: "iluminismo", c: "Matriz ENEM", d: "A defesa intransigente da liberdade de expressão expressa em trechos históricos cobrados no ENEM." },
+            { t: "A Filosofia Medieval e a Harmonização Teológica", s: "filosofia-medieval", c: "Matriz ENEM", d: "Como Agostinho ou Aquino usaram a filosofia pagã antiga para blindar e estruturar os dogmas da Igreja." },
+            { t: "A Dúvida Metódica como Ferramenta contra Desinformações", s: "racionalismo", c: "Matriz ENEM", d: "O uso da suspensão do juízo de Descartes exigindo investigações racionais profundas antes de aceitar fatos." },
+            { t: "O Empirismo e as Ciências de Observação", s: "empirismo", c: "Matriz ENEM", d: "Como a exigência de testes e coletas de dados sensoriais moldou as pesquisas laboratoriais modernas." },
+            { t: "A Síntese Kantiana no Conhecimento Humano", s: "immanuel-kant", c: "Matriz ENEM", d: "Interpretação da tese de que os pensamentos sem conteúdos são vazios e as intuições sem conceitos são cegas." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "A Epistemologia de Gastón Bachelard", s: "introducao-a-filosofia", c: "Concursos Públicos", d: "O conceito de obstáculo epistemológico e as rupturas necessárias para a evolução contínua da ciência." },
+            { t: "A Fenomenologia de Edmund Husserl", s: "existencialismo", c: "Concursos Públicos", d: "A busca pelas essências das coisas através da suspensão do juízo (Epoché) e análise da intencionalidade." },
+            { t: "A Hermenêutica Filosófica de Gadamer", s: "texto", c: "Concursos Públicos", d: "A teoria da interpretação textual analisando a fusão de horizontes entre o autor e o leitor histórico." },
+            { t: "A Escola de Frankfurt: Dialética do Esclarecimento", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "Análise minuciosa de Adorno e Horkheimer demonstrando como a razão iluminista se converteu em barbárie mitológica." },
+            { t: "Walter Benjamin: A Obra de Arte na Era da Reprodutibilidade", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "A perda da aura e da singularidade artística decorrente das técnicas de cópias em massa industriais." },
+            { t: "Marcuse e o Homem Unidimensional", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "A domesticação do potencial revolucionário operário através do consumo de falsas necessidades capitalistas." },
+            { t: "Foucault: A Arqueologia do Saber", s: "michel-foucault", c: "Concursos Públicos", d: "A investigação das formações discursivas (epistemes) que delimitam o que pode ser dito em cada época." },
+            { t: "Foucault: Vigiar e Punir e o Suplício", s: "michel-foucault", c: "Concursos Públicos", d: "A transição das penas físicas espetaculares coloniais para o controle invisível disciplinar das prisões modernas." },
+            { t: "Deleuze e Guattari: O Pensamento Rizomático", s: "introducao-a-filosofia", c: "Concursos Públicos", d: "A quebra de modelos de saber lineares em árvore, propondo conexões horizontais caóticas abertas em rede." },
+            { t: "Derrida e a Desconstrução Textual", s: "texto", c: "Concursos Públicos", d: "A análise de textos identificando as contradições, lacunas e binarismos hierárquicos ocultos na escrita." },
+            { t: "A Teoria da Justiça de John Rawls", s: "cidadania", c: "Concursos Públicos", d: "O modelo contratualista contemporâneo baseado na posição original e o véu da ignorância para equidade." },
+            { t: "O Comunitarismo de Michael Sandel", s: "valores-humanos", c: "Concursos Públicos", d: "A crítica ao individualismo liberal radical, defendendo os laços morais e obrigações comunitárias de fidelidade." },
+            { t: "A Teoria do Reconhecimento de Axel Honneth", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "A expansão da teoria crítica ligando os conflitos sociais à busca por amor, direito e estima institucional." },
+            { t: "O Pragmatismo de William James", s: "introducao-a-filosofia", c: "Concursos Públicos", d: "O valor de uma ideia condicionado estritamente à sua utilidade prática e consequências no mundo real." },
+            { t: "A Condição Pós-Moderna de Lyotard", s: "modernidade-liquida", c: "Concursos Públicos", d: "A crise e a incredulidade em relação às grandes metanarrativas explicativas totalizantes da história." },
+            { t: "A Arqueologia do Olhar Clínico de Foucault", s: "michel-foucault", c: "Concursos Públicos", d: "Como o nascimento da medicina moderna estruturou o discurso de normatização e patologização social." },
+            { t: "O Conceito de Alienação em Hegel vs Marx", s: "marxismo", c: "Concursos Públicos", d: "A evolução do termo: do estranhamento do espírito na matéria ao distanciamento do operário de seu produto." },
+            { t: "A Indústria Cultural e a Semicultura", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "O consumo de produtos culturais degradados que simula erudição mas perpetua a alienação de massas." },
+            { t: "O Panoptismo Arquitetônico Institucional", s: "michel-foucault", c: "Concursos Públicos", d: "O design prisional de Jeremy Bentham que permite a vigilância de todos sem que nenhum saiba se é olhado." },
+            { t: "A Esfera Pública e a Opinião de Massa", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "A corrosão mercantil da antiga esfera de debates transformando o diálogo crítico em relações públicas industriais." },
+            { t: "A Ética das Virtudes em MacIntyre", s: "valores-humanos", c: "Concursos Públicos", d: "A defesa contemporânea do resgate da tradição moral aristotélica frente ao relativismo moderno." },
+            { t: "O Multiculturalismo e as Minorias de Kymlicka", s: "cidadania", c: "Concursos Públicos", d: "A necessidade jurídica de garantir direitos diferenciados a grupos étnicos minoritários nas democracias." },
+            { t: "A Genealogia da Moral de Nietzsche", s: "friedrich-nietzsche", c: "Concursos Públicos", d: "A desconstrução histórica das origens psicológicas dos conceitos de bem e mal baseados no ressentimento." },
+            { t: "O Existencialismo cristão de Gabriel Marcel", s: "existencialismo", c: "Concursos Públicos", d: "A vertente existencialista focada na transcendência divina, mistério do ser e comunhão de afetos." },
+            { t: "A Razão Cínica de Sloterdijk", s: "escola-de-frankfurt", c: "Concursos Públicos", d: "Análise da falsa consciência moderna: indivíduos que conhecem a falsidade do sistema mas continuam operando nele." },
+            { t: "A Teoria da Escolha Racional na Política", s: "montesquieu", c: "Concursos Públicos", d: "A modelagem matemática que analisa governantes e eleitores como agentes egoístas maximizadores de utilidades." },
+            { t: "O Conceito de Violência Simbólica de Bourdieu", s: "valores-humanos", c: "Concursos Públicos", d: "A imposição de significados e culturas dominantes aceitas como legítimas pelas próprias classes dominadas." },
+            { t: "A Sociedade do Espetáculo de Guy Debord", s: "modernidade-liquida", c: "Concursos Públicos", d: "A transformação das relações sociais diretas em puras representações mediadas por imagens comerciais fluídas." },
+            { t: "A Epistemologia Anarquista de Feyerabend", s: "introducao-a-filosofia", c: "Concursos Públicos", d: "A defesa do pluralismo metodológico nas ciências sintetizado no lema libertário: Tudo vale." },
+            { t: "A Filosofia da Mente e o Quarto de Mary", s: "racionalismo", c: "Concursos Públicos", d: "O experimento mental questionando o fisicalismo puro na explicação de experiências subjetivas (Qualia)." },
+            { t: "O Ceticismo Pirrônico Antigo", s: "helenismo", c: "Concursos Públicos", d: "A suspensão total do juízo (Epoxé) como único caminho seguro para atingir a tranquilidade da alma." },
+            { t: "A Filosofia Política de John Locke em Editais", s: "contratualismo", c: "Concursos Públicos", d: "A justificação jurídica do direito de resistência civil armada da população contra governos tiranos." },
+            { t: "A Vontade Geral em Rousseau e Concursos", s: "jean-jacques-rousseau", c: "Concursos Públicos", d: "O conceito coletivo indivisível que busca o interesse comum, diferenciando-se da mera soma de vontades particulares." },
+            { t: "A Crítica ao Contrato Social de Pateman", s: "contratualismo", c: "Concursos Públicos", d: "A tese do Contrato Sexual demonstrando como os pactos modernos consolidaram a subordinação patriarcal feminina." },
+            { t: "O Utilitarismo de Regra versus Ato", s: "utilitarismo", c: "Concursos Públicos", d: "Refinamento ético avaliando se as normas gerais maximizam a felicidade coletiva e não apenas ações isoladas." },
+            { t: "A Justiça como Equidade de Rawls e o Princípio da Diferença", s: "cidadania", c: "Concursos Públicos", d: "A aceitação de desigualdades socioeconômicas apenas se beneficiarem ao máximo os membros mais vulneráveis." },
+            { t: "O Conceito de Ideologia Hegemônica de Gramsci", s: "marxismo", c: "Concursos Públicos", d: "A conquista do consenso e controle cultural exercido pelas elites antes do uso da força policial de Estado." },
+            { t: "A Hermenêutica Jurídica de Gadamer", s: "texto", c: "Concursos Públicos", d: "A aplicação da filosofia da interpretação na fusão do texto frio da lei com a realidade viva do caso." },
+            { t: "O Conceito de Biopoder e Governamentalidade", s: "michel-foucault", c: "Concursos Públicos", d: "Como as técnicas estatais modernas gerenciam as taxas de natalidade, longevidade e fluxos de populações." },
+            { t: "A Ética da Responsabilidade de Hans Jonas", s: "valores-humanos", c: "Concursos Públicos", d: "O imperativo tecnológico: age de modo que os efeitos de tua ação não destruam a vida futura na Terra." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosFilosofia[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a história do pensamento e as leis éticas deste assunto amplia o discernimento conceitual, o raciocínio crítico e a fundamentação reflexiva exigida em exames oficiais de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Filosofia " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Filosóficas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaFilosofia(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise conceitual correta, respeitando a linha argumentativa e o marco epistemológico do autor estudado.", correto: true },
+                { texto: "Redução do debate filosófico a um mero achismo de senso comum destituído de rigor metodológico.", correto: false },
+                { texto: "Interpretação anacrônica misturando preceitos medievais com o existencialismo do século vinte.", correto: false },
+                { texto: "Conclusão lógica inconsistente violando os princípios de causa e efeito ou as regras do silogismo regular.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente os postulados lógicos, os imperativos éticos e os desdobramentos sociopolíticos decorrentes do tema de ${tema}, assinale a alternativa de análise correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço reflexivo! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaFilosofia(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

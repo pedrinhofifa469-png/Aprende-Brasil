@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Redação</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Redação</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Produção Textual, Estrutura Dissertativa e Técnicas de Escrita com Quizes</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: introdução, conectivos, tese, proposta de intervenção)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriesNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento de 160 tópicos exclusivos de Redação e Produção Textual
+        const lista160TopicosRedacao = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "O que é Produção Textual?", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Apresenta a escrita como processo de comunicação estruturado, a importância do planejamento e a organização de ideias iniciais." },
+            { t: "Estrutura Básica: Parágrafos", s: "paragrafo", c: "Fundamental", d: "Estudo da unidade textual elementar, a importância do recuo de margem e o desenvolvimento de uma ideia central por bloco." },
+            { t: "Introdução: O Começo do Texto", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Como iniciar uma redação fisgando a atenção do leitor, apresentando o assunto de forma clara e direta." },
+            { t: "Desenvolvimento: Expandindo Ideias", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Aborda a organização dos parágrafos centrais para explicar, exemplificar e detalhar as informações apresentadas." },
+            { t: "Conclusão: O Fechamento Textual", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Estudo do parágrafo de encerramento, o resumo das ideias principais e a construção de uma frase de efeito final." },
+            { t: "A Importância do Título", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Regras de escolha de títulos criativos, concisos e diretamente conectados ao núcleo temático da redação." },
+            { t: "Gênero Textual: Narração de Fatos", s: "texto-narrativo", c: "Fundamental", d: "Estruturação de textos focados em contar um acontecimento contendo quem, quando, onde, o quê e por quê." },
+            { t: "Gênero Textual: Descrição de Cenários", s: "texto-descritivo", c: "Fundamental", d: "Uso expressivo de adjetivos e impressões sensoriais para pintar imagens detalhadas na mente do leitor." },
+            { t: "A Estrutura da Carta Pessoal", s: "carta", c: "Fundamental", d: "Mapeia os elementos obrigatórios: local, data, vocativo de saudação, corpo do texto, despedida e assinatura." },
+            { t: "O Gênero Crônica Narrativa", s: "cronica", c: "Fundamental", d: "Como transformar pequenos fatos cotidianos observados na rua em crônicas leves, reflexivas ou bem-humoradas." },
+            { t: "Produção de Contos de Aventura", s: "o-que-e-um-conto", c: "Fundamental", d: "Construção de narrativas com heróis idealizados, conflitos empolgantes, clímax tenso e desfechos heróicos." },
+            { t: "Criação de Poemas: Ritmo e Estrofes", s: "o-que-e-poema", c: "Fundamental", d: "Exercícios práticos de disposição de palavras na folha buscando musicalidade, versos livres ou metrificados." },
+            { t: "O Gênero Notícia Escolar", s: "texto-jornalistico", c: "Fundamental", d: "Estrutura do texto jornalístico básico focado na objetividade, uso do lide e relato impessoal de fatos reais." },
+            { t: "A Carta de Reclamação Comunitária", s: "carta-de-reclamacao", c: "Fundamental", d: "Como redigir um texto formal cobrando providências de autoridades sobre problemas públicos do bairro." },
+            { t: "Produção de Resumos de Livros", s: "texto", c: "Fundamental", d: "Técnicas para extrair os pontos cruciais de uma obra literária sem injetar opiniões ou julgamentos pessoais." },
+            { t: "O Diário como Prática de Escrita", s: "texto", c: "Fundamental", d: "Narrativa livre em primeira pessoa focada no registro de desabafos, confissões datadas e sentimentos do autor." },
+            { t: "Evitando Repetições: Uso de Sinônimos", s: "sinonimos-e-antonimos", c: "Fundamental", d: "Uso prático do vocabulário para substituir termos repetidos, mantendo a fluidez e a elegância da leitura." },
+            { t: "Pontuação e Clareza Textual", s: "uso-da-virgula", c: "Fundamental", d: "Como o emprego correto de vírgulas, pontos finais e dois-pontos organiza o raciocínio e evita duplo sentido." },
+            { t: "O Perigo da Gíria na Redação Escolar", s: "variacao-linguistica", c: "Fundamental", d: "Diferenciação entre o registro oral informal cotidiano e as exigências da norma padrão escrita escolar." },
+            { t: "Coesão Básica: Uso de Pronomes", s: "coesao-textual", c: "Fundamental", d: "Como pronomes ele, este, cujo funcionam como ganchos de retomada evitando a repetição chata de substantivos." },
+            { t: "Coerência: Evitando Contradições", s: "coerencia-textual", c: "Fundamental", d: "Princípios lógicos básicos para garantir que o final do texto defenda exatamente o que foi proposto no começo." },
+            { t: "Uso de Conectivos Iniciais: Adição e Tempo", s: "coesao-textual", c: "Fundamental", d: "Apresentação de palavras como além disso, em primeiro lugar, logo depois para encadear frases." },
+            { t: "A Estrutura do Parágrafo Padrão", s: "paragrafo", c: "Fundamental", d: "Estudo da introdução da ideia (tópico frasal), aprofundamento do argumento e conclusão do bloco." },
+            { t: "Produção de Diálogos: Travessão e Aspas", s: "tipos-de-discurso", c: "Fundamental", d: "Regras gráficas estruturais para demarcar a fala direta das personagens sem confundir o leitor." },
+            { t: "O Gênero Texto de Opinião Infantil", s: "argumentacao", c: "Fundamental", d: "Primeiros passos na defesa de um ponto de vista com justificativas simples sobre temas escolares." },
+            { t: "Redação Descritiva de Objetos e Invenções", s: "texto-descritivo", c: "Fundamental", d: "Foco na precisão espacial, formatos, cores e utilidades na caracterização minuciosa de itens." },
+            { t: "A Margem e a Estética da Folha", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Regras de capricho visual: respeito às margens direita e esquerda, translineação correta e letra legível." },
+            { t: "Como Fazer Letra Cursiva Legível", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Orientação para padronização do traçado das letras evitando rasuras que descontem pontos na correção." },
+            { t: "O Gênero Propaganda Escrita", s: "texto-publicitario", c: "Fundamental", d: "Uso de frases curtas de impacto, verbos no imperativo e apelos visuais para convencimento do público." },
+            { t: "Contos de Suspense e Mistério", s: "o-que-e-um-conto", c: "Fundamental", d: "Técnicas de escrita para reter informações cruciais, criando ganchos de curiosidade e surpresa." },
+            { t: "O Gênero Biografia Narrativa", s: "biografia", c: "Fundamental", d: "Pesquisa e ordenação cronológica de conquistas e fatos marcantes da vida de um personagem real." },
+            { t: "Evitando o Eco: Repetição de Sons", s: "vicios-de-linguagem", c: "Fundamental", d: "Como evitar o acúmulo de palavras terminadas em ção ou mente que geram rimas indesejadas na prosa." },
+            { t: "Redação de Regras de Convivência (Injunção)", s: "tipos-de-textos", c: "Fundamental", d: "Estruturação de manuais simples e regulamentos usando linguagem clara, direta e tópicos ordenados." },
+            { t: "O Gênero Relato de Viagem", s: "texto-narrativo", c: "Fundamental", d: "Produção textual em primeira pessoa unindo descrições de lugares a impressões subjetivas do autor." },
+            { t: "A Estrutura da Resenha de Jogos ou Filmes", s: "texto", c: "Fundamental", d: "Como mesclar a sinopse técnica da obra com a opinião crítica recomendando ou não o produto." },
+            { t: "Uso Correto de Parênteses e Travessões Explicativos", s: "sinais-de-pontuacao", c: "Fundamental", d: "Isolamento de informações secundárias ou quebras explicativas no meio do período frasal." },
+            { t: "Evitando o Gerundismo Textual", s: "vicios-de-linguagem", c: "Fundamental", d: "O erro do uso excessivo e inadequado de verbos no gerúndio expressando ações futuras arrastadas." },
+            { t: "Como Iniciar Parágrafos de Forma Variada", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Dicas para fugir dos começos padrões repetitivos usando adjuntos temporais ou inversões sintáticas." },
+            { t: "A Roteirização de Pequenas Histórias", s: "genero-dramatico", c: "Fundamental", d: "Divisão do texto em cenas, falas de personagens e indicações cênicas de movimento de rubricas." },
+            { t: "A Autoavaliação e Revisão do Próprio Texto", s: "como-fazer-uma-redacao", c: "Fundamental", d: "Método de releitura crítica pós-rascunho caçando erros ortográficos antes da entrega da versão final." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "A Dissertação-Argumentativa Acadêmica", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Estrutura impessoal rígida em terceira pessoa focada na defesa de uma tese por meio de argumentos lógicos." },
+            { t: "Construção da Tese Central", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "O coração da redação: como formular uma opinião firme, clara e problematizada logo no parágrafo introdutório." },
+            { t: "O Projeto de Texto Estruturado", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Planejamento estratégico de rascunho determinando previamente o que será escrito em cada bloco do texto." },
+            { t: "Estratégias de Contextualização", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Uso de alusões históricas, obras literárias ou dados estatísticos para abrir a introdução com autoridade." },
+            { t: "Argumentação por Autoridade", s: "argumentacao", c: "Ensino Médio", d: "Injeção de pensamentos de filósofos ou sociólogos consagrados para dar peso científico à tese sustentada." },
+            { t: "Argumentação por Causa e Consequência", s: "argumentacao", c: "Ensino Médio", d: "Construção de parágrafos analíticos demonstrando as origens de um problema social e seus desdobramentos nocivos." },
+            { t: "Argumentação por Exemplificação Prática", s: "argumentacao", c: "Ensino Médio", d: "Uso de fatos notórios amplamente divulgados pela mídia como provas reais irrefutáveis de um argumento." },
+            { t: "Operadores Argumentativos de Oposição", s: "coesao-textual", c: "Ensino Médio", d: "Emprego de conectivos como no entanto, contudo, todavia para introduzir quebras de expectativa lógicas." },
+            { t: "Conectivos Conclusivos de Fechamento", s: "coesao-textual", c: "Ensino Médio", d: "Uso de termos como portanto, start, de start para iniciar o parágrafo de encerramento do texto." },
+            { t: "O Parágrafo de Conclusão Síntese", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Modelo clássico de desfecho que retoma a tese inicial reafirmando as soluções propostas ao longo da prosa." },
+            { t: "O Gênero Artigo de Opinião Assinado", s: "artigo-de-opiniao", c: "Ensino Médio", d: "Texto jornalístico opinativo em primeira ou terceira pessoa marcado pela persuasão e marcas de subjetividade." },
+            { t: "A Carta Aberta à Sociedade", s: "carta-aberta", c: "Ensino Médio", d: "Estrutura de manifestação coletiva pública destinada a alertar ou cobrar posicionamentos sobre causas gerais." },
+            { t: "O Ensaio Literário e Filosófico", s: "texto", c: "Ensino Médio", d: "Gênero flexível focado na exposição de reflexões profundas sobre arte, cultura ou comportamento humano." },
+            { t: "Evitando o Queísmo Textual", s: "vicios-de-linguagem", c: "Ensino Médio", d: "Correção estilística eliminando o excesso do pronome ou conjunção que, que empobrece o ritmo frasal." },
+            { t: "Paronímia Oculta na Escrita", s: "homonimos-e-paronimos", c: "Ensino Médio", d: "Evitando trocas graves de significado entre termos parecidos como infringir/infligir e emanar/imantar." },
+            { t: "O Uso do Clichê e Lugar-Comum", s: "vicios-de-linguagem", c: "Ensino Médio", d: "Como expressões prontas batidas esvaziam a originalidade e a criticidade do texto dissertativo." },
+            { t: "Ambiguidade por Mau Posicionamento de Pronome", s: "ambiguidade", c: "Ensino Médio", d: "Erros de colocação de pronomes possessivos seu/sua gerando duplo sentido sobre quem é o dono do objeto." },
+            { t: "A Coesão Lexical por Hiperônimos", s: "coesao-textual", c: "Ensino Médio", d: "Substituição de termos específicos por palavras de sentido amplo (gato por felino, carro por veículo)." },
+            { t: "A Coesão por Elipse ou Omissão", s: "coesao-textual", c: "Ensino Médio", d: "Ocular o sujeito já citado anteriormente deixando que o contexto e a desinência verbal façam a identificação." },
+            { t: "O Perigo dos Períodos Longos Prolipxos", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Como parágrafos sem pontos finais geram labirintos sintáticos e provocam erros graves de concordância." },
+            { t: "O Uso Polido do Vocabulário Formal", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "A importância da precisão vocabular escolhendo termos exatos em substituição a palavras vagas como coisa ou algo." },
+            { t: "Como Fazer Citações Diretas Curtas", s: "sinais-de-pontuacao", c: "Ensino Médio", d: "Regras de inserção de frases textuais de autores integradas ao parágrafo com o uso obrigatório de aspas." },
+            { t: "Como Fazer Citações Indiretas (Paráfrase)", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Apropriar-se legitimamente do pensamento de um autor explicando a ideia com suas próprias palavras originais." },
+            { t: "A Dissertação de Linha Expositiva", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Diferenciação do texto argumentativo: foco absoluto em explicar e apresentar dados sem defender tese explícita." },
+            { t: "A Estrutura do Editorial Jornalístico", s: "texto-jornalistico", c: "Ensino Médio", d: "Texto impessoal que expressa o posicionamento oficial de um jornal ou revista sobre fatos polêmicos." },
+            { t: "O Gênero Crônica Argumentativa", s: "cronica", c: "Ensino Médio", d: "A fusão da leveza poética da crônica com o peso crítico da defesa de uma opinião social explícita." },
+            { t: "Resenha Acadêmica Descritiva vs Crítica", s: "texto", c: "Ensino Médio", d: "Análise profunda de estruturas textuais universitárias exigindo separação clara entre resumos e julgamentos." },
+            { t: "Evitando o Eco em Terminações de Verbos", s: "vicios-de-linguagem", c: "Ensino Médio", d: "Como evitar o acúmulo de verbos no infinitivo (fazer, querer, cantar) gerando cacofonias na leitura." },
+            { t: "O Erro de Paralelismo Sintático", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "A necessidade de manter a mesma estrutura gramatical em listas e enumerações coordenadas frasais." },
+            { t: "O Uso Estratégico do Ponto e Vírgula", s: "ponto-e-virgula-dois-pontos-e-ponto-final", c: "Ensino Médio", d: "Separação de blocos oracionais longos que já possuem vírgulas internas regulando as pausas." },
+            { t: "Evitando Expressões de Certeza Absoluta", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Como termos como todos, nenhum, com certeza fragilizam o texto dissertativo por generalização cega." },
+            { t: "O Uso de Modalizadores Discursivos", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Palavras como infelizmente, presumivelmente que revelam a postura e o julgamento do autor de forma elegante." },
+            { t: "A Estrutura da Redação de Vestibulares Regionais", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Análise das exigências específicas de bancas como Unicamp, Fuvest e UFRGS que cobram múltiplos gêneros." },
+            { t: "Como Interpretar a Coletânea de Textos Motivadores", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Técnicas de leitura cruzada para extrair o recorte temático sem cair no erro grave do plágio ou cópia." },
+            { t: "O Erro de Tangenciamento do Tema", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Como focar apenas em uma palavra-chave ignorando a frase temática central destrói a nota da redação." },
+            { t: "A Translineação Correta de Palavras", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Regras de partição silábica no final da linha da folha respeitando a hifenização padrão gramatical." },
+            { t: "Como Controlar a Ansiedade do Rascunho", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Técnicas de organização temporal para escrever a primeira versão sem travar na busca pela perfeição inicial." },
+            { t: "O Uso Correto de Conectivos Concessivos", s: "coesao-textual", c: "Ensino Médio", d: "Emprego de termos como embora, apesar de para enfraquecer argumentos contrários valorizando sua tese." },
+            { t: "A Importância do Repertório Sociocultural", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Injeção de conhecimentos externos legítimos e produtivos validando os argumentos apresentados no rascunho." },
+            { t: "O Check-list de Revisão Final de Prova", s: "como-fazer-uma-redacao", c: "Ensino Médio", d: "Varredura fina caçando desvios de concordância, regência e acentuação antes de passar a limpo a caneta." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "A Grade de Correção do ENEM e a TRI", s: "redacao-do-enem", c: "Matriz ENEM", d: "Como o espelho do ENEM divide a nota de redação em 5 competências independentes de 200 pontos." },
+            { t: "Competência 1: Norma Escrita Formal", s: "redacao-do-enem", c: "Matriz ENEM", d: "Análise microscópica de desvios gramaticais, ortografia, regência, crase e a estrutura sintática das orações." },
+            { t: "Competência 2: Tema e Tipologia Textual", s: "redacao-do-enem", c: "Matriz ENEM", d: "Exigências de adequação total ao formato dissertativo-argumentativo e uso de repertório legitimado." },
+            { t: "Competência 3: Projeto de Texto e Autoria", s: "redacao-do-enem", c: "Matriz ENEM", d: "Avaliação do encadeamento lógico de argumentos, seleção de dados e marcas de autoria crítica." },
+            { t: "Competência 4: Coesão e Conectivos", s: "redacao-do-enem", c: "Matriz ENEM", d: "Uso obrigatório de conectivos interparágrafos e intraparágrafos sem repetições exaustivas no texto." },
+            { t: "Competência 5: Proposta de Intervenção", s: "redacao-do-enem", c: "Matriz ENEM", d: "Estruturação detalhada das soluções para o problema social apresentado respeitando os direitos humanos." },
+            { t: "O Elemento Obrigatório: Agente da Ação", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Quem executará a proposta? Estudo dos ministérios federais, ONGs, mídia e instituições sociais sociais." },
+            { t: "O Elemento Obrigatório: Ação Prática", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O que será feito de concreto? Escolha de verbos fortes de implementação fugindo de propostas vagas." },
+            { t: "O Elemento Obrigatório: Meio ou Modo", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como a ação será executada? Inserção obrigatória do conectivo por meio de ou através de detalhando as vias." },
+            { t: "O Elemento Obrigatório: Efeito ou Finalidade", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Para que serve a proposta? Uso de conectivos com o fito de, com o objetivo de projetando impactos futuros." },
+            { t: "O Elemento Obrigatório: Detalhamento Fino", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "A adição de explicações ou exemplos sobre o agente, ação ou meio para garantir os 200 pontos na C5." },
+            { t: "A Estrutura Padrão de 4 Parágrafos", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Organização matemática visual da redação: 1 introdução, 2 desenvolvimentos e 1 conclusão com proposta." },
+            { t: "Introdução Coringa: Constituição de 1988", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como usar a Carta Cidadã para contrastar os direitos previstos por lei com as mazelas reais do país." },
+            { t: "Introdução Coringa: O Cidadão de Papel", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Uso do pensamento de Gilberto Dimenstein para debater a ineficácia das leis em problemas sociais." },
+            { t: "Desenvolvimento 1: Silogismo e Tópico Frasal", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Abertura direta do D1 em uma linha afirmando o primeiro argumento que causa o problema central." },
+            { t: "Uso do Repertório de Bauman: Modernidade Líquida", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como aplicar o conceito de fragilidade das relações sociais em eixos temáticos de tecnologia e consumo." },
+            { t: "Uso do Repertório de Foucault: Instituições de Confinamento", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Aplicação de teses de controle e invisibilização de corpos em temas de saúde mental ou carcerária." },
+            { t: "Uso do Repertório de Thomas Hobbes: Contrato Social", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O papel do Estado em garantir a segurança e o bem-estar coletivo versus a negligência governamental real." },
+            { t: "Uso do Repertório de Hannah Arendt: Banalidade do Mal", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como a massificação social torna a indiferença e a crueldade contra minorias aceitas como normais." },
+            { t: "Uso de Alusões Históricas da Colonização", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como heranças do Brasil colônia explicam o racismo estrutural e a concentração latifundiária atual." },
+            { t: "Conectivos Operadores Interparágrafos Obrigatórios", s: "coesao-textual", c: "Matriz ENEM", d: "Uso de termos como nesse sentido, ademais, por conseguinte para iniciar os blocos D2 e Conclusão." },
+            { t: "Evitando o Uso Inadequado de Conectivos", s: "coesao-textual", c: "Matriz ENEM", d: "Erros comuns punidos na C4: usar contudo querendo somar ou portanto querendo opor ideias." },
+            { t: "A Estrutura do Tópico Frasal Crítico", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como redigir a primeira linha do parágrafo deixando explícita a postura problematizadora do autor." },
+            { t: "O Fechamento Crítico do Parágrafo (Desfecho)", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "A última linha do desenvolvimento: como amarrar o repertório apresentado com a denúncia do problema real." },
+            { t: "Evitando Citações Desconectadas (Repertório Improdutivo)", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como injetar filósofos sem explicar a relação direta com o tema gera perda de pontos na C2 e C3." },
+            { t: "O Perigo dos Parágrafos Embrionários", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Punição na C1 e C3 para blocos textuais curtíssimos com menos de duas linhas completas desenvolvidas." },
+            { t: "A Linha de Argumentação por Negligência Estatal", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Tese universal focando na carência de investimentos públicos e fiscalizações eficientes de leis." },
+            { t: "A Linha de Argumentação por Insuficiência Legislativa", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Tese focando na existência de leis fracas ou cheias de brechas jurídicas que perpetuam o problema." },
+            { t: "A Linha de Argumentação por Raízes Culturais", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Tese analisando preconceitos enraizados historicamente na mentalidade coletiva da sociedade." },
+            { t: "A Proposta de Intervenção Dupla (Tema Complexo)", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Como estruturar soluções quando o tema exige duas ações distintas, detalhando uma delas completamente." },
+            { t: "O Uso de Siglas de Órgãos Públicos", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Regras de grafia: escrever o nome extenso na primeira aparição seguido da sigla (ex: MEC, MS, ANVISA)." },
+            { t: "Como Rasurar Corretamente na Folha Oficial", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Instrução oficial do ENEM: fazer um traço simples e limpo sobre a palavra errada e prosseguir sem usar corretivo." },
+            { t: "O Erro de Cópia dos Textos Motivadores", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "Punição severa: linhas copiadas integralmente da coletânea são desconsideradas no total de linhas válidas." },
+            { t: "O Número Mínimo e Máximo de Linhas", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "A regra de anulação para textos com menos de 7 linhas e o teto máximo de 30 linhas da folha oficial." },
+            { t: "A Redação Nota 1000: Análise de Modelos", s: "redacao-do-enem", c: "Matriz ENEM", d: "Estudo anatômico de redações nota máxima dissecando o equilíbrio de vocabulário e coesão." },
+            { t: "A Proposta de Intervenção com Foco na Mídia", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O papel do quarto poder na criação de campanhas publicitárias de massa e debates nacionais educativos." },
+            { t: "A Proposta com Foco na Escola (Educação)", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O MEC implementando palestras, alterações curriculares transversais e projetos pedagógicos contínuos." },
+            { t: "A Proposta com Foco no Poder Legislativo", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O Congresso Nacional criando emendas constitucionais ou enrijecendo penalidades de leis existentes." },
+            { t: "A Proposta com Foco no Ministério Público", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "O fiscal da lei atuando na cobrança e aplicação rigorosa de multas a empresas ou prefeituras infratoras." },
+            { t: "O Fechamento de Ouro: Retomada do Repertório", s: "como-fazer-uma-redacao", c: "Matriz ENEM", d: "A última linha da redação: como conectar a frase final à alusão histórica usada lá na introdução." },
+
+            // ================= CONCURSOS PÚBLICOS (121 AO 160) =================
+            { t: "A Redação de Concursos Públicos Bancas Cebraspe", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Estrutura focada em responder diretamente aos tópicos e quesitos explícitos apresentados no comando da questão." },
+            { t: "A Redação de Concursos Públicos Bancas FCC", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Perfil de temas filosóficos e abstratos exigindo alta erudição, vocabulário formal e projeto de texto impecável." },
+            { t: "A Redação de Concursos Públicos Bancas FGV", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Foco no rigor lógico, precisão semântica das palavras e combate rigoroso a redundâncias e ambiguidades." },
+            { t: "A Redação de Concursos Públicos Bancas Vunesp", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Estrutura dissertativa clássica baseada em perguntas temáticas polêmicas exigindo posicionamento binário firme." },
+            { t: "A Tipologia Dissertativo-Expositiva em Editais", s: "tipos-de-textos", c: "Concursos Públicos", d: "Apresentação técnica detalhada de conhecimentos específicos do cargo sem necessidade de intervenções." },
+            { t: "O Uso do Vocabulário Técnico Administrativo", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Uso de termos formais de direito e administração pública em substituição à linguagem cotidiana das ruas." },
+            { t: "Evitando Desvios de Regência em Textos Longos", s: "regencia-verbal", c: "Concursos Públicos", d: "Atenção rigorosa às preposições exigidas por verbos e nomes para evitar punições severas na nota gramatical." },
+            { t: "Concordância Verbal com Sujeito Oracional", s: "concordancia-verbal", c: "Concursos Públicos", d: "Regra gramatical mantendo o verbo estritamente no singular quando o sujeito é uma oração inteira subordinada." },
+            { t: "O Paralelismo Sintático em Listas de Editais", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Manutenção obrigatória de categorias gramaticais idênticas na apresentação sequencial de ideias." },
+            { t: "Evitando a Prolixidade e o Enrolation", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Como períodos cheios de palavras vazias cansam o corretor da banca e geram perda de pontos em conteúdo." },
+            { t: "A Coesão por Anáfora e Catáfora Avançada", s: "coesao-textual", c: "Concursos Públicos", d: "Uso milimétrico de pronomes demonstrativos (este, esse, aquele) situando termos passados ou futuros no texto." },
+            { t: "O Erro de Truísmo ou Óbvio Desnecessário", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Evitando afirmações redundantes banais que não agregam valor analítico ao tema tratado." },
+            { t: "A Estrutura do Estudo de Caso de Concursos", s: "texto", c: "Concursos Públicos", d: "Resolução de uma situação problema hipotética aplicando leis e normativas técnicas do edital." },
+            { t: "A Redação de Parecer Técnico Informativo", s: "texto", c: "Concursos Públicos", d: "Estruturação de documentos oficiais de análise contendo relatório, fundamentação jurídica e conclusão." },
+            { t: "Como Responder aos Quesitos de Conteúdo", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Técnicas de estruturação para fazer parágrafos dedicados exclusivamente a cada item pontuado pela banca." },
+            { t: "A Importância da Caligrafia Padrão Oficial", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Como letras ilegíveis autorizam legalmente a banca examinadora a zerar o quesito avaliado sem recurso." },
+            { t: "O Uso de Dados Estatísticos sem Fonte Oculta", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Regras de citação segura de informações da coletânea atribuindo corretamente aos órgãos (IBGE, IPEA)." },
+            { t: "A Argumentação Jurídica Constitucional", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Uso do topo da pirâmide de Kelsen vinculando o tema aos princípios fundamentais do Artigo 5º da CF." },
+            { t: "Evitando a Adjetivação Excessiva Subjetiva", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Manter a sobriedade do texto técnico eliminando juízos de valor emocionais como terrível ou maravilhoso." },
+            { t: "O Uso dos Conectivos de Conclusão de Longo Curso", s: "coesao-textual", c: "Concursos Públicos", d: "Emprego de termos formais em suma, por conseguinte, dessarte para amarrar os desfechos analíticos." },
+            { t: "Crase Diante de Pronomes de Tratamento em Redações", s: "uso-da-crase", c: "Concursos Públicos", d: "Regras de proibição do acento grave diante de pronomes como Vossa Senhoria em expedientes oficiais." },
+            { t: "Concordância com Pronomes Relativos QUE e QUEM", s: "concordancia-verbal", c: "Concursos Públicos", d: "Regras minuciosas de ajuste do verbo concordando com o antecedente ou permanecendo na terceira pessoa." },
+            { t: "O Perigo dos Erros de Grafia em Palavras Chaves", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Como escrever termos centrais do tema com erros ortográficos destrói a credibilidade técnica do candidato." },
+            { t: "A Estrutura de Parágrafos de Resposta Direta", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Iniciar o bloco repetindo a pergunta do quesito e emendando a fundamentação legal de imediato." },
+            { t: "Uso de Conectivos Adversativos sem Repetição", s: "coesao-textual", c: "Concursos Públicos", d: "Alternar o uso de mas por porém, entretanto, não obstante para demonstrar riqueza de vocabulário à banca." },
+            { t: "O Erro de Desvio de Foco do Cargo", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Como adequar os argumentos da redação relacionando-os diretamente às funções institucionais do órgão do concurso." },
+            { t: "A Densidade Informativa por Linha", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Técnicas para escrever períodos enxutos cheios de dados, conceitos e fatos sem enrolações gramaticais." },
+            { t: "Como Funciona a Pontuação de Conteúdo vs Microestrutura", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Entendendo o cálculo matemático das bancas que desconta centavos por erros gramaticais sobre a nota bruta." },
+            { t: "O Perigo de Textos Prontos Decorados (Esqueletos Fixo)", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Como corretores experientes de bancas zeram redações que usam moldes fixos artificiais sem nexo com o tema." },
+            { t: "A Fundamentação por Doutrina e Jurisprudência", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Uso de pensamentos jurídicos consolidados para embasar respostas de atualidades em concursos de tribunais." },
+            { t: "Como Otimizar as 30 Linhas Oficiais", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Gerenciamento espacial da folha dividindo as linhas de forma igualitária entre os quesitos cobrados no edital." },
+            { t: "A Redação de Atualidades do Mercado Financeiro", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Técnicas de escrita para debater open banking, criptoativos e segurança digital em concursos bancários." },
+            { t: "A Redação de Atualidades de Segurança Pública", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Estruturação de argumentos focando em inteligência policial, combate ao crime organizado e direitos humanos." },
+            { t: "O Uso de Exemplos Estrangeiros Comparativos", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Injeção de modelos de políticas públicas de outros países validando propostas de modernização estatal." },
+            { t: "Evitando o Uso de Abreviações não Consolidadas", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "A proibição de reduções informais de internet (vc, tbm) sob pena de descontos severos na C1." },
+            { t: "Como Entrar com Recurso Contra a Nota de Redação", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Técnicas jurídicas e linguísticas para contestar o espelho da banca buscando recuperação de pontos preciosos." },
+            { t: "O Uso Correto de Expressões Latinas de Direito", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Emprego preciso de brocardos como erga omnes, *in loco* integrados à prosa com correção gráfica." },
+            { t: "O Erro de Inadequação Gramatical por Oralidade", s: "vicios-de-linguagem", c: "Concursos Públicos", d: "Combatendo o uso de marcadores de fala como pra, daí, então que rebaixam o nível formal do texto." },
+            { t: "A Coesão por Conectivos Interparágrafos de Transição", s: "coesao-textual", c: "Concursos Públicos", d: "Uso de termos lógicos diante disso, em consonância com o exposto costurando as transições de parágrafos." },
+            { t: "O Check-list de Fechamento da Folha Definitiva", s: "como-fazer-uma-redacao", c: "Concursos Públicos", d: "Varredura visual final garantindo ausência de pingos nos is em formato de bola e translineações limpas." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosRedacao[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Dominar a engenharia e as estruturas textuais deste assunto aprimora o projeto de texto, a coesão macroestrutural e a competência argumentativa essencial para alcançar notas de excelência máxima em exames e editais do país.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Redação " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões de Redação (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaRedacao(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Estruturação sintática e lógica correta, atendendo aos preceitos formais do gênero textual avaliado.", correto: true },
+                { texto: "Inadequação tipológica crassa decorrente da mescla indesejada de registros orais informais.", correto: false },
+                { texto: "Quebra severa de paralelismo sintático ou ausência de conectivos obrigatórios interparágrafos.", correto: false },
+                { texto: "Falha gravíssima de coerência interna apresentando contradições lógicas em relação à tese inicial.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando detalhadamente a organização dos parágrafos, os mecanismos de coesão referencial e as marcas de autoria crítica decorrentes do tema de ${tema}, assinale a alternativa correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaRedacao(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

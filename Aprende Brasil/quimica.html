@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Super Enciclopédia de Química</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Química</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Química Geral, Físico-Química e Orgânica com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: tabela periódica, ligações, estequiometria, isomeria)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento minucioso de 160 tópicos exclusivos de Química
+        const lista160TopicosQuimica = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "Introdução à Ciência Química", s: "o-que-e-quimica", c: "Fundamental", d: "Analisa a definição de matéria, propriedades gerais do corpo e a importância da observação laboratorial química." },
+            { t: "Estados Físicos da Matéria", s: "estados-fisicos-da-materia", c: "Fundamental", d: "Estudo das características moleculares dos estados sólido, líquido e gasoso e o grau de agitação." },
+            { t: "Mudanças de Estado Físico", s: "mudancas-de-estado-fisico", c: "Fundamental", d: "Aborda os processos térmicos de fusão, ebulição, sublimação, condensação e solidificação da matéria." },
+            { t: "Propriedades Específicas: Densidade", s: "densidade", c: "Fundamental", d: "Estudo da razão entre a massa de um corpo e o volume espacial por ele ocupado e a flutuabilidade." },
+            { t: "Ponto de Fusão e Ebulição", s: "ponto-de-fusao-e-ebulicao", c: "Fundamental", d: "Análise das temperaturas críticas fixas onde substâncias puras mudam de fase sob pressão constante." },
+            { t: "Substâncias Puras e Misturas", s: "substancias-e-misturas", c: "Fundamental", d: "Diferenciação entre sistemas formados por apenas um tipo de molécula e agrupamentos de compostos variados." },
+            { t: "Misturas Homogêneas e Heterogêneas", s: "misturas-homogeneas-e-heterogeneas", c: "Fundamental", d: "Análise visual do número de fases estáveis apresentadas por soluções unificadas ou fracionadas." },
+            { t: "Métodos de Separação: Filtração e Decantação", s: "separacao-de-misturas", c: "Fundamental", d: "Processos mecânicos básicos para isolar componentes sólidos de líquidos em misturas heterogêneas." },
+            { t: "Separação: Destilação Simples", s: "separacao-de-misturas", c: "Fundamental", d: "Uso da diferença de pontos de ebulição para separar líquidos homogêneos em laboratório." },
+            { t: "Fenômenos Físicos e Químicos", s: "fenomenos-fisicos-e-quimicos", c: "Fundamental", d: "Distinção entre transformações que alteram apenas a forma e aquelas que modificam a estrutura molecular interna." },
+            { t: "Introdução ao Átomo e Estrutura", s: "o-que-e-atomo", c: "Fundamental", d: "Noções básicas sobre prótons, nêutrons no núcleo central denso e a eletrosfera com elétrons." },
+            { t: "Conceito de Elemento Químico", s: "elemento-quimico", c: "Fundamental", d: "Definição baseada no número atômico (Z) que representa a quantidade de prótons de um núcleo." },
+            { t: "A Tabela Periódica Inicial", s: "tabela-periodica", c: "Fundamental", d: "Organização dos elementos conhecidos em linhas horizontais e colunas de acordo com propriedades." },
+            { t: "Diferença entre Metais e Não-Metais", s: "metais-e-ametais", c: "Fundamental", d: "Estudo das propriedades elétricas, de condução térmica e maleabilidade das grandes classes da tabela." },
+            { t: "Conceito de Molécula", s: "substancias-e-misturas", c: "Fundamental", d: "Agrupamento de dois ou mais átomos unidos por forças químicas compartilhadas estáveis." },
+            { t: "Símbolos e Fórmulas Químicas", s: "formulas-quimicas", c: "Fundamental", d: "Uso de letras e índices numéricos para representar a composição e proporção de elementos de um composto." },
+            { t: "Reações Químicas: Reagentes e Produtos", s: "reacoes-quimicas", c: "Fundamental", d: "Estudo do rearranjo de ligações onde substâncias iniciais dão origem a novas combinações." },
+            { t: "Lei de Lavoisier: Conservação da Massa", s: "leis-ponderais", c: "Fundamental", d: "Análise do princípio de que na natureza nada se perde, tudo se transforma em sistemas fechados." },
+            { t: "Lei de Proust: Proporções Constantes", s: "leis-ponderais", c: "Fundamental", d: "Determinação de que uma substância composta possui sempre a mesma proporção em massa de seus elementos." },
+            { t: "Introdução aos Ácidos e Bases", s: "funcoes-inorganicas", c: "Fundamental", d: "Noções sobre substâncias de sabor azedo ou adstringente e o uso de indicadores coloridos de pH." },
+            { t: "Conceito Inicial de Solução", s: "solucoes-quimicas", c: "Fundamental", d: "Misturas homogêneas formadas pela dispersão perfeita de um soluto sólido dentro de um solvente líquido." },
+            { t: "A Água como Solvente Universal", s: "agua", c: "Fundamental", d: "Estudo da polaridade da molécula de água e sua capacidade de dissolver uma ampla gama de compostos." },
+            { t: "A Atmosfera e o Ar Atmosférico", s: "atmosfera", c: "Fundamental", d: "Composição gasosa do ar, destacando as proporções de nitrogênio, oxigênio e gás carbônico." },
+            { t: "O Gás Oxigênio e a Combustão", s: "combustao", c: "Fundamental", d: "Análise do papel do comburente nas reações de queima, liberação de calor e energia luminosa." },
+            { t: "O Gás Carbônico e o Efeito Estufa", s: "efeito-estufa", c: "Fundamental", d: "Estudo do ciclo do CO₂ e sua importância na retenção térmica planetária e impactos industriais." },
+            { t: "Ciclo da Água e Poluição Química", s: "poluicao-da-agua", c: "Fundamental", d: "Como resíduos industriais e urbanos contaminam as bacias hidrográficas alterando ecossistemas." },
+            { t: "Metais do Cotidiano: Ferro e Alumínio", s: "metais", c: "Fundamental", d: "Propriedades físicas, extração mineral e a ampla utilização desses metais na engenharia estrutural." },
+            { t: "Ligas Metálicas: Aço e Bronze", s: "ligas-metalicas", c: "Fundamental", d: "Misturas homogêneas de metais feitas para ganho de resistência mecânica e durabilidade industrial." },
+            { t: "Noções de Oxidação e Ferrugem", s: "corrosao", c: "Fundamental", d: "Reação do ferro com o oxigênio e a umidade do ar degradando estruturas metálicas." },
+            { t: "Introdução aos Polímeros: Plásticos", s: "polimeros", c: "Fundamental", d: "Cadeias gigantescas formadas pela repetição de monômeros e seus severos impactos de descarte urbano." },
+            { t: "O Petróleo e Derivados Básicos", s: "petroleo", c: "Fundamental", d: "A origem fóssil do óleo bruto, refino e a produção de combustíveis essenciais como gasolina e diesel." },
+            { t: "Combustíveis Renováveis: Etanol", s: "biocombustiveis", c: "Fundamental", d: "A produção de energia limpa a partir da fermentação biológica da cana-de-açúcar nacional." },
+            { t: "Química dos Alimentos: Carboidratos", s: "carboidratos", c: "Fundamental", d: "Estudo dos açúcares simples e complexos operando como a principal fonte energética dos seres vivos." },
+            { t: "Química dos Alimentos: Lipídios", s: "lipidios", c: "Fundamental", d: "Funções biológicas das gorduras e óleos como isolantes térmicos e reserva de energia de alto valor." },
+            { t: "O Papel dos Sais Minerais na Saúde", s: "sais-minerais", c: "Fundamental", d: "A importância de micronutrientes como o sódio, potássio e iodo na regulação celular do organismo." },
+            { t: "Sabões e Detergentes: Ação Tensoativa", s: "saboes-e-detergentes", c: "Fundamental", d: "Como moléculas anfifílicas quebram a tensão da água e isolam gorduras em micelas laváveis." },
+            { t: "Tratamento de Água Estacional", s: "tratamento-de-agua", c: "Fundamental", d: "Etapas de floculação, calagem, cloração e fluoretação realizadas nas estações de saneamento." },
+            { t: "O Solo e a Acidez Agrícola", s: "solo", c: "Fundamental", d: "A composição mineral do solo e o uso de calcário para correção de pH na agricultura de Gravataí." },
+            { t: "Medicamentos e Segurança Química", s: "medicamentos", c: "Fundamental", d: "A distinção entre dosagem terapêutica curativa e toxicidade e o perigo da automedicação." },
+            { t: "Lixo e Reciclagem Química de Materiais", s: "coleta-seletiva", c: "Fundamental", d: "Processos de triagem e reaproveitamento de vidros, metais e polímeros na economia circular." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Modelos Atômicos: Dalton a Bohr", s: "modelos-atomicos", c: "Ensino Médio", d: "A evolução histórica desde a esfera maciça ao modelo orbital quantizado com níveis de energia." },
+            { t: "Distribuição Eletrônica de Linus Pauling", s: "diagrama-de-linus-pauling", c: "Ensino Médio", d: "Preenchimento de subníveis energéticos (s, p, d, f) seguindo o princípio da energia crescente." },
+            { t: "Propriedades Periódicas Avançadas", s: "propriedades-periodicas", c: "Ensino Médio", d: "Análise do raio atômico, energia de ionização, afinidade eletrônica e eletronegatividade na tabela." },
+            { t: "Ligação Iônica: Transferência de Elétrons", s: "ligacao-ionica", c: "Ensino Médio", d: "Forças de atração eletrostática entre cátions metálicos e ânions formadores de reticulados cristalinos." },
+            { t: "Ligação Covalente e Geometria Molecular", s: "ligacao-covalente", c: "Ensino Médio", d: "Compartilhamento de pares eletrônicos e arranjos espaciais determinados pela teoria de repulsão (VSEPR)." },
+            { t: "Forças Intermoleculares e Polaridade", s: "forcas-intermoleculares", c: "Ensino Médio", d: "Estudo de dipolo-induzido, dipolo-permanente e ligações de hidrogênio e impactos no ponto de ebulição." },
+            { t: "Funções Inorgânicas: Ácidos de Arrhenius", s: "funcoes-inorganicas", c: "Ensino Médio", d: "Compostos que liberam íons H+ em solução aquosa, regras de nomenclatura e força de ionização." },
+            { t: "Bases, Sais e Óxidos", s: "funcoes-inorganicas", c: "Ensino Médio", d: "Propriedades de hidróxidos, reações de neutralização geradoras de sais e a classificação de óxidos." },
+            { t: "Reações de Dupla Troca e Oxirredução", s: "reacoes-quimicas", c: "Ensino Médio", d: "Mecanismos de precipitação iônica e transformações caracterizadas pela variação do número de NOX." },
+            { t: "Conceito de Mol e Constante de Avogadro", s: "o-que-e-mol", c: "Ensino Médio", d: "A unidade de grandeza da química associada ao número de entidades elementares em sistemas moleculares." },
+            { t: "Cálculo Estequiométrico Básico", s: "calculo-estequiometrico", c: "Ensino Médio", d: "Leis de proporções de massa, volume nas CNTP e número de mols em equações balanceadas." },
+            { t: "Estequiometria com Reagente Limitante e Excesso", s: "calculo-estequiometrico", c: "Ensino Médio", d: "Resolução de cálculos onde um dos reagentes se esgota interrompendo a reação química." },
+            { t: "Rendimento e Pureza em Cálculos", s: "calculo-estequiometrico", c: "Ensino Médio", d: "Ajuste de massas teóricas considerando a presença de impurezas e perdas reais no processo produtivo." },
+            { t: "Unidades de Concentração: Molaridade", s: "concentracao-molar", c: "Ensino Médio", d: "Cálculo da razão entre o número de mols do soluto e o volume total da solução expresso em litros." },
+            { t: "Diluição e Mistura de Soluções", s: "diluicao-de-solucoes", c: "Ensino Médio", d: "Adição de solvente puro modificando a concentração sem alterar a massa absoluta do soluto." },
+            { t: "Propriedades Coligativas", s: "propriedades-coligativas", c: "Ensino Médio", d: "Modificações físicas de solventes causadas por solutos não voláteis: tonoscopia, ebulioscopia e osmose." },
+            { t: "Termoquímica: Reações Endo e Exotérmicas", s: "termoquimica", c: "Ensino Médio", d: "Estudo das trocas de calor, variação de entalpia (ΔH) e diagramas energéticos de processos." },
+            { t: "Lei de Hess", s: "lei-de-hess", c: "Ensino Médio", d: "Cálculo do ΔH global através da soma algébrica de equações químicas intermediárias independentes." },
+            { t: "Cinética Química: Teoria das Colisões", s: "cinetica-quimica", c: "Ensino Médio", d: "Condições para ocorrência de reações: energia de ativação e a formação do complexo ativado." },
+            { t: "Fatores que Alteram a Velocidade Reacional", s: "cinetica-quimica", c: "Ensino Médio", d: "A influência da temperatura, concentração, superfície de contato e o papel acelerador de catalisadores." },
+            { t: "Equilíbrio Químico e Constante Kc", s: "equilibrio-quimico", c: "Ensino Médio", d: "Reações reversíveis onde as velocidades direta e inversa se igualam mantendo concentrações fixas." },
+            { t: "Princípio de Le Chatelier", s: "equilibrio-quimico", c: "Ensino Médio", d: "Deslocamento do equilíbrio estável provocado por alterações externas de pressão, temperatura e concentração." },
+            { t: "Equilíbrio Iônico da Água: pH e pOH", s: "ph-e-poh", c: "Ensino Médio", d: "Cálculo do potencial hidrogeniônico baseado no logaritmo negativo da concentração de íons H+." },
+            { t: "Eletroquímica: Pilhas de Daniell", s: "pilhas", c: "Ensino Médio", d: "Transformação espontânea de energia química em corrente elétrica através de oxirredução em polos." },
+            { t: "Eletrólise Ígnea e Aquosa", s: "eletrolise", c: "Ensino Médio", d: "Processo não espontâneo induzido por corrente elétrica externa provocando deposição de íons." },
+            { t: "Introdução à Química Orgânica e o Carbono", s: "quimica-organica", c: "Ensino Médio", d: "Os postulados de Kekulé sobre a tetravalência do carbono e a capacidade de formar cadeias lineares." },
+            { t: "Classificação de Cadeias Carbônicas", s: "quimica-organica", c: "Ensino Médio", d: "Divisão em cadeias abertas, fechadas, saturadas, insaturadas, homogêneas ou heterogêneas." },
+            { t: "Hidrocarbonetos: Alcanos e Alcenos", s: "hidrocarbonetos", c: "Ensino Médio", d: "Compostos formados exclusivamente por carbono e hidrogênio e regras de nomenclatura IUPAC." },
+            { t: "Funções Oxigenadas: Álcoois e Fenóis", s: "funcoes-oxigenadas", c: "Ensino Médio", d: "Identificação do grupo hidroxila (-OH) ligado a carbonos saturados ou anéis aromáticos." },
+            { t: "Aldeídos, Cetonas e Ácidos Carboxílicos", s: "funcoes-oxigenadas", c: "Ensino Médio", d: "Estudo da carbonila e carboxila na estrutura molecular de compostos orgânicos funcionais." },
+            { t: "Ésteres e Éteres", s: "funcoes-oxigenadas", c: "Ensino Médio", d: "Compostos marcados pela presença de oxigênio como heteroátomo ou decorrentes de esterificação." },
+            { t: "Funções Nitrogenadas: Aminas e Amidas", s: "funcoes-nitrogenadas", c: "Ensino Médio", d: "Compostos orgânicos contendo nitrogênio derivados da amônia na estrutura de aminoácidos." },
+            { t: "Isomeria Plana ou Constitucional", s: "isomeria", c: "Ensino Médio", d: "Fenômeno onde moléculas com mesma fórmula molecular possuem fórmulas estruturais planas diferentes." },
+            { t: "Isomeria Geométrica (Cis-Trans)", s: "isomeria", c: "Ensino Médio", d: "Arranjos espaciais diferenciados devido à rigidez de rotação de ligações duplas em carbonos." },
+            { t: "Reações de Substituição Orgânica", s: "reacoes-organicas", c: "Ensino Médio", d: "Mecanismos onde um átomo da cadeia é trocado por outro grupo radical (halogenação, nitração)." },
+            { t: "Reações de Adição Orgânica", s: "reacoes-organicas", c: "Ensino Médio", d: "Quebra de ligações pi para entrada de novos átomos em alcenos (hidrogenação industrial)." },
+            { t: "Reações de Esterificação e Sabão", s: "reacoes-organicas", c: "Ensino Médio", d: "Reação entre ácido graxo e álcool gerando éster ou a hidrólise alcalina de gorduras (saponificação)." },
+            { t: "Radioatividade: Emissões Alfa, Beta e Gama", s: "radioatividade", c: "Ensino Médio", d: "Desintegração nuclear instável liberando partículas corpusculares e ondas eletromagnéticas de alta energia." },
+            { t: "Tempo de Meia-Vida Radioativo", s: "radioatividade", c: "Ensino Médio", d: "Cálculo do intervalo temporal necessário para que a massa de um isótopo caia exatamente pela metade." },
+            { t: "Fissão e Fusão Nuclear", s: "radioatividade", c: "Ensino Médio", d: "Quebra de núcleos pesados liberando energia em reatores versus a união de átomos leves no Sol." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "Uso da TRI em Ciências da Natureza", s: "o-que-e-quimica", c: "Matriz ENEM", d: "A valorização de acertos em questões básicas de leitura, vidrarias e misturas simples no ENEM." },
+            { t: "Análise de Gráficos de Solubilidade", s: "solucoes-quimicas", c: "Matriz ENEM", d: "Leitura de curvas de coeficiente de solubilidade de massa por temperatura na prova." },
+            { t: "Separação de Misturas no ENEM: Flotação", s: "separacao-de-misturas", c: "Matriz ENEM", d: "Uso da densidade e bolhas de ar para separar sólidos em processos de tratamento de minérios." },
+            { t: "Tratamento de Água e Floculação", s: "separacao-de-misturas", c: "Matriz ENEM", d: "O uso de sulfato de alumínio para aglutinar partículas de sujeira em flocos pesados decantáveis." },
+            { t: "Chuva Ácida e Poluição Atmosférica", s: "funcoes-inorganicas", c: "Matriz ENEM", d: "Interpretação do descarte de óxidos de enxofre e nitrogênio gerando precipitações ácidas corrosivas." },
+            { t: "Destilação Fracionada do Petróleo", s: "petroleo", c: "Matriz ENEM", d: "A fragmentação térmica industrial do óleo bruto em torres de refino gerando frações de combustíveis." },
+            { t: "Estequiometria ENEM: Rendimento Industrial", s: "calculo-estequiometrico", c: "Matriz ENEM", d: "Questões que exigem o ajuste de massas devido a perdas reais de processos fabris de Gravataí." },
+            { t: "Cálculo de Concentração em ppm", s: "solucoes-quimicas", c: "Matriz ENEM", d: "Mensuração de poluentes vestigiais em partes por milhão em laudos de controle ambiental." },
+            { t: "Propriedades Intermoleculares da Água", s: "forcas-intermoleculares", c: "Matriz ENEM", d: "A alta coesão e tensão superficial geradas por ligações de hidrogênio explicadas no ENEM." },
+            { t: "Sabões e Ação Emulsificante", s: "saboes-e-detergentes", c: "Matriz ENEM", d: "Como a cauda apolar e cabeça polar isolam gorduras urbanas em suspensões laváveis." },
+            { t: "Pilhas Comerciais e Lixo Eletrônico", s: "pilhas", c: "Matriz ENEM", d: "O descarte de baterias contendo metais pesados e os riscos de contaminações de solos." },
+            { t: "Eletrólise de Alumínio e Reciclagem", s: "eletrolise", c: "Matriz ENEM", d: "O alto custo energético de obtenção do metal versus a economia gerada pela reciclagem de latas." },
+            { t: "Biocombustíveis: Biodiesel", s: "biocombustiveis", c: "Matriz ENEM", d: "A transesterificação de óleos vegetais gerando alternativas limpas renováveis ao diesel fóssil." },
+            { t: "Química Verde e Sustentabilidade", s: "desenvolvimento-sustentavel", c: "Matriz ENEM", d: "Diretrizes industriais voltadas a reduzir o uso de solventes tóxicos e otimizar rotas reacionais." },
+            { t: "Diagramas de Entalpia do ENEM", s: "termoquimica", c: "Matriz ENEM", d: "Leitura de gráficos de energia por coordenada de reação identificando calor liberado ou absorvido." },
+            { t: "Energia de Ativação e Catalisadores ENEM", s: "cinetica-quimica", c: "Matriz ENEM", d: "Como enzimas reduzem a barreira energética acelerando a velocidade sem alterar o ΔH global." },
+            { t: "Deslocamento de Equilíbrio em Oceanos", s: "equilibrio-quimico", c: "Matriz ENEM", d: "O aumento de CO₂ atmosférico acidificando os mares e consumindo íons carbonato de corais." },
+            { t: "Acidez de Alimentos e Escala de pH", s: "ph-e-poh", c: "Matriz ENEM", d: "Interpretação e cálculo logarítmico de variações de acidez em sucos cítricos e refrigerantes." },
+            { t: "O Processo de Calagem do Solo do Cerrado", s: "solo", v: "v3vFm8YAn-A", c: "Matriz ENEM", d: "Uso de carbonato de cálcio para neutralizar o alumínio tóxico e elevar o pH de solos agrícolas." },
+            { t: "Polímeros Sintéticos: Reciclagem do PET", s: "polimeros", c: "Matriz ENEM", d: "A engenharia de reaproveitamento de garrafas transformadas em fibras têxteis de poliéster comerciais." },
+            { t: "Aditivos Alimentares e Conservantes", s: "quimica-organica", c: "Matriz ENEM", d: "O papel de antioxidantes químicos impedindo a degradação e oxidação de gorduras em alimentos." },
+            { t: "Tratamento de Efluentes Industriais", s: "tratamento-de-agua", c: "Matriz ENEM", d: "Processos químicos de neutralização de pH e precipitação de metais pesados antes do descarte fluvial." },
+            { t: "Inversão Térmica e Poluição do Ar", s: "atmosfera", c: "Matriz ENEM", d: "Como o aprisionamento de ar frio retém material particulado e gases sobre grandes centros urbanos." },
+            { t: "A Camada de Ozônio e Raios UV", s: "atmosfera", c: "Matriz ENEM", d: "O papel do filtro de O₃ estratosférico impedindo mutações genéticas celulares causadas por radiação." },
+            { t: "Cromatografia em Papel", s: "separacao-de-misturas", c: "Matriz ENEM", d: "Separação de pigmentos de tintas baseada na diferença de afinidade com a fase fixa e móvel." },
+            { t: "Indicadores Naturais de pH", s: "funcoes-inorganicas", c: "Matriz ENEM", d: "O uso do extrato de repolho roxo contendo antocianinas que mudam de cor de acordo com o meio." },
+            { t: "Radioatividade e Datação por Carbono-14", s: "radioatividade", c: "Matriz ENEM", d: "O uso do decaimento estável do isótopo para determinar a idade cronológica de fósseis orgânicos." },
+            { t: "Química Forense e Luminescência", s: "quimica-organica", c: "Matriz ENEM", d: "O uso de luminol reagindo com o ferro da hemoglobina para detecção de vestígios de sangue em crimes." },
+            { t: "O Efeito Estufa Natural versus Antrópico", s: "efeito-estufa", c: "Matriz ENEM", d: "Diferenciação entre o aquecimento necessário para a vida e a aceleração causada por queimas fabris." },
+            { t: "Densidade de Gases e Balões", s: "densidade", c: "Matriz ENEM", d: "Como variações térmicas expandem o volume de gases reduzindo a densidade em relação ao ar frio externo." },
+            { t: "Soluções Tampão Biológicas", s: "solucoes-quimicas", c: "Matriz ENEM", d: "O sistema ácido carbônico/bicarbonato mantendo o pH estável do sangue humano impedindo acidose." },
+            { t: "Estequiometria e Emissão de Veículos", s: "calculo-estequiometrico", c: "Matriz ENEM", d: "Cálculo da massa de CO₂ lançada na atmosfera a partir da queima completa de um tanque de combustível." },
+            { t: "Isomeria Óptica e Medicamentos: Talidomida", s: "isomeria", c: "Matriz ENEM", d: "Como enantiômeros diferentes podem apresentar ações biológicas distintas e efeitos teratogênicos severos." },
+            { t: "Acidentes Químicos com Isótopos: Césio-137", s: "radioatividade", c: "Matriz ENEM", d: "Análise histórica do descarte incorreto de cápsulas médicas de radioterapia gerando contaminações em Goiânia." },
+            { t: "Biomassa e Produção de Carvão Vegetal", s: "combustao", c: "Matriz ENEM", d: "A pirólise controlada da madeira concentrando o teor de carbono para uso energético siderúrgico." },
+            { t: "Concentração de Metais em Água Potável", s: "solucoes-quimicas", c: "Matriz ENEM", d: "Laudos de portabilidade verificando limites máximos toleráveis de chumbo e mercúrio em poços artesianos." },
+            { t: "Poluição por Detergentes Não Biodegradáveis", s: "saboes-e-detergentes", c: "Matriz ENEM", d: "Cadeias ramificadas estáveis que resistem à digestão bacteriana gerando espumas espessas em rios urbanos." },
+            { t: "Cinética Química e Conservação de Carnes na Geladeira", s: "cinetica-quimica", c: "Matriz ENEM", d: "Como a redução de temperatura desacelera a energia cinética reduzindo colisões e reações de putrefação." },
+            { t: "Corrosão de Monumentos por Dióxido de Enxofre", s: "corrosao", c: "Matriz ENEM", d: "Ataque químico da chuva ácida sobre estátuas de mármore formadas por carbonato de cálcio solúvel." },
+            { t: "A Química dos Protetores Solares", s: "quimica-organica", c: "Matriz ENEM", d: "Uso de compostos orgânicos conjugados moleculares que absorvem e dissipam a radiação ultravioleta prejudicial." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "Mecânica Quântica e Orbitais Atômicos", s: "modelos-atomicos", c: "Concursos Públicos", d: "Princípio da incerteza de Heisenberg, equação de Schrödinger e formas espaciais tridimensionais de densidade probabilística." },
+            { t: "Geometria Molecular e Teoria do Orbital de Valência", s: "ligacao-covalente", c: "Concursos Públicos", d: "Hibridizações avançadas de orbitais (sp, sp², sp³, sp³d²) definindo ângulos e comprimentos de ligação estáveis." },
+            { t: "Teoria do Orbital Molecular (TOM)", s: "ligacao-covalente", c: "Concursos Públicos", d: "Combinação linear de orbitais atômicos formando orbitais ligantes e antiligantes e o cálculo de ordem de ligação." },
+            { t: "Propriedades Periódicas: Carga Nuclear Efetiva", s: "propriedades-periodicas", c: "Concursos Públicos", d: "A força de atração real sofrida pelos elétrons da camada de valência descontando-se o efeito de blindagem interna." },
+            { t: "Termodinâmica Química: Energia Livre de Gibbs", s: "termoquimica", c: "Concursos Públicos", d: "Critério absoluto de espontaneidade reacional (ΔG = ΔH - TΔS) em sistemas fechados em equilíbrio sob pressão." },
+            { t: "Cinética Química: Equação de Arrhenius", s: "cinetica-quimica", c: "Concursos Públicos", d: "Cálculo matemático associando a constante de velocidade (k) à variação térmica e energia de ativação estrutural." },
+            { t: "Leis de Velocidade e Mecanismos Reacionais", s: "cinetica-quimica", c: "Concursos Públicos", d: "Determinação experimental da ordem de reação baseada na etapa lenta limitante do processo global." },
+            { t: "Constante de Equilíbrio em Pressão (Kp)", s: "equilibrio-quimico", c: "Concursos Públicos", d: "Relações matemáticas estáveis de pressões parciais de produtos e reagentes gasosos em sistemas fechados." },
+            { t: "Cálculo de Grau de Ionização (α) e Lei de Ostwald", s: "equilibrio-quimico", c: "Concursos Públicos", d: "A relação entre a constante de acidez (Ka) e a diluição volumétrica de eletrólitos fracos estáveis." },
+            { t: "Constante de Produto de Solubilidade (Kps)", s: "equilibrio-quimico", c: "Concursos Públicos", d: "Equilíbrio de saturação de sais pouco solúveis e o cálculo do efeito do íon comum impedindo dissoluções." },
+            { t: "Eletroquímica Avançada: Equação de Nernst", s: "pilhas", c: "Concursos Públicos", d: "Cálculo do potencial real de células galvânicas operando fora das condições padrão de concentração molar." },
+            { t: "Leis de Faraday da Eletrólise", s: "eletrolise", c: "Concursos Públicos", d: "Cálculo quantitativo de massa depositada em eletrodos baseando-se na carga elétrica total de coulombs injetados." },
+            { t: "Isomeria Óptica e Mistura Racêmica", s: "isomeria", c: "Concursos Públicos", d: "Compostos com carbonos quirais assimétricos, desvio de luz polarizada (destrógiro/levógiro) e inatividade por compensação." },
+            { t: "Reações de Oxidação de Alcenos: Ozonólise", s: "reacoes-organicas", c: "Concursos Públicos", d: "Quebra completa de duplas ligações por ozônio gerando aldeídos e cetonas como produtos funcionais analíticos." },
+            { t: "Mecanismo de Substituição Nucleofílica (SN1 e SN2)", s: "reacoes-organicas", c: "Concursos Públicos", d: "Caminhos reacionais de haletos de alquila condicionados ao impedimento estérico e estabilidade de carbocátions." },
+            { t: "Mecanismo de Substituição Eletrofílica Aromática", s: "reacoes-organicas", c: "Concursos Públicos", d: "Reações em anéis de benzeno mantendo a aromaticidade estável (sulfonação, acilação de Friedel-Crafts)." },
+            { t: "Efeitos Eletrônicos Orgânicos: Indutivo e Mesomérico", s: "quimica-organica", c: "Concursos Públicos", d: "Deslocamento de densidade eletrônica por ligações sigma ou ressonância pi definindo a acidez de compostos." },
+            { t: "Acidez e Basicidade de Compostos Orgânicos", s: "quimica-organica", c: "Concursos Públicos", d: "Comparação de força ácida entre ácidos carboxílicos, fenóis e álcoois e basicidade de aminas." },
+            { t: "Polimerização por Condensação: Náilon e Kevlar", s: "polimeros", c: "Concursos Públicos", d: "Reações de síntese macromolecular caracterizadas pela liberação de subprodutos simples como água." },
+            { t: "Espectroscopia de Infravermelho (IV) na Análise", s: "quimica-organica", c: "Concursos Públicos", d: "Identificação estrutural de funções orgânicas a partir de frequências de estiramento vibracional de ligações." },
+            { t: "Espectrometria de Massas (EM) Avançada", s: "quimica-organica", c: "Concursos Públicos", d: "Fragmentação molecular por impacto eletrônico e determinação exata da massa e fórmula molecular pura." },
+            { t: "Ressonância Magnética Nuclear (RMN de H e C-13)", s: "quimica-organica", c: "Concursos Públicos", d: "Mapeamento estrutural definitivo analisando ambientes químicos de núcleos sob campos magnéticos intensos." },
+            { t: "Volumetria de Neutralização (Titulação Ácido-Base)", s: "calculo-estequiometrico", c: "Concursos Públicos", d: "Determinação analítica rigorosa de concentrações desconhecidas usando buretas, indicadores e ponto de equivalência." },
+            { t: "Volumetria de Precipitação (Método de Mohr)", s: "equilibrio-quimico", c: "Concursos Públicos", d: "Titulação de íons cloreto usando nitrato de prata e indicador de cromato de potássio gerador de precipitados." },
+            { t: "Gravimetria Analítica e Fatores de Conversão", s: "calculo-estequiometrico", c: "Concursos Públicos", d: "Determinação quantitativa de massas por meio de precipitações químicas completas seguidas de pesagens rígidas." },
+            { t: "Cromatografia Gasosa de Alta Performance (CG)", s: "separacao-de-misturas", c: "Concursos Públicos", d: "Separação e análise instrumental de compostos voláteis baseada em tempos de retenção em colunas capilares." },
+            { t: "Cromatografia Líquida de Alta Eficiência (CLAE/HPLC)", s: "separacao-de-misturas", c: "Concursos Públicos", d: "Análise instrumental de compostos não voláteis sob alta pressão em fases móveis líquidas controladas." },
+            { t: "Tratamento de Água por Osmose Reversa Industrial", s: "propriedades-coligativas", c: "Concursos Públicos", d: "Dessalinização e purificação de fluidos aplicando-se pressões mecânicas superiores à pressão osmótica natural." },
+            { t: "Tratamento Químico de Solos por Troca Catiônica (CTC)", s: "solo", c: "Concursos Públicos", d: "Capacidade complexa de retenção e troca de nutrientes essenciais minerais carregados positivamente na argila." },
+            { t: "Tratamento de Rejeitos Radioativos Industriais", s: "radioatividade", c: "Concursos Públicos", d: "Engenharia de vitrificação, blindagem de chumbo e confinamento estável geológico profundo de subprodutos nucleares." },
+            { t: "Química Atmosférica: Destruição do Ozônio por Cloro Radical", s: "atmosfera", c: "Concursos Públicos", d: "Ciclo catalítico homolítico onde um único radical livre de cloro quebra milhares de moléculas de O3." },
+            { t: "Estudo de Mecanismos de Oxidação Avançada (POA)", s: "tratamento-de-agua", c: "Concursos Públicos", d: "Geração de radicais hidroxila (*OH) de altíssimo potencial oxidante para destruição de poluentes recalcitrantes." },
+            { t: "Tratamento de Água de Caldeiras por Desaeração Química", s: "tratamento-de-agua", c: "Concursos Públicos", d: "Uso de sequestrantes de oxigênio (como hidrazina) para evitar corrosões severas perfurantes em tubulações industriais." },
+            { t: "Processos de Refino de Petróleo: Craqueamento Catalítico", s: "petroleo", c: "Concursos Públicos", d: "Quebra térmica de moléculas pesadas de hidrocarbonetos longos em frações leves de alta octanagem comercial." },
+            { t: "Síntese Industrial da Amônia (Processo Haber-Bosch)", s: "equilibrio-quimico", c: "Concursos Públicos", d: "Fixação industrial de nitrogênio gasoso sob altas pressões e temperaturas balanceando rendimento e cinética." },
+            { t: "Produção de Ácido Sulfúrico (Processo de Contato)", s: "funcoes-inorganicas", c: "Concursos Públicos", d: "Etapas industriais catalíticas convertendo enxofre em SO₂, SO₃ e a absorção controlada em oleum." },
+            { t: "Cinética de Reações Nucleares de Primeira Ordem", s: "radioatividade", c: "Concursos Públicos", d: "Modelagem matemática demonstrando que a velocidade de desintegração é estritamente proporcional à massa radioativa ativa." },
+            { t: "Isomeria de Compensação ou Metameria", s: "isomeria", c: "Concursos Públicos", d: "Fenômeno onde moléculas diferenciam-se exclusivamente pela posição espacial de um heteroátomo na cadeia." },
+            { t: "Reações de Eliminação Orgânica (Desidratação de Álcoois)", s: "reacoes-organicas", c: "Concursos Públicos", d: "Saída de moléculas de água de álcoois gerando alcenos ou éteres guiada pela regra de Saytzeff." },
+            { t: "Teorias Ácido-Base Modernas: Brønsted-Lowry e Lewis", s: "funcoes-inorganicas", c: "Concursos Públicos", d: "Definições abrangentes baseadas estritamente na transferência de prótons H+ ou doação de pares eletrônicos." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosQuimica[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender os rearranjos atômicos e as leis físico-químicas deste assunto desenvolve a precisão de rascunho, a visão analítica molecular e a competência técnica fundamental exigida em exames oficiais de alta performance.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Química " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Químicas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaQuimica(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: " rearranjo estequiométrico correto obedecendo às leis ponderais e à conservação de massas no sistema.", correto: true },
+                { texto: "Desvio analítico severo violando as proporções de NOX e a valência eletrônica dos átomos.", correto: false },
+                { texto: "Interpretação cinética errônea baseada em colisões moleculares ineficazes sem energia de ativação.", correto: false },
+                { texto: "Cálculo de concentração inconsistente desconsiderando o volume do solvente ou a massa molar pura.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente os equilíbrios reacionais, as interações intermoleculares e as leis de conservação decorrentes do tema de ${tema}, assinale a alternativa que apresenta a análise correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaQuimica(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

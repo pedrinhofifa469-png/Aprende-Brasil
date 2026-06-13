@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Geografia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Geografia</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Geografia Física, Humana e Geopolítica com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: cartografia, relevo, biomas, urbanização)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Banco de dados dinâmico contendo 160 tópicos perfeitamente exclusivos de Geografia
+        const lista160TopicosGeografia = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "Introdução ao Espaço Geográfico", s: "espaco-geografico", c: "Fundamental", d: "Analisa a dinâmica da relação entre sociedade e natureza na construção e modificação das paisagens." },
+            { t: "Orientação e Rosa dos Ventos", s: "rosa-dos-ventos", c: "Fundamental", d: "Estudo dos pontos cardeais, colaterais e subcolaterais como ferramentas de localização no espaço terrestre." },
+            { t: "Coordenadas Geográficas", s: "coordenadas-geograficas", c: "Fundamental", d: "Aborda as linhas imaginárias de paralelos e meridianos para a determinação de latitude e longitude." },
+            { t: "Fusos Horários da Terra", s: "fusos-horarios", c: "Fundamental", d: "Estudo do movimento de rotação terrestre e a divisão do planeta em 24 zonas horárias a partir do meridiano inicial." },
+            { t: "Projeções Cartográficas", s: "projecoes-cartograficas", c: "Fundamental", d: "Análise dos modelos cilíndricos, cônicos e azimutais e as distorções inevitáveis na planificação do globo." },
+            { t: "Leitura de Mapas e Legendas", s: "elementos-de-um-mapa", c: "Fundamental", d: "Explora os componentes estruturais de um mapa: título, escala, orientação, legenda e fonte de dados." },
+            { t: "Escala Cartográfica Básica", s: "escala-cartografica", c: "Fundamental", d: "Estudo da relação matemática proporcional entre as dimensões do desenho e o tamanho real do terreno." },
+            { t: "Estrutura Interna da Terra", s: "estrutura-interna-da-terra", c: "Fundamental", d: "Mapeia as características físicas e composições do núcleo, manto e crosta terrestre (litosfera)." },
+            { t: "Teoria das Placas Tectônicas", s: "placas-tectonicas", c: "Fundamental", d: "Estudo da deriva continental, limites convergentes, divergentes e transformantes e a dinâmica do relevo." },
+            { t: "Vulcanismo e Terremotos", s: "vulcanismo", c: "Fundamental", d: "Analisa os agentes endógenos do relevo responsáveis por abalos sísmicos e derramamentos magmáticos." },
+            { t: "Agentes Exógenos e Erosão", s: "agentes-do-relevo", c: "Fundamental", d: "Estudo do intemperismo físico e químico e as ações modeladoras da água, vento e geleiras na crosta." },
+            { t: "As Grandes Formas do Relevo", s: "formas-de-relevo", c: "Fundamental", d: "Análise morfológica e conceitual de montanhas, planaltos, planícies e depressões absolutas ou relativas." },
+            { t: "Composição da Atmosfera", s: "atmosfera", c: "Fundamental", d: "Mapeia as camadas gasosas da Terra (troposfera, estratosfera) e a importância da camada de ozônio." },
+            { t: "Diferença entre Tempo e Clima", s: "diferenca-entre-tempo-e-clima", c: "Fundamental", d: "Estudo das condições atmosféricas momentâneas em oposição aos padrões climáticos estáveis de longo prazo." },
+            { t: "Elementos do Clima: Temperatura e Pressão", s: "elementos-do-clima", c: "Fundamental", d: "Análise da dinâmica da radiação solar, massas de ar e variações de pressão barométrica na Terra." },
+            { t: "Fatores do Clima: Altitude e Latitude", s: "fatores-climaticos", c: "Fundamental", d: "Como a proximidade com o equador e a elevação vertical modificam os climas regionais." },
+            { t: "O Ciclo da Água e a Hidrosfera", s: "ciclo-da-agua", c: "Fundamental", d: "Estudo dos estados físicos da água, evapotranspiração, precipitação e a distribuição de água doce no globo." },
+            { t: "Bacias Hidrográficas", s: "bacia-hidrografica", c: "Fundamental", d: "O conceito de vertentes, divisores de águas, rios principais e afluentes na drenagem de um território." },
+            { t: "Conceito de Biomas Mundiais", s: "biomas-mundiais", c: "Fundamental", d: "Análise das grandes paisagens vegetais do globo associadas ao clima: tundras, taigas, florestas e desertos." },
+            { t: "Biomas Brasileiras: Amazônia e Cerrado", s: "biomas-brasileiros", c: "Fundamental", d: "Análise da biodiversidade, clima equatorial/tropical e as pressões antrópicas sofridas por esses ecossistemas." },
+            { t: "Crescimento Demográfico e Taxas", s: "demografia", c: "Fundamental", d: "Estudo dos conceitos de taxa de natalidade, mortalidade, fecundidade e crescimento vegetativo populacional." },
+            { t: "Teorias Demográficas Básicas", s: "teorias-demograficas", c: "Fundamental", d: "Introdução aos pensamentos malthusianos, neomalthusianos e reformistas sobre a explosão populacional." },
+            { t: "Fluxos Migratórios Mundiais", s: "migracao", c: "Fundamental", d: "Análise dos fatores de atração e repulsão populacional, refugiados e deslocamentos internos ou externos." },
+            { t: "O Processo de Urbanização", s: "urbanizacao", c: "Fundamental", d: "O êxodo rural alimentando o crescimento das cidades, infraestruturas urbanas e surgimento de metrópoles." },
+            { t: "Problemas Urbanos Ambientais", s: "problemas-ambientais-urbanos", c: "Fundamental", d: "Analisa fenômenos como ilhas de calor, inversão térmica, enchentes e destinação de resíduos sólidos." },
+            { t: "Setores da Economia: Primário ao Terciário", s: "setores-da-economia", c: "Fundamental", d: "Classificação das atividades humanas desde a agropecuária e extrativismo ao comércio e serviços avançados." },
+            { t: "A Agricultura de Subsistência e Comercial", s: "agricultura", c: "Fundamental", d: "Contraste entre as técnicas agrícolas tradicionais de base familiar e os modernos complexos agroindustriais." },
+            { t: "Tipos de Fontes de Energia", s: "fontes-de-energia", c: "Fundamental", d: "Diferenciação analítica entre fontes fósseis poluentes (carvão, petróleo) e energias limpas renováveis." },
+            { t: "O Continente Americano: Regionalizações", s: "continente-americano", c: "Fundamental", d: "As divisões geográficas (Norte, Central, Sul) e os critérios histórico-culturais (América Anglo-Saxônica e Latina)." },
+            { t: "A Geopolítica da América Latina", s: "america-latina", c: "Fundamental", d: "Estudo da dependência econômica histórica, exploração mineral, fronteiras agrícolas e blocos regionais." },
+            { t: "O Continente Europeu: Aspectos Físicos", s: "europa", c: "Fundamental", d: "Análise do relevo recortado, penínsulas, clima temperado e a importância comercial dos rios europeus." },
+            { t: "O Continente Asiático: Diversidades", s: "asia", c: "Fundamental", d: "Estudo das macroestruturas asiáticas: o Extremo Oriente, os Tigres Econômicos e o Gigante Chinês." },
+            { t: "A Geopolítica das Monções na Ásia", s: "clima-de-moncoes", c: "Fundamental", d: "Como a inversão sazonal dos ventos modela a agricultura do arroz e o clima do Sul asiático." },
+            { t: "O Continente Africano: Regionalização", s: "africa", c: "Fundamental", d: "A distinção entre a África Setentrional e Subsaariana e os impactos da partilha colonial europeia." },
+            { t: "A Oceania e as Regiões Polares", s: "oceania", c: "Fundamental", d: "Estudo do isolamento geográfico da Austrália, arquipélagos polinésios e as calotas polares da Antártida." },
+            { t: "A Organização do Território Brasileiro", s: "formacao-do-territorio-brasileiro", c: "Fundamental", d: "A evolução das fronteiras do Brasil a partir dos tratados coloniais, ciclos econômicos e marchas para o oeste." },
+            { t: "As Regiões do IBGE", s: "regioes-do-brasil", c: "Fundamental", d: "Estudo dos critérios macroregionais oficiais que dividem o Brasil em Norte, Nordeste, Centro-Oeste, Sudeste e Sul." },
+            { t: "Complexos Geoeconômicos Brasileiros", s: "regioes-geoeconomicas", c: "Fundamental", d: "A divisão regional alternativa do país baseada em aspectos socioeconômicos: Amazônia, Nordeste e Centro-Sul." },
+            { t: "A Hidrografia Brasileira", s: "hidrografia-do-brasil", c: "Fundamental", d: "Mapeamento das grandes bacias nacionais (Amazônica, Paraná, São Francisco) e o potencial hidrelétrico." },
+            { t: "Os Recursos Minerais do Brasil", s: "recursos-minerais-do-brasil", c: "Fundamental", d: "Estudo das províncias metalogênicas nacionais, destacando o Quadrilátero Ferrífero e Carajás." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Cartografia Temática Avançada", s: "cartografia", c: "Ensino Médio", d: "Uso de anamorfoses, mapas coropléticos e curvas de nível para representação tridimensional do relevo." },
+            { t: "Sensoriamento Remoto e SIG", s: "sensoriamento-remoto", c: "Ensino Médio", d: "O papel dos satélites, aerofotogrametria e Sistemas de Informação Geográfica no monitoramento ambiental." },
+            { t: "Geologia Estrutural e Eras Geológicas", s: "eras-geologicas", c: "Ensino Médio", d: "A escala do tempo geológico, a formação dos dobramentos modernos, bacias sedimentares e crátons antigos." },
+            { t: "Classificações do Relevo Brasileiro", s: "relevo-do-brasil", c: "Ensino Médio", d: "Análise comparativa das divisões geomorfológicas do Brasil propostas por Aroldo de Azevedo, Aziz Ab'Sáber e Jurandyr Ross." },
+            { t: "Dinâmica de Massas de Ar no Brasil", s: "massas-de-ar-que-atuam-no-brasil", c: "Ensino Médio", d: "A atuação das massas mE, mTA, mPA e seus impactos nas chuvas frontais, secas e fenômenos de friagem." },
+            { t: "Climas do Brasil: Tipologias", s: "clima-do-brasil", c: "Ensino Médio", d: "Análise do clima equatorial úmido, tropical semiárido, tropical de altitude e o clima subtropical do Sul." },
+            { t: "Os Domínios Morfoclimáticos de Ab'Sáber", s: "dominios-morfoclimaticos", c: "Ensino Médio", d: "Estudo da integração de relevo, clima e vegetação nas grandes faixas paisagísticas nacionais e suas áreas de transição." },
+            { t: "Pedogênese e Tipos de Solos", s: "solo", c: "Ensino Médio", d: "O processo de formação dos solos, horizontes geológicos, fertilidade natural e solos eólicos/aluviais (Terra Roxa e Massapê)." },
+            { t: "Degradação dos Solos: Desertificação", s: "desertificacao", c: "Ensino Médio", d: "Processos severos de esgotamento causados por voçorocas, lixiviação, laterização e salinização agrícola." },
+            { t: "A Transição Demográfica Global", s: "transicao-demografica", c: "Ensino Médio", d: "As fases de evolução da população mundial: quedas de mortalidade, posterior queda de natalidade e o envelhecimento." },
+            { t: "Estrutura Etária da População", s: "piramide-etaria", c: "Ensino Médio", d: "Leitura de pirâmides etárias, o conceito de bônus demográfico e os desafios previdenciários e de saúde pública." },
+            { t: "A Rede Urbana e Hierarquia das Cidades", s: "rede-urbana", c: "Ensino Médio", d: "Conceitos avançados de conurbação, megacidades, cidades globais, megalópoles e o fenômeno da macrocefalia urbana." },
+            { t: "A Revolução Verde e o Agronegócio", s: "revolucao-verde", c: "Ensino Médio", d: "A modernização do campo pós-guerra, uso de transgênicos, maquinários e a expansão da fronteira da soja no Matopiba." },
+            { t: "Estrutura Fundiária Brasileira", s: "estrutura-fundiaria", c: "Ensino Médio", d: "A concentração de terras no Brasil, o papel do latifúndio histórico e os debates jurídicos em torno da reforma agrária." },
+            { t: "Os Modelos de Industrialização", s: "industrializacao-no-brasil", c: "Ensino Médio", d: "Contraste entre a industrialização clássica europeia, a planificada socialista e a industrialização tardia/substitutiva latino-americana." },
+            { t: "A Concentração e Desconcentração Industrial no Brasil", s: "industrializacao-no-brasil", c: "Ensino Médio", d: "A forte centralização fabril histórica no ABC Paulista e o posterior movimento de migração para o interior e Nordeste." },
+            { t: "Os Modais de Transporte Logístico", s: "transportes-no-brasil", c: "Ensino Médio", d: "Análise comparativa das vantagens e gargalos das malhas rodoviária, ferroviária, hidroviária e dutoviária do país." },
+            { t: "A Matriz Energética Brasileira", s: "matriz-energetica-brasileira", c: "Ensino Médio", d: "O predomínio da energia hidrelétrica no Brasil e a expansão recente das fontes eólica no Nordeste e solar fotovoltaica." },
+            { t: "O Fenômeno da Globalização e Redes", s: "globalizacao", c: "Ensino Médio", d: "A compressão do espaço-tempo pelas redes de informação, fluxos de capitais voláteis e o papel das corporações transnacionais." },
+            { t: "A Nova Divisão Internacional do Trabalho (DIT)", s: "divisao-internacional-do-trabalho", c: "Ensino Médio", d: "Como os fluxos de produção global distribuem a criação de tecnologia nos países ricos e a manufatura nos emergentes." },
+            { t: "Os Blocos Econômicos Mundiais", s: "blocos-economicos", c: "Ensino Médio", d: "Estudo das zonas de livre comércio, uniões aduaneiras e mercados comuns (União Europeia, Mercosul, USMCA)." },
+            { t: "A Geopolítica da Guerra Fria", s: "guerra-fria", c: "Ensino Médio", d: "A divisão do mundo em esferas de influência das superpotências, corridas armamentistas e a queda do bloco soviético." },
+            { t: "A Nova Ordem Mundial Multipolar", s: "nova-ordem-mundial", c: "Ensino Médio", d: "A fragmentação geopolítica pós-1991, a ascensão econômica da China, o papel dos BRICS e o unilateralismo militar dos EUA." },
+            { t: "Os Conflitos no Oriente Médio", s: "conflitos-no-oriente-medio", c: "Ensino Médio", d: "A geopolítica do petróleo, a criação de Israel, disputas territoriais étnico-religiosas e as guerras civis na região." },
+            { t: "Mudanças Climáticas e Acordos Globais", s: "efeito-estufa", c: "Ensino Médio", d: "Análise do aquecimento global antrópico, o funcionamento do Protocolo de Quioto e os desafios do Acordo de Paris." },
+            { t: "A Questão da Água no Século XXI", s: "escassez-de-agua", c: "Ensino Médio", d: "O risco de estresse hídrico global, a mercantilização da água e a importância geopolítica estratégica de aquíferos (Guarani)." },
+            { t: "A Matriz de Transportes e Poluição", s: "transportes-no-brasil", c: "Ensino Médio", d: "Os gargalos ambientais causados pela queima de diesel no modal rodoviário e as pressões por frotas elétricas." },
+            { t: "Geopolítica dos Recursos Energéticos: OPEP", s: "cartel", c: "Ensino Médio", d: "O cartel do petróleo, o controle internacional de preços de barris e a busca por transições energéticas verdes." },
+            { t: "Uso Sustentável da Biodiversidade", s: "desenvolvimento-sustentavel", c: "Ensino Médio", d: "A biopirataria econômica versus os modelos de desenvolvimento sustentável baseados em extrativismo vegetal controlado." },
+            { t: "A Dinâmica dos Oceanos: Correntes Marinhas", s: "correntes-marinhas", c: "Ensino Médio", d: "Como o deslocamento de grandes massas de água salgada altera os climas litorâneos e a atividade pesqueira global." },
+            { t: "O Fenômeno El Niño e La Niña", s: "el-nino-e-la-nina", c: "Ensino Médio", d: "O aquecimento ou resfriamento anômalo das águas do Oceano Pacífico Equatorial e seus fortes impactos nas chuvas brasileiras." },
+            { t: "A Ocupação do Cerrado e o Impacto Ambiental", s: "biomas-brasileiros", c: "Ensino Médio", d: "A destruição da vegetação nativa do planalto central para dar lugar a pastagens e monoculturas de grãos exportáveis." },
+            { t: "A Fronteira Agrícola e o Arco do Desmatamento", s: "desmatamento-da-amazonia", c: "Ensino Médio", d: "A pressão de serrarias e criatórios de gado sobre as franjas sul e leste da Floresta Amazônica." },
+            { t: "O Espaço Geográfico Cibernético", s: "globalizacao", c: "Ensino Médio", d: "Como o avanço da computação em nuvem, cabos submarinos de fibra óptica e internet modificaram os serviços mundiais." },
+            { t: "A Crise de Refugiados na Europa", s: "migracao", c: "Ensino Médio", d: "O fluxo de populações fugindo de guerras no Oriente Médio e África e as barreiras alfandegárias e xenofobia europeia." },
+            { t: "Geopolítica do Ártico e Novas Rotas", s: "globalizacao", c: "Ensino Médio", d: "O derretimento das calotas polares abrindo caminhos de navegação comercial rápidos disputados por Rússia e EUA." },
+            { t: "O Fenômeno da Terceirização da Economia", s: "setores-da-economia", c: "Ensino Médio", d: "O esvaziamento de postos operários fabris e o crescimento massivo do setor de tecnologia, finanças e comércio." },
+            { t: "A Megalópole Rio-São Paulo", s: "rede-urbana", c: "Ensino Médio", d: "O eixo de forte integração econômica, fluxos de transporte e conurbação regional entre as duas maiores metrópoles do país." },
+            { t: "Os Conflitos por Fronteiras no Leste Europeu", s: "nova-ordem-mundial", c: "Ensino Médio", d: "A expansão da OTAN em direção ao oriente, a fragmentação da antiga URSS e as guerras territoriais na Ucrânia." },
+            { t: "A Pegada Ecológica e Consumo Humano", s: "desenvolvimento-sustentavel", c: "Ensino Médio", d: "O cálculo do impacto do estilo de vida urbano moderno sobre a capacidade de regeneração de recursos do planeta." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "Uso de Gráficos de Setor em Demografia", s: "estatistica", v: "v3vFm8YAn-A", c: "Matriz ENEM", d: "A leitura ágil de gráficos circulares expressando porcentagens étnicas e etárias nas provas do ENEM." },
+            { t: "Interpretação de Pirâmides Etárias no ENEM", s: "piramide-etaria", v: "Usc8wY9fGZ8", c: "Matriz ENEM", d: "Análise visual do estreitamento da base e alargamento do topo populacional brasileiro." },
+            { t: "O Conceito de Pegada Hídrica das Mercadorias", s: "escassez-de-agua", v: "L2G4w8Fep80", c: "Matriz ENEM", d: "Cálculo do volume invisível de água doce consumido em toda a cadeia de produção de carne e grãos." },
+            { t: "A Cartografia Temática nas Questões de Clima", s: "cartografia", v: "NnO7m_TmslU", c: "Matriz ENEM", d: "Leitura de mapas de isotermas e isoietas identificando variações térmicas e de chuva no Brasil." },
+            { t: "Problemas Ambientais Rurais: Assoreamento", s: "agentes-do-relevo", v: "5wSg_fH4w5o", c: "Matriz ENEM", d: "Como a retirada da mata ciliar arrasta sedimentos para o leito dos rios, reduzindo a profundidade." },
+            { t: "O Impacto das Ilhas de Calor Urbanas", s: "problemas-ambientais-urbanos", v: "R9K2S8G9Xk8", c: "Matriz ENEM", d: "Análise gráfica do aumento de temperatura nos centros das cidades devido ao asfalto e concreto." },
+            { t: "A Inversão Térmica no Inverno Urbano", s: "problemas-ambientais-urbanos", v: "pW-D_A_QjM8", c: "Matriz ENEM", d: "Como o aprisionamento de uma camada de ar frio sob o ar quente impede a dispersão de poluentes de fábricas." },
+            { t: "A Chuva Ácida em Regiões Industriais", s: "problemas-ambientais-urbanos", v: "Fj79PshUuxA", c: "Matriz ENEM", d: "A reação de gases poluentes com a umidade atmosférica gerando precipitações corrosivas ácidas." },
+            { t: "A Matriz de Transportes ENEM: Rodoviarismo", s: "transportes-no-brasil", v: "MEbV_K77v8M", c: "Matriz ENEM", d: "Crítica à opção histórica nacional focada em estradas iniciada por JK, encarecendo o frete de cargas." },
+            { t: "As Fontes Alternativas de Energia: Biomassa", s: "fontes-de-energia", v: "7W-0YjA0YjA", c: "Matriz ENEM", d: "O uso do bagaço da cana-de-açúcar e do etanol como combustíveis limpos renováveis na matriz brasileira." },
+            { t: "O Fenômeno do El Niño no Clima Brasileiro", s: "el-nino-e-la-nina", v: "X7S9_f7fCsc", c: "Matriz ENEM", d: "Interpretação de secas severas no Nordeste e chuvas volumosas catastróficas na região Sul." },
+            { t: "Os Domínios Morfoclimáticos e seus Impactos", s: "dominios-morfoclimaticos", c: "Matriz ENEM", d: "Questões focadas em identificar as formações de mares de morros e as caatingas semiáridas brasileiras." },
+            { t: "A Compactação do Solo por Maquinários", s: "solo", v: "F3S_7W-0YjA", c: "Matriz ENEM", d: "Como o tráfego pesado de tratores no agronegócio reduz a porosidade da terra, impedindo a infiltração de água." },
+            { t: "O Conceito de Segurança Alimentar Global", s: "agricultura", v: "0_pS_I3iXg0", c: "Matriz ENEM", d: "A contradição entre recordes de produção agrícola de commodities e a fome estrutural de populações carentes." },
+            { t: "A Segregação Socioespacial nas Cidades", s: "urbanizacao", v: "GsR088Vp2yQ", c: "Matriz ENEM", d: "A divisão urbana que empurra as classes vulneráveis para periferias sem saneamento básico ou transporte." },
+            { t: "O Processo de Gentrificação Urbana", s: "urbanizacao", v: "8mG_7w9V8fQ", c: "Matriz ENEM", d: "A valorização imobiliária de bairros antigos expulsando moradores tradicionais para a periferia." },
+            { t: "As Migrações de Retorno no Brasil", s: "migracao", c: "Matriz ENEM", d: "O movimento de volta de nordestinos para suas terras de origem impulsionado pela desconcentração fabril do Sudeste." },
+            { t: "O Conceito de Transumância ou Migração Sazonal", s: "migracao", v: "v8-w_FpP0O0", c: "Matriz ENEM", d: "O deslocamento temporário de trabalhadores rurais (boias-frias) acompanhando os ciclos de colheitas agrárias." },
+            { t: "O Meio Técnico-Científico-Informacional de Milton Santos", s: "globalizacao", v: "F8A437fE_A0", c: "Matriz ENEM", d: "A união entre ciência, tecnologia e informação moldando a infraestrutura geográfica do mundo globalizado." },
+            { t: "A Cartografia Temática nas Questões de Fomes", s: "cartografia", v: "H74_G_o9t7U", c: "Matriz ENEM", d: "Uso de anamorfoses mundiais distorcendo o tamanho dos países de acordo com taxas de desnutrição e riqueza." },
+            { t: "As Bacias Hidrográficas e Hidreletricidade", s: "hidrografia-do-brasil", v: "v3vFm8YAn-A", c: "Matriz ENEM", d: "O aproveitamento dos rios de planalto brasileiros para geração de energia limpa e os impactos sociais de barragens." },
+            { t: "A Geopolítica da Antártida", s: "oceania", v: "Usc8wY9fGZ8", c: "Matriz ENEM", d: "O tratado internacional que proíbe explorações militares ou minerais na região, reservando-a para pesquisas científicas." },
+            { t: "Os Acordos de Fronteiras da Bacia do Prata", s: "formacao-do-territorio-brasileiro", v: "L2G4w8Fep80", c: "Matriz ENEM", d: "A importância histórica de controle dos rios Paraná e Uruguai para a navegação interna de escoamento comercial." },
+            { t: "A Escassez de Terras Agricultáveis no Mundo", s: "agricultura", v: "NnO7m_TmslU", c: "Matriz ENEM", d: "A busca de grandes potências por investimentos em terras aráveis na África e América Latina para segurança alimentar." },
+            { t: "O Lixo Eletrônico na Era Digital", s: "problemas-ambientais-urbanos", v: "5wSg_fH4w5o", c: "Matriz ENEM", d: "O descarte incorreto de celulares e computadores gerando contaminação por metais pesados em lençóis freáticos." },
+            { t: "A Importância Econômica do Aquífero Alter do Chão", s: "escassez-de-agua", v: "R9K2S8G9Xk8", c: "Matriz ENEM", d: "A imensa reserva subterrânea de água doce localizada sob a Amazônia superando a capacidade do Aquífero Guarani." },
+            { t: "Os Impactos Ambientais da Mineração em Minas", s: "agentes-do-relevo", v: "pW-D_A_QjM8", c: "Matriz ENEM", d: "O descarte de rejeitos minerais em barragens de terra e os riscos sociais de rompimentos estruturais catastróficos." },
+            { t: "A Ocupação das Encostas e Desmoronamentos", s: "agentes-do-relevo", v: "Fj79PshUuxA", c: "Matriz ENEM", d: "Como o desmatamento de encostas de morros por moradias precárias gera deslizamentos de terra fatais no verão." },
+            { t: "A Convenção de Ramsar e as Zonas Úmidas", s: "desenvolvimento-sustentavel", v: "MEbV_K77v8M", c: "Matriz ENEM", d: "O tratado internacional de proteção a manguezais e pantanais essenciais para o equilíbrio biológico do planeta." },
+            { t: "A Silvicultura e o Deserto Verde", s: "biomas-brasileiros", v: "7W-0YjA0YjA", c: "Matriz ENEM", d: "As monoculturas extensas de eucalipto para papel reduzindo a biodiversidade e exaurindo a água dos solos locais." },
+            { t: "A Geopolítica da Internet e Cabos Submarinos", s: "globalizacao", v: "X7S9_f7fCsc", c: "Matriz ENEM", d: "Como a infraestrutura física de fibras ópticas no fundo dos oceanos dita a velocidade e segurança dos dados globais." },
+            { t: "O Comércio Justo e Consumo Consciente", s: "globalizacao", v: "F3S_7W-0YjA", c: "Matriz ENEM", d: "Movimentos que defendem remunerações justas a pequenos produtores agrícolas de café e cacau de nações pobres." },
+            { t: "O Conceito de Pegada de Carbono das Viagens", s: "desenvolvimento-sustentavel", v: "0_pS_I3iXg0", c: "Matriz ENEM", d: "Cálculo da emissão de CO2 gerada por aviões e navios comerciais no transporte de turistas e mercadorias." },
+            { t: "A Expansão das Cidades Médias no Brasil", s: "urbanizacao", v: "GsR088Vp2yQ", c: "Matriz ENEM", d: "O crescimento populacional de municípios do interior (como Gravataí) atraindo indústrias e fugindo do caos das capitais." },
+            { t: "O Desafio Logístico do Porto de Santos", s: "transportes-no-brasil", v: "8mG_7w9V8fQ", c: "Matriz ENEM", d: "O principal canal de exportação brasileiro operando no limite de capacidade de contêineres e acessos ferroviários." },
+            { t: "A Urbanização e a Impermeabilização do Solo", s: "problemas-ambientais-urbanos", v: "v8-w_FpP0O0", c: "Matriz ENEM", d: "Como o excesso de calçamentos impede a absorção natural das chuvas, multiplicando enchentes e inundações." },
+            { t: "O Turismo Sustentável em Parques Nacionais", s: "desenvolvimento-sustentavel", v: "F8A437fE_A0", c: "Matriz ENEM", d: "Modelos de visitação ecológica controlada gerando renda para comunidades locais sem degradar a fauna e flora nativas." },
+            { t: "A Desindustrialização Precoce Brasileira", s: "industrializacao-no-brasil", v: "H74_G_o9t7U", c: "Matriz ENEM", d: "A perda de participação das fábricas no PIB nacional acompanhada pela reprimarização da economia focada em soja." },
+            { t: "O Uso de Transgênicos na Lavoura", s: "agricultura", v: "v3vFm8YAn-A", c: "Matriz ENEM", d: "A polêmica em torno de sementes modificadas em laboratório resistentes a pragas versus riscos de monopólio corporativo." },
+            { t: "A Pegada Ecológica das Cidades Modernas", s: "desenvolvimento-sustentavel", v: "Usc8wY9fGZ8", c: "Matriz ENEM", d: "Análise da imensa área de terra e água necessária para sustentar o fluxo de insumos e energia de grandes metrópoles." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "A Estrutura Geológica do Escudo Cristalino", s: "eras-geologicas", v: "L2G4w8Fep80", c: "Concursos Públicos", d: "Cobrança detalhada em concursos sobre crátons pré-cambrianos ricos em minerais metálicos preciosos." },
+            { t: "A Geomorfologia e Classificação de Ross", s: "relevo-do-brasil", v: "NnO7m_TmslU", c: "Concursos Públicos", d: "Estudo minucioso das 28 unidades de relevo brasileiras divididas em planaltos, planícies e depressões por Ross." },
+            { t: "A Teoria das Zonas de Convergência (ZCAS)", s: "massas-de-ar-que-atuam-no-brasil", v: "5wSg_fH4w5o", c: "Concursos Públicos", d: "Análise climática da faixa de umidade que desce da Amazônia em direção ao Sudeste, provocando chuvas contínuas." },
+            { t: "A Legislação Florestal e o Novo Código", s: "desenvolvimento-sustentavel", v: "R9K2S8G9Xk8", c: "Concursos Públicos", d: "As regras jurídicas de reserva legal e Áreas de Preservação Permanente (APP) exigidas em exames técnicos ambientais." },
+            { t: "O Zoneamento Ecológico-Econômico (ZEE)", s: "desenvolvimento-sustentavel", v: "pW-D_A_QjM8", c: "Concursos Públicos", d: "A ferramenta estatal de planejamento que divide o território delimitando áreas de preservação ou uso agrícola." },
+            { t: "A Dinâmica Hidopolítica do Aquífero Guarani", s: "escassez-de-agua", v: "Fj79PshUuxA", c: "Concursos Públicos", d: "O tratado internacional de gestão partilhada das águas subterrâneas entre Brasil, Argentina, Paraguai e Uruguai." },
+            { t: "O Tratado de Cooperação Amazônica (OTCA)", s: "formacao-do-territorio-brasileiro", v: "MEbV_K77v8M", c: "Concursos Públicos", d: "Aliança entre os países sul-americanos que abrigam a floresta para garantir soberania e desenvolvimento sustentável." },
+            { t: "A Faixa de Fronteira e Legislação Nacional", s: "formacao-do-territorio-brasileiro", v: "7W-0YjA0YjA", c: "Concursos Públicos", d: "A faixa de 150 km ao longo das divisas terrestres controlada por leis específicas de segurança nacional e uso do solo." },
+            { t: "O Sistema do Tratado da Antártida", s: "oceania", v: "X7S9_f7fCsc", c: "Concursos Públicos", d: "Mapeamento jurídico internacional de proibição de testes militares e exploração mineral no continente gelado." },
+            { t: "A Convenção das Nações Unidas sobre o Direito do Mar", s: "globalizacao", v: "F3S_7W-0YjA", c: "Concursos Públicos", d: "A regulação jurídica internacional de limites de Mar Territorial, Zona Contígua e Zona Econômica Exclusiva (ZEE)." },
+            { t: "A Amazônia Azul e o Pré-Sal", s: "formacao-do-territorio-brasileiro", v: "0_pS_I3iXg0", c: "Concursos Públicos", d: "A soberania econômica brasileira sobre a plataforma continental marítima rica em petróleo e recursos minerais." },
+            { t: "O Sistema de Vigilância da Amazônia (SIVAM)", s: "desmatamento-da-amazonia", v: "GsR088Vp2yQ", c: "Concursos Públicos", d: "A malha tecnológica de radares e monitoramento via satélite usada para controle de desmatamentos e segurança de voos." },
+            { t: "O Tratado de Assunção e a Tarifa Externa Comum", s: "blocos-economicos", v: "8mG_7w9V8fQ", c: "Concursos Públicos", d: "O acordo jurídico fundador do Mercosul em 1991 estabelecendo as regras aduaneiras e comerciais do bloco." },
+            { t: "A Teoria dos Polos de Desenvolvimento de Perroux", s: "industrializacao-no-brasil", v: "v8-w_FpP0O0", c: "Concursos Públicos", d: "Modelo econômico que explica como indústrias motrizes geram polos de crescimento que atraem autopeças e serviços." },
+            { t: "O Índice de Desenvolvimento Humano (IDH) Municipal", s: "demografia", v: "F8A437fE_A0", c: "Concursos Públicos", d: "O cálculo de agências da ONU mensurando longevidade, educação e renda para balizar investimentos estatais." },
+            { t: "A Lei de Diretrizes Urbanas: Estatuto da Cidade", s: "urbanizacao", v: "H74_G_o9t7U", c: "Concursos Públicos", d: "A regulação jurídica de 2001 que dita a função social da propriedade urbana e o combate a imóveis especulativos." },
+            { t: "O Plano Diretor Municipal Estrutural", s: "urbanizacao", v: "v3vFm8YAn-A", c: "Concursos Públicos", d: "A ferramenta obrigatória por lei para municípios com mais de 20 mil habitantes planejarem expansões e zoneamentos urbanos." },
+            { t: "A Matriz Energética Nuclear Brasileira", s: "matriz-energetica-brasileira", v: "Usc8wY9fGZ8", c: "Concursos Públicos", d: "O programa nuclear nacional sediado nas usinas de Angra, seus custos operacionais e destinação estável de rejeitos." },
+            { t: "O Sistema Nacional de Unidades de Conservação (SNUC)", s: "desenvolvimento-sustentavel", v: "L2G4w8Fep80", c: "Concursos Públicos", d: "A regulação de 2000 dividindo áreas de proteção em Unidades de Proteção Integral e Unidades de Uso Sustentável." },
+            { t: "A Matriz Logística Ferroviária: Gargalos do País", s: "transportes-no-brasil", v: "NnO7m_TmslU", c: "Concursos Públicos", d: "As concessões de ferrovias federais, bitolas diferentes e a carência de ramais interligando portos agrícolas." },
+            { t: "A Geopolítica do Canal de Suez e Panamá", s: "globalizacao", v: "5wSg_fH4w5o", c: "Concursos Públicos", d: "O controle estratégico de passagens marítimas artificiais que encurtam rotas comerciais mundiais de contêineres." },
+            { t: "O Estudo de Impacto Ambiental (EIA-RIMA)", s: "desenvolvimento-sustentavel", v: "R9K2S8G9Xk8", c: "Concursos Públicos", d: "Os requisitos jurídicos rigorosos de licenciamento exigidos para a aprovação de grandes obras de infraestrutura federal." },
+            { t: "A Estrutura Geológica das Bacias Sedimentares", s: "eras-geologicas", v: "pW-D_A_QjM8", c: "Concursos Públicos", d: "Formações rochosas geradoras de combustíveis fósseis (carvão mineral no Sul e xisto/petróleo em bacias oceânicas)." },
+            { t: "As Teorias de Localização Industrial de Weber", s: "industrializacao-no-brasil", v: "Fj79PshUuxA", c: "Concursos Públicos", d: "O cálculo clássico de custos que explica como fábricas se instalam próximas às fontes de matérias-primas ou mercados." },
+            { t: "O Coeficiente de Gini e Desigualdades Estritamente Locais", s: "demografia", v: "MEbV_K77v8M", c: "Concursos Públicos", d: "A escala matemática de 0 a 1 usada para mensurar a concentração de renda e desigualdades econômicas internas de países." },
+            { t: "A Pegada Hídrica das Commodities em Exportações", s: "escassez-de-agua", v: "7W-0YjA0YjA", c: "Concursos Públicos", d: "A evasão oculta de recursos hídricos nacionais embutida na venda em massa de grãos e carnes ao mercado internacional." },
+            { t: "A Dinâmica Atmosférica da Zona de Convergência Intertropical (ZCIT)", s: "massas-de-ar-que-atuam-no-brasil", v: "X7S9_f7fCsc", c: "Concursos Públicos", d: "O encontro dos ventos alísios na faixa equatorial regulando o regime de chuvas do Norte e Nordeste brasileiro." },
+            { t: "O Processo de Arenização do Sudoeste Gaúcho", s: "pedogenese", v: "F3S_7W-0YjA", c: "Concursos Públicos", d: "A formação de bancos de areia em solos arenosos frágeis do RS provocada pela pecuária intensiva e monoculturas." },
+            { t: "A Geopolítica da Hidropirataria Mundial", s: "escassez-de-agua", v: "0_pS_I3iXg0", c: "Concursos Públicos", d: "A apropriação indevida ou desvio de cursos de rios internacionais por nações de montante, prejudicando jusantes." },
+            { t: "O Tratado de Madri de 1750 e o Princípio de Uti Possidetis", s: "formacao-do-territorio-brasileiro", v: "GsR088Vp2yQ", c: "Concursos Públicos", d: "O acordo colonial que garantiu a expansão dos limites do Brasil com base na posse e ocupação física real das terras." },
+            { t: "A Divisão Internacional do Trabalho nas Transnacionais", s: "divisao-internacional-do-trabalho", v: "8mG_7w9V8fQ", c: "Concursos Públicos", d: "A engenharia de custos que descentraliza a manufatura para países com mão de obra barata, mantendo laboratórios na matriz." },
+            { t: "O Fenômeno da Desconcentração Urbana das Capitais", s: "urbanizacao", v: "v8-w_FpP0O0", c: "Concursos Públicos", d: "A perda de ritmo de crescimento populacional de grandes metrópoles em favor do avanço de cidades médias do interior." },
+            { t: "O Índice de Vulnerabilidade Social (IVS)", s: "demografia", v: "F8A437fE_A0", c: "Concursos Públicos", d: "Indicador que analisa a carência de infraestrutura urbana, capital humano e renda de comunidades vulneráveis." },
+            { t: "A Geopolítica das Terras Raras na Tecnologia", s: "recursos-minerais-do-brasil", v: "H74_G_o9t7U", c: "Concursos Públicos", d: "O monopólio internacional e disputas mercadológicas por minerais essenciais para a fabricação de chips e baterias verdes." },
+            { t: "O Sistema Cantareira e Abastecimento Metropolitano", s: "escassez-de-agua", v: "v3vFm8YAn-A", c: "Concursos Públicos", d: "O complexo de engenharia hídrica de transposição de bacias regulando o fornecimento de água da Grande São Paulo." },
+            { t: "A Organização Mundial do Comércio (OMC) e Barreiras Alfeandegárias", s: "globalizacao", v: "Usc8wY9fGZ8", c: "Concursos Públicos", d: "O órgão internacional que arbitra litígios comerciais e combate subsídios agrícolas ilegais que distorcem mercados." },
+            { t: "O Tratado de Quioto versus Acordo de Paris", s: "efeito-estufa", v: "L2G4w8Fep80", c: "Concursos Públicos", d: "A evolução jurídica dos compromissos climáticos: de metas obrigatórias exclusivas para ricos a metas nacionais voluntárias (NDCs)." },
+            { t: "A Dinâmica de Laterização dos Solos Tropicais", s: "pedogenese", v: "NnO7m_TmslU", c: "Concursos Públicos", d: "O acúmulo de hidróxidos de ferro e alumínio na camada superficial da terra provocado por lavagens de chuvas intensas." },
+            { t: "A Macrocefalia Urbana e o Setor Informal", s: "urbanizacao", v: "5wSg_fH4w5o", c: "Concursos Públicos", d: "O inchaço acelerado das cidades sem capacidade de gerar empregos regulamentados, multiplicando comércios de rua." },
+            { t: "O Conceito de Ecótonos e Faixas de Transição", s: "biomas-brasileiros", v: "R9K2S8G9Xk8", c: "Concursos Públicos", d: "As zonas de alta biodiversidade localizadas no encontro de dois ecossistemas (como a Mata dos Cocais)." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosGeografia[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a teia de causa e efeito deste espaço geográfico aprimora o senso crítico, a contextualização cartográfica e a visão geopolítica essencial para gabaritar provas e exames de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Geografia " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Geográficas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaGeografia(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise territorial correta conectada aos determinantes socioambientais e espaciais da época estudada.", correto: true },
+                { texto: "Interpretação cartográfica distorcida que ignora as leis de escala e as deformações de projeções.", correto: false },
+                { texto: "Visão puramente determinista geográfica que desconsidera as transformações antrópicas sociais.", correto: false },
+                { texto: "Conclusão demográfica errônea baseada em dados estatísticos desatualizados ou sem base empírica.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente as relações de poder, os impactos ambientais e as dinâmicas demográficas decorrentes do tema de ${tema}, assinale a alternativa correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaGeografia(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

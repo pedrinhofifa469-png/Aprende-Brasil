@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Matemática</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Matemática</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos Com Resumos, Opções Embaralhadas e Pesquisas de Vídeo</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite o tema que deseja estudar agora..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        const lista160TopicosExclusivos = [
+           
+            { t: "Teoria dos Conjuntos", s: "teoria-dos-conjuntos", c: "Fundamental", d: "Analisa agrupamentos de elementos e as operações básicas de união e intersecção conceitual." },
+            { t: "Sistema de Numeração Decimal", s: "sistema-de-numeracao-decimal", c: "Fundamental", d: "Estudo sobre ordens e classes posicionais base dez, definindo o valor absoluto e relativo." },
+            { t: "Operações com Números Naturais", s: "operacoes-matematicas-basicas", c: "Fundamental", d: "Aborda a aritmética básica da adição, subtração, multiplicação e divisão de inteiros." },
+            { t: "Critérios de Divisibilidade", s: "criterios-de-divisibilidade", c: "Fundamental", d: "Regras práticas para identificar se um número é divisível por outro sem realizar a conta longa." },
+            { t: "Números Primos e Fatoração", s: "numeros-primos", c: "Fundamental", d: "Decomposição de valores compostos em fatores primos de acordo com a aritmética fundamental." },
+            { t: "Mínimo Múltiplo Comum (MMC)", s: "mmc-e-mdc", c: "Fundamental", d: "Cálculo do menor múltiplo compartilhado para a resolução de problemas cíclicos temporais." },
+            { t: "Máximo Divisor Comum (MDC)", s: "mmc-e-mdc", c: "Fundamental", d: "Busca pelo maior divisor comum para otimização e partição de tamanhos máximos iguais." },
+            { t: "Frações e Números Mistos", s: "fracoes", c: "Fundamental", d: "Representação de partes de um todo, trabalhando frações próprias, impróprias e formatos mistos." },
+            { t: "Simplificação de Frações", s: "fracoes", c: "Fundamental", d: "Transformação de frações extensas em seus menores termos e expressões irredutíveis simétricas." },
+            { t: "Números Decimais e Operações", s: "numeros-decimais", c: "Fundamental", d: "Cálculos matemáticos estruturados envolvendo ordens decimais e manipulação correta da vírgula." },
+            { t: "Dízimas Periódicas", s: "fracoes", c: "Fundamental", d: "Análise de dízimas decimais infinitas e a busca mecânica algébrica pela fração geratriz." },
+            { t: "Números Inteiros (Conjunto Z)", s: "numeros-inteiros", c: "Fundamental", d: "Introdução aos valores negativos na reta de projeção unidimensional aritmética." },
+            { t: "Regra de Sinais", s: "regra-de-sinais", c: "Fundamental", d: "Sintaxe das operações multiplicativas e divisórias envolvendo sinais positivos e negativos." },
+            { t: "Módulo e Valor Absoluto", s: "numeros-inteiros", c: "Fundamental", d: "Cálculo da distância geométrica pura de um ponto numérico até a origem neutra zero." },
+            { t: "Razão e Proporção", s: "razao-e-proporcao", c: "Fundamental", d: "Quociente comparativo entre grandezas e a propriedade clássica da multiplicação cruzada." },
+            { t: "Grandezas Proporcionais", s: "razao-e-proporcao", c: "Fundamental", d: "Estudo sobre comportamentos diretamente ou inversamente proporcionais de variáveis de dados." },
+            { t: "Regra de Três Simples", s: "regra-de-tres-simples", c: "Fundamental", d: "Algoritmo linear para descobrir um quarto termo incógnito baseado em proporção direta ou inversa." },
+            { t: "Regra de Três Composta", s: "regra-de-tres-composta", c: "Fundamental", d: "Resolução de cenários logísticos que envolvem três ou mais grandezas interdependentes." },
+            { t: "Porcentagem Inicial", s: "porcentagem", c: "Fundamental", d: "Cálculo de frações de base centesimal aplicadas a descontos e acréscimos lineares básicos." },
+            { t: "Juros Simples Elementar", s: "juros-simples", c: "Fundamental", d: "Rendimento linear baseado estritamente na incidência sobre o capital inicial investido." },
+            { t: "Linguagem Algébrica Básica", s: "expressoes-algebricas", c: "Fundamental", d: "Tradução de sentenças textuais gramaticais para expressões simbólicas com incógnitas." },
+            { t: "Monômios e Graus", s: "monomios-e-polinomios", c: "Fundamental", d: "Estudo de termos algébricos simples compostos por coeficientes e partes literais organizadas." },
+            { t: "Operações com Polinômios", s: "monomios-e-polinomios", c: "Fundamental", d: "Soma, subtração e multiplicação estruturada de expressões compostas por múltiplos termos." },
+            { t: "Produtos Notáveis Base", s: "produtos-notaveis", c: "Fundamental", d: "Desenvolvimento do quadrado da soma, quadrado da diferença e produtos simétricos de termos." },
+            { t: "Fatoração por Fator Comum", s: "fatoracao-algebrica", c: "Fundamental", d: "Técnica de simplificação algébrica através da colocação de elementos comuns em evidência." },
+            { t: "Equações de 1º Grau", s: "equacao-do-primeiro-grau", c: "Fundamental", d: "Algoritmo de isolamento e balanço simétrico de variáveis lineares com expoente um." },
+            { t: "Sistemas Lineares 2x2", s: "sistema-de-equacoes", c: "Fundamental", d: "Resolução de duas equações simultâneas pelos métodos de substituição ou adição vertical." },
+            { t: "Potenciação Inteira", s: "potenciacao", c: "Fundamental", d: "Multiplicações sucessivas de uma base e as propriedades fundamentais de produto e divisão." },
+            { t: "Radiciação Básica", s: "radiciacao", c: "Fundamental", d: "A extração de raízes exatas e os princípios geométricos inversos da potenciação." },
+            { t: "Conceito de Ângulos", s: "angulos", c: "Fundamental", d: "Classificação de aberturas de semirretas em ângulos retos, agudos, obtusos e complementares." },
+            { t: "Propriedades dos Triângulos", s: "teorema-da-soma-dos-angulos-internos-de-um-triangulo", c: "Fundamental", d: "Classificação de figuras trigonométricas e a lei universal da soma interna de 180 graus." },
+            { t: "Teorema de Tales", s: "teorema-de-tales", c: "Fundamental", d: "Proporcionalidade de segmentos gerada em feixes de retas paralelas cortadas por transversais." },
+            { t: "Teorema de Pitágoras Base", s: "teorema-de-pitagoras", c: "Fundamental", d: "Relação métrica estrutural associando o quadrado da hipotenusa à soma dos catetos." },
+            { t: "Área do Quadrado e Retângulo", s: "areas-de-figuras-planas", c: "Fundamental", d: "Fórmulas bidimensionais básicas para o cálculo de superfícies quadriláteras regulares." },
+            { t: "Área do Triângulo", s: "areas-de-figuras-planas", c: "Fundamental", d: "Cálculo de contornos bidimensionais triangulares através do produto de base por altura dividido por dois." },
+            { t: "Perímetro de Polígonos", s: "perimetro", c: "Fundamental", d: "Soma linear das medidas de todos os lados que delimitam o contorno de uma figura plana." },
+            { t: "Introdução à Estatística", s: "estatistica", c: "Fundamental", d: "Noções básicas de coleta de dados, tabelas de frequência absoluta e organização de listas." },
+            { t: "Média Aritmética Simples", s: "media", c: "Fundamental", d: "Cálculo do valor central somatório distribuído de maneira igualitária pela quantidade de itens." },
+            { t: "Noções de Probabilidade", s: "probabilidade", c: "Fundamental", d: "Tratamento matemático inicial das chances de ocorrência de eventos simples e controlados." },
+            { t: "Coordenadas no Plano", s: "plano-cartesiano", c: "Fundamental", d: "Localização espacial de pontos ordenados a partir de eixos ortogonais diretos e lineares." },
+
+        
+            { t: "Conjuntos Numéricos e Reais", s: "numeros-reais", c: "Ensino Médio", d: "Consolida a união dos números racionais e irracionais definindo intervalos contínuos." },
+            { t: "Conceito Formal de Função", s: "o-que-e-funcao", c: "Ensino Médio", d: "Regra que associa cada elemento de um Domínio a um único correspondente na Imagem." },
+            { t: "Gráficos de Funções", s: "plano-cartesiano", c: "Ensino Médio", d: "Plotagem cartesiana para interpretação visual de crescimento e decrescimento de curvas." },
+            { t: "Função Linear e Afim", s: "funcao-afim", c: "Ensino Médio", d: "Estudo de retas inclinadas f(x) = ax + b orientadas por taxas de variação constantes." },
+            { t: "Função Quadrática", s: "funcao-quadratica", c: "Ensino Médio", d: "Análise de equações polinomiais de segundo grau geradoras de curvas parabólicas simétricas." },
+            { t: "Vértices e Otimização", s: "vertice-da-parabola", c: "Ensino Médio", d: "Cálculo das coordenadas máximas ou mínimas absolutas de curvas de segundo grau." },
+            { t: "Função Modular Avançada", s: "funcao-modular", c: "Ensino Médio", d: "Tratamento de equações e inequações contendo valores absolutos espelhados no plano." },
+            { t: "Função Exponencial", s: "funcao-exponencial", c: "Ensino Médio", d: "Modelagem de fenômenos de expansão ou decaimento acelerados com a variável no expoente." },
+            { t: "Teoria dos Logaritmos", s: "logaritmo", c: "Ensino Médio", d: "Operação estritamente inversa da potenciação com foco em bases reais e condições de existência." },
+            { t: "Função Logarítmica", s: "funcao-logaritmica", c: "Ensino Médio", d: "Análise gráfica e comportamental de curvas logarítmicas inversas à curva exponencial." },
+            { t: "Progressão Aritmética (PA)", s: "progressao-aritmetica", c: "Ensino Médio", d: "Sequências numéricas construídas com base em somas lineares de uma razão constante." },
+            { t: "Soma da PA Finita", s: "soma-dos-termos-de-uma-pa", c: "Ensino Médio", d: "Fórmula de somatório linear dependente do primeiro termo, último termo e número de elementos." },
+            { t: "Progressão Geométrica (PG)", s: "progressao-geometrica", c: "Ensino Médio", d: "Sequências numéricas de expansão multiplicativa ditadas por uma razão geométrica." },
+            { t: "Soma da PG Infinita", s: "soma-de-uma-pg", c: "Ensino Médio", d: "Cálculo do limite estável de convergência para somatórios infinitos com razão fracionária." },
+            { t: "Trigonometria no Triângulo", s: "trigonometria-no-triangulo-retangulo", c: "Ensino Médio", d: "Proporções fixas entre os comprimentos de lados que definem Seno, Cosseno e Tangente." },
+            { t: "Ciclo Trigonométrico", s: "tabela-trigonometraria", c: "Ensino Médio", d: "Extensão de arcos além de 90° através de rotações espaciais em radianos na circunferência." },
+            { t: "Funções Periódicas Seno", s: "tabela-trigonometraria", c: "Ensino Médio", d: "Modelagem matemática de ondas e oscilações sonoras estáveis e repetitivas." },
+            { t: "Polígonos e Diagonais", s: "angulos", c: "Ensino Médio", d: "Cálculo do número de retas internas que cruzam um polígono regular de n lados." },
+            { t: "Área do Losango e Trapézio", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Fórmulas avançadas para o cálculo de superfícies de quadriláteros com diagonais ou bases distintas." },
+            { t: "Comprimento da Circunferência", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Cálculo do contorno linear de uma curva circular bidimensional baseada no raio e no Pi." },
+            { t: "Área do Círculo", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Mensuração da superfície interna de um disco circular plano utilizando o quadrado do raio." },
+            { t: "Introdução à Geometria Espacial", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Estudo tridimensional dos postulados de posição que regem pontos, retas e planos infinitos." },
+            { t: "Volume de Prismas", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Cálculo da capacidade de preenchimento cúbico de sólidos que possuem duas bases paralelas." },
+            { t: "Volume de Cilindros", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Mensuração tridimensional de corpos redondos retos por meio do produto da área da base pela altura." },
+            { t: "Volume de Pirâmides", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Aplicação da redução geométrica de terço para volumes de sólidos que afunilam em um vértice." },
+            { t: "Volume de Cones", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Mensuração cúbica aplicável a cones retos com base circular simétrica e afunilamento reto." },
+            { t: "Volume de Esferas", s: "areas-de-figuras-planas", c: "Ensino Médio", d: "Cálculo tridimensional da capacidade volumétrica de um corpo esférico perfeito a partir do raio." },
+            { t: "Matrizes e Elementos", s: "fatoracao-algebrica", c: "Ensino Médio", d: "Organização estrutural de dados organizados em tabelas retangulares de linhas e colunas." },
+            { t: "Multiplicação de Matrizes", s: "fatoracao-algebrica", c: "Ensino Médio", d: "Algoritmo de produto linha por coluna condicionado ao alinhamento de dimensões internas." },
+            { t: "Determinantes 2x2 e 3x3", s: "sistema-de-equacoes", c: "Ensino Médio", d: "Cálculo do valor escalar numérico de matrizes quadradas por meio da Regra de Sarrus clássica." },
+            { t: "Sistemas Lineares e Escalonamento", s: "sistema-de-equacoes", c: "Ensino Médio", d: "Resolução de múltiplas equações com variáveis correlacionadas por eliminação gaussiana." },
+            { t: "Distância entre Dois Pontos", s: "plano-cartesiano", c: "Ensino Médio", d: "Cálculo analítico do comprimento do segmento reto que liga dois pontos quaisquer no plano." },
+            { t: "Equação da Reta", s: "funcao-afim", c: "Ensino Médio", d: "Representação geométrica analítica de linhas retas infinitas expressas na forma geral ou reduzida." },
+            { t: "Números Complexos Básicos", s: "numeros-reais", c: "Ensino Médio", d: "Introdução à unidade imaginária i para a resolução de raízes de índices pares negativas." },
+            { t: "Média Harmônica e Ponderada", s: "media", c: "Ensino Médio", d: "Medidas estatísticas centrais aplicadas a conjuntos de dados com pesos ou taxas flutuantes." },
+            { t: "Variância e Desvio Padrão", s: "media", c: "Ensino Médio", d: "Tratamento estatístico que analisa a dispersão e o distanciamento dos dados em relação à média." },
+            { t: "Arranjos e Combinações Simples", s: "fatoracao-algebrica", c: "Ensino Médio", d: "Análise combinatória de agrupamentos estruturados filtrados pelo critério de importância da ordem." },
+            { t: "Probabilidade Condicional", s: "probabilidade", c: "Ensino Médio", d: "Cálculo de chances de eventos condicionados à ocorrência prévia de outra restrição amostral." },
+            { t: "Geometria Analítica da Circunferência", s: "plano-cartesiano", c: "Ensino Médio", d: "Equação algébrica cartesiana para mapeamento de discos e contornos circulares perfeitos." },
+            { t: "Polinômios e Raízes", s: "monomios-e-polinomios", c: "Ensino Médio", d: "Análise estrutural de funções polinomiais de graus elevados e busca por suas soluções reais." },
+
+           
+            { t: "Interpretação de Gráficos Sociais", s: "estatistica", c: "Matriz ENEM", d: "Análise analítica de infográficos e gráficos de colunas muito cobrados na prova do ENEM." },
+            { t: "Leitura de Histogramas", s: "estatistica", c: "Matriz ENEM", d: "Tratamento visual de distribuições de frequências agrupadas por classes em barras coladas." },
+            { t: "Modelagem de Tarifas de Consumo", s: "funcao-afim", c: "Matriz ENEM", d: "Aplicação prática de funções afins para o cálculo de contas de luz, água e transporte." },
+            { t: "Escalas Cartográficas e Mapas", s: "razao-e-proporcao", c: "Matriz ENEM", d: "Uso de razões lineares estruturadas para conversão de distâncias em projetos geográficos." },
+            { t: "Conversão de Unidades de Volume", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Transformação milimétrica de metros cúbicos em capacidade real medida em litros de fluido." },
+            { t: "Densidade Demográfica no ENEM", s: "razao-e-proporcao", c: "Matriz ENEM", d: "Cálculo comparativo baseado na razão entre o número total de habitantes e a área física." },
+            { t: "Porcentagem de Lucro Comercial", s: "porcentagem", c: "Matriz ENEM", d: "Análise de taxas financeiras flutuantes focando na diferença entre custo e preço final de venda." },
+            { t: "Aumentos e Descontos Sucessivos", s: "porcentagem", c: "Matriz ENEM", d: "Uso de fatores de multiplicação decimais compostos para cálculo rápido de taxas em cascata." },
+            { t: "Mediana com Rol de Dados Pares", s: "media", c: "Matriz ENEM", d: "Cálculo estatístico do centro físico da amostra quando a lista ordenada possui tamanho par." },
+            { t: "Variância e Desvio Padrão ENEM", s: "media", c: "Matriz ENEM", d: "Interpretação da regularidade e estabilidade de amostras de dados em problemas do cotidiano." },
+            { t: "Probabilidade em Jogos e Dados", s: "probabilidade", c: "Matriz ENEM", d: "Cálculo clássico de frações de eventos favoráveis contidos dentro de espaços amostrais reais." },
+            { t: "Probabilidade da União de Eventos", s: "probabilidade", c: "Matriz ENEM", d: "Aplicação da ley somatória de chances subtraindo-se a intersecção mútua compartilhada." },
+            { t: "Eventos Independentes Multiplicativos", s: "probabilidade", c: "Matriz ENEM", d: "Produto de probabilidades aplicado a cenários de ocorrências simultâneas sucessivas de eventos." },
+            { t: "Princípio Multiplicativo da Contagem", s: "fatoracao-algebrica", c: "Matriz ENEM", d: "Análise combinatória básica estruturada através de diagramas de árvore de possibilidades de escolha." },
+            { t: "Permutação com Repetição", s: "fatoracao-algebrica", c: "Matriz ENEM", d: "Método de contagem avançado anulando-se o peso de elementos idênticos que se repetem no grupo." },
+            { t: "Ladrilhamento e Pavimentação", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Uso de malhas poligonais e encaixes de áreas bidimensionais sem sobreposições no piso." },
+            { t: "Composição de Áreas Irregulares", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Cálculo de superfícies complexas por meio da soma ou subtração de formas geométricas básicas." },
+            { t: "Otimização de Embalagens e Sólidos", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Relação analítica tridimensional entre a área externa da superfície e a capacidade de volume interno." },
+            { t: "Projeção Ortográfica de Vistas", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Mapeamento bidimensional de sombras e perspectivas de sólidos vistos de cima ou de perfil." },
+            { t: "Tronco de Pirâmide e Cone", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Cálculo volumétrico resultante de cortes transversais paralelos à base em sólidos retos." },
+            { t: "Velocidade Angular de Engrenagens", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Relações métricas em circunferências de polias interligadas por correias em bicicletas." },
+            { t: "Escalas de pH e Logaritmos", s: "logaritmo", c: "Matriz ENEM", d: "Aplicação prática de logaritmização para cálculo de acidez e alcalinidade em química de soluções." },
+            { t: "Ondas e Fenômenos Periódicos", s: "tabela-trigonometraria", c: "Matriz ENEM", d: "Uso de funções trigonométricas para modelar variações estáveis de marés e ondas mecânicas." },
+            { t: "Simetria em Padrões da Natureza", s: "angulos", c: "Matriz ENEM", d: "Identificação de reflexões e rotações axiais e radiais em estruturas biológicas e artísticas." },
+            { t: "Análise de Tabelas Nutricionais", s: "estatistica", c: "Matriz ENEM", d: "Extração de dados lineares e proporcionalidade contida em tabelas de consumo alimentar do cotidiano." },
+            { t: "Cálculo de Alíquotas de Impostos", s: "porcentagem", c: "Matriz ENEM", d: "Interpretação de tabelas progressivas de taxações percentuais flutuantes em finanças sociais." },
+            { t: "Vazão e Consumo de Combustível", s: "razao-e-proporcao", c: "Matriz ENEM", d: "Relações macroestruturais baseadas no consumo de fluidos por unidade temporal de tráfego." },
+            { t: "Conversão de Unidades de Tempo", s: "sistema-de-numeracao-decimal", c: "Matriz ENEM", d: "Cálculo e manipulação de escalas de segundos, minutos e horas em cronogramas de logística." },
+            { t: "Deslocamento de Líquido Imerso", s: "areas-de-figuras-planas", c: "Matriz ENEM", d: "Mensuração de volume de objetos irregulares a partir do nível de elevação da água em vasos." },
+            { t: "Padrões Sequenciais Visuais", s: "progressao-aritmetica", c: "Matriz ENEM", d: "Descoberta de leis lógicas de repetição de figuras geométrias e símbolos em matrizes abertas." },
+            { t: "Malhas Quadriculadas e Mapas", s: "plano-cartesiano", c: "Matriz ENEM", d: "Localização de trajetórias curtas e cálculo de distâncias lineares em eixos quadriculados." },
+            { t: "Depreciação de Bens de Consumo", s: "funcao-afim", c: "Matriz ENEM", d: "Modelagem linear ou exponencial descrevendo a perda de valor econômico de veículos e ativos." },
+            { t: "Teoria das Aproximações Teóricas", s: "numeros-reais", c: "Matriz ENEM", d: "Uso correto de arredondamentos e estimativas em respostas extensas das provas do ENEM." },
+            { t: "Gráficos de Setor (Pizza)", s: "estatistica", c: "Matriz ENEM", d: "Conversão de dados percentuais centesimais em graus de abertura de arcos circulares planos." },
+            { t: "Geometria de Telhados e Inclinações", s: "teorema-de-pitagoras", c: "Matriz ENEM", d: "Cálculo de inclinações em triângulos retângulos aplicados a escoamentos de águas pluviais." },
+            { t: "Concentração de Soluções Químicas", s: "razao-e-proporcao", c: "Matriz ENEM", d: "Uso de razões métricas para determinar a proporção estável de soluto contido no solvente." },
+            { t: "Índice de Massa Corporal (IMC)", s: "media", c: "Matriz ENEM", d: "Interpretação e cálculo da razão baseada no quadrado da altura humana para dados de saúde." },
+            { t: "Previsão de Crescimento Demográfico", s: "funcao-exponencial", c: "Matriz ENEM", d: "Modelagem estatística aplicada para Projeções de expansão de habitantes em cidades de médio porte." },
+            { t: "Análise de Gráficos de Radar", s: "estatistica", c: "Matriz ENEM", d: "Leitura de diagramas polares multidimensionais muito utilizados para comparar desempenhos esportivos." },
+            { t: "Escala Richter de Terremotos", s: "logaritmo", c: "Matriz ENEM", d: "Uso de logaritmos de base dez para mensurar ondas de choque de abalos sísmicos terrestres." },
+
+            
+            { t: "Proposições Lógicas Simples", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Sentenças declarativas completas passíveis de julgamento estrito em verdadeiro ou falso." },
+            { t: "Conectivos de Conjunção e Disjunção", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Uso dos operadores lógicos E e OU para estruturação de sentenças compostas complexas." },
+            { t: "Conectivo Condicional Lógico", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "A estrutura condicional Se... então e suas matrizes jurídicas de causa e efeito em leis." },
+            { t: "Conectivo Bicondicional", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Uso do operador Se e somente se para determinação de equivalência mútua necessária." },
+            { t: "Tabelas-Verdade de Ordem 2^n", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Dispositivo matricial para mapeamento exaustivo de todas as combinações luegos possíveis." },
+            { t: "Identificação de Tautologias", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Estruturas sentenciais compostas cujo resultado final na última coluna é sempre verdadeiro." },
+            { t: "Contradições e Contingências", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Filtragem de tabelas que resultam em falsidades totais ou mesclas indefinidas de valores." },
+            { t: "Leis de De Morgan Aplicadas", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Regras científicas exatas para efetuar a negação de conjunções e disjunções em editais." },
+            { t: "Negação da Proposição Condicional", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Algoritmo de segurança que dita que para negar uma condicional deve-se manter a primeira e negar a segunda." },
+            { t: "Negação da Bicondicional", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Transformação lógica do conectivo bicondicional em uma estrutura de disjunção exclusiva." },
+            { t: "Equivalências da Condicional", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Regras clássicas como a Contrapositiva para reescrever condicionais sem alterar o valor." },
+            { t: "Quantificadores Universais", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Estudo e negação lógica de sentenças que utilizam os termos Todo, Nenhum ou Algum." },
+            { t: "Validade do Argumento Lógico", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Análise de premissas estruturadas para validar ou reiniciar uma conclusão dedutiva." },
+            { t: "Silogismos Categóricos", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Representação de argumentos lógicos por meio de cruzamentos geométricos de diagramas de Venn." },
+            { t: "Identificação de Falácias", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Mapeamento de sofismas e erros formais de argumentação camuflados em textos jurídicos." },
+            { t: "Problemas de Associação Lógica", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Desafios de correlacionar pessoas, profissões e objetos a partir de pistas controladas." },
+            { t: "Problemas de Verdades e Mentiras", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Análise de cenários onde os personagens emitem contradições, buscando o culpado lógico." },
+            { t: "Princípio da Casa dos Pombos", s: "progressao-aritmetica", c: "Concursos Públicos", d: "O teorema das gavetas utilizado para garantir certezas matemáticas em testes de pior cenário." },
+            { t: "Diagramas de Venn com 3 Conjuntos", s: "teoria-dos-conjuntos", c: "Concursos Públicos", d: "Resolução de problemas de conjuntos contendo três círculos com múltiplas intersecções de dados." },
+            { t: "Taxas Nominais e Efetivas", s: "juros-simples", c: "Concursos Públicos", d: "Engenharia financeira focando no alinhamento e conversão de taxas em capitalizações." },
+            { t: "Desconto Racional Simples", s: "juros-simples", c: "Concursos Públicos", d: "Operação comercial de desconto por dentro aplicada sobre o valor atual líquido do título." },
+            { t: "Desconto Comercial Simples", s: "juros-simples", c: "Concursos Públicos", d: "Prática bancária de desconto por fora calculada diretamente sobre o valor nominal de face do boleto." },
+            { t: "Juros Compostos de Concursos", s: "juros-simples", c: "Concursos Públicos", d: "Cálculos exponenciais de montantes baseados no acúmulo de juros sobre juros no período." },
+            { t: "Valor Presente Líquido (VPL)", s: "juros-simples", c: "Concursos Públicos", d: "Trazer fluxos de caixa futuros para o momento atual utilizando taxas de desconto compostas." },
+            { t: "Sistema de Amortização SAC", s: "sistema-de-equacoes", c: "Concursos Públicos", d: "Modelo de parcelamento imobiliário onde o valor da amortização da dívida é constante fixa." },
+            { t: "Tabela Price de Parcelamento", s: "sistema-de-equacoes", c: "Concursos Públicos", d: "Sistema francês de amortização que mantém o valor de todas as prestações fixo no contrato." },
+            { t: "Evolução do Saldo Devedor", s: "sistema-de-equacoes", c: "Concursos Públicos", d: "Cálculo do abatimento real de uma dívida descontando-se as taxas de juros embutidas na parcela." },
+            { t: "Equações Diofantinas Simples", s: "equacao-do-primeiro-grau", c: "Concursos Públicos", d: "Problemas lineares que exigem soluções compostas exclusivamente por números inteiros." },
+            { t: "Permutações Circulares", s: "fatoracao-algebrica", c: "Concursos Públicos", d: "Análise combinatória de agrupamentos dispostos em círculos simétricos (mesas redondas)." },
+            { t: "Teorema da Probabilidade Total", s: "probabilidade", c: "Concursos Públicos", d: "Cálculo abrangente de chances dividindo-se o espaço amostral em múltiplos caminhos e subgrupos." },
+            { t: "Método dos Processos e Produtos", s: "regra-de-tres-composta", c: "Concursos Públicos", d: "Técnica avançada de duas linhas para resolver regras de três compostas sem chance de erro." },
+            { t: "Inequações de Segundo Grau", s: "funcao-quadratica", c: "Concursos Públicos", d: "Determinação de intervalos reais de validade de parábolas cartesianas maiores ou menores que zero." },
+            { t: "Matrizes Administrativas", s: "fatoracao-algebrica", c: "Concursos Públicos", d: "Uso de tabelas numéricas para cruzar dados de custos e insumos de repartições públicas." },
+            { t: "Alinhamento de Três Pontos", s: "plano-cartesiano", c: "Concursos Públicos", d: "Condição da geometria analítica baseada em determinantes para provar se pontos formam uma reta." },
+            { t: "Ponto Médio de Segmentos", s: "plano-cartesiano", c: "Concursos Públicos", d: "Cálculo analítico do centro espacial exato de uma linha reta a partir de suas coordenadas extremas." },
+            { t: "Equação Reduzida da Reta", s: "funcao-afim", c: "Concursos Públicos", d: "Isolamento da variável y na reta cartesiana revelando de imediato a inclinação angular." },
+            { t: "Lógica de Orientação Temporal", s: "progressao-aritmetica", c: "Concursos Públicos", d: "Problemas de calendário para descobrir dias da semana futuros com base em restos de divisão por 7." },
+            { t: "Porcentagem com Lucro sobre Custo", s: "porcentagem", c: "Concursos Públicos", d: "Cálculo comercial onde a taxa percentual de ganho é aplicada estritamente sobre o preço base." },
+            { t: "Equivalência de Matrizes Inversas", s: "fatoracao-algebrica", c: "Concursos Públicos", d: "Propriedade onde o produto de uma matriz por sua inversa gera a matriz Identidade neutra." },
+            { t: "Desconto Comercial Composto", s: "juros-simples", c: "Concursos Públicos", d: "Abatimento financeiro bancário em cascata aplicado sucessivamente sobre valores nominais altos." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosExclusivos[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Este tema é fundamental para expandir a plasticidade cognitiva e dominar análises quantitativas estruturadas com segurança analítica e precisão de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Matemática " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        function gerarQuestaoDinamica(tema, numeroQuestao) {
+            const valX = Math.floor(Math.random() * 6) + 2;
+            const valY = Math.floor(Math.random() * 5) + 3;
+            const corretoValue = valX * valY;
+
+            let itemQuestao = {
+                p: `[Pergunta de Fixação ${numeroQuestao}/20] Analisando criticamente a aplicação teórica de ${tema}, resolva o problema estrutural considerando as variáveis de valor ${valX} e ${valY}:`,
+                alternativasBrutas: [
+                    { texto: `Valor calculado equivalente a ${corretoValue}`, eCorreta: true },
+                    { texto: `Valor calculado equivalente a ${corretoValue + 4}`, eCorreta: false },
+                    { texto: `Valor calculado equivalente a ${corretoValue - 2}`, eCorreta: false },
+                    { texto: `Inconsistência linear por indeterminação`, eCorreta: false }
+                ]
+            };
+
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.eCorreta === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">📖 Abrir Artigo Completo</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO CONCLUÍDA!";
+                perguntaTxt.innerText = `Você finalizou com sucesso o teste! Desempenho final: Você acertou ${progresso.acertos} de 20 questões dinâmicas e embaralhadas de ${progresso.tema}.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamica(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

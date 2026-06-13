@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Física</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Física</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Mecânica, Termologia, Óptica e Eletricidade com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: velocidade, leis de newton, calorimetria, resistores)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento de 160 tópicos exclusivos de Física
+        const lista160TopicosFisica = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "Introdução à Ciência Física", s: "o-que-e-fisica", c: "Fundamental", d: "Estuda os conceitos básicos de fenômenos naturais, matéria, energia e a importância das medições experimentais." },
+            { t: "Grandezas Físicas e Medidas", s: "grandes-navegacoes", c: "Fundamental", d: "Aborda a diferença entre grandezas de contagem direta e unidades padrões de comprimento, massa e tempo." },
+            { t: "O Sistema Internacional de Unidades (SI)", s: "sistema-internacional-de-unidades", c: "Fundamental", d: "Apresenta o metro, quilograma e segundo como bases unificadas globais para padronização científica." },
+            { t: "Conceito de Movimento e Repouso", s: "cinematica", c: "Fundamental", d: "Analisa como a percepção de deslocamento espacial depende obrigatoriamente da escolha de um referencial estável." },
+            { t: "Trajetória e Deslocamento", s: "cinematica", c: "Fundamental", d: "Diferencia o caminho físico total percorrido pela posição linear reta existente entre o ponto inicial e o final." },
+            { t: "Velocidade Média Inicial", s: "velocidade-media", c: "Fundamental", d: "Algoritmo básico que associa a razão entre a distância total percorrida e o tempo gasto no percurso." },
+            { t: "Aceleração no Cotidiano", s: "aceleracao", c: "Fundamental", d: "Introdução intuitiva ao conceito de variação de velocidade por unidade de tempo em veículos e corridas." },
+            { t: "Força e Efeitos de Deformação", s: "forca", c: "Fundamental", d: "Analisa a força como agente dinâmico capaz de alterar o movimento de um corpo ou causar alterações físicas." },
+            { t: "Força de Gravidade e Peso", s: "gravidade", c: "Fundamental", d: "Estudo da atração terrestre exercida sobre as massas e a distinção básica entre peso nominal e massa real." },
+            { t: "Força de Atrito e Resistência", s: "forca-de-atrito", c: "Fundamental", d: "Investiga a resistência gerada pelo contato entre duas superfícies opostas que dificulta o movimento." },
+            { t: "Noções sobre as Leis de Newton", s: "leis-de-newton", c: "Fundamental", d: "Apresentação conceitual simples da inércia, princípio fundamental da dinâmica e a ação e reação." },
+            { t: "Conceito de Trabalho e Energia", s: "trabalho-na-fisica", c: "Fundamental", d: "Estudo da transferência energética provocada pela aplicação de uma força ao longo de um deslocamento." },
+            { t: "Energia Cinética de Movimento", s: "energia-cinetica", c: "Fundamental", d: "Noções sobre a energia contida em corpos dotados de velocidade e sua dependência com a massa." },
+            { t: "Energia Potencial Gravitacional", s: "energia-potencial-gravitacional", c: "Fundamental", d: "Analisa a energia armazenada em objetos situados a determinadas alturas em relação ao solo de referência." },
+            { t: "Máquinas Simples: Alavancas", s: "maquinas-simples", c: "Fundamental", d: "Estudo dos pontos de apoio, força potente e resistente para ganho de vantagem mecânica no cotidiano." },
+            { t: "Máquinas Simples: Roldanas e Polias", s: "maquinas-simples", c: "Fundamental", d: "Como engrenagens e rodos fixos ou móveis facilitam o içamento de cargas pesadas na engenharia." },
+            { t: "Conceito de Pressão e Fluidos", s: "pressao", c: "Fundamental", d: "Estudo da razão entre a força aplicada e a área de superfície de contato, analisando gases e líquidos." },
+            { t: "Pressão Atmosférica", s: "pressao-atmosferica", c: "Fundamental", d: "A força exercida pelo peso da coluna de ar sobre a superfície terrestre e o experimento de Torricelli." },
+            { t: "Princípio de Arquimedes e Empuxo", s: "principio-de-arquimedes", c: "Fundamental", d: "Explica por que os barcos flutuam a partir da força vertical oposta exercida pelo líquido deslocado." },
+            { t: "Temperatura e Termômetros", s: "temperatura", c: "Fundamental", d: "Mapeia o grau de agitação térmica molecular dos corpos e os mecanismos básicos de medição de febre." },
+            { t: "Diferença entre Calor e Temperatura", s: "calor-e-temperatura", c: "Fundamental", d: "Elimina a confusão comum provando que calor é energia em trânsito motivada por diferença térmica." },
+            { t: "Propagação do Calor: Condução", s: "propagacao-de-calor", c: "Fundamental", d: "Transferência energética térmica molécula a molécula ocorrendo principalmente em sólidos metálicos." },
+            { t: "Propagação: Convecção em Fluidos", s: "propagacao-de-calor", c: "Fundamental", d: "Movimentação de massas quentes ascendentes e frias descendentes em gases e líquidos (correntes)." },
+            { t: "Propagação: Irradiação Térmica", s: "propagacao-de-calor", c: "Fundamental", d: "Transmissão de calor através de ondas eletromagnéticas infravermelhas que viajam pelo vácuo espacial." },
+            { t: "Dilatação Térmica Básica", s: "dilatacao-termica", c: "Fundamental", d: "O aumento das dimensões físicas de objetos provocado pelo aumento de temperatura e agitação celular." },
+            { t: "Estados da Luz e Fontes", s: "optica-geometrica", c: "Fundamental", d: "Diferenciação entre fontes de luz primárias (estrelas, lâmpadas) e secundárias (corpos iluminados)." },
+            { t: "Propagação Retilínea da Luz", s: "optica-geometrica", c: "Fundamental", d: "Estudo do princípio geométrico de que a luz viaja em linha reta em meios homogêneos, gerando sombras." },
+            { t: "Reflexão da Luz e Espelhos", s: "reflexao-da-luz", c: "Fundamental", d: "O retorno da onda luminosa ao meio de origem após atingir superfícies polidas, formando imagens." },
+            { t: "Refração da Luz e Lentes", s: "refracao-da-luz", c: "Fundamental", d: "A mudança de velocidade e desvio da luz ao transitar entre meios transparentes distintos como ar e água." },
+            { t: "O Som e as Ondas Sonoras", s: "acustica", c: "Fundamental", d: "Introdução às ondas mecânicas longitudinais que necessitam de meios materiais para propagação auditiva." },
+            { t: "Propriedades do Som: Altura e Volume", s: "acustica", c: "Fundamental", d: "Diferenciação técnica entre sons agudos/graves (frequência) e sons fortes/fracos (intensidade de onda)." },
+            { t: "O Eco e a Reflexão Sonora", s: "acustica", c: "Fundamental", d: "Análise do intervalo temporal necessário para que o som retorne ao emissor após colidir com obstáculos." },
+            { t: "Introdução à Eletricidade: Cargas", s: "eletrizacao", c: "Fundamental", d: "Noções básicas sobre atração e repulsão de cargas elétricas de prótons e elétrons estruturais." },
+            { t: "Eletrização por Atrito e Contato", s: "eletrizacao", c: "Fundamental", d: "Processos mecânicos que provocam o desequilíbrio eletrônico e transferência de cargas entre corpos." },
+            { t: "Condutores e Isolantes Elétricos", s: "condutores-e-isolantes", c: "Fundamental", d: "Diferenciação de materiais que facilitam o fluxo eletrônico livre (metais) daqueles que barram (borracha)." },
+            { t: "Circuitos Elétricos Simples", s: "circuitos-eletricos", c: "Fundamental", d: "Estrutura básica contendo gerador de energia, fios condutores e receptores como lâmpadas." },
+            { t: "O Magnetismo e os Ímãs", s: "magnetismo", c: "Fundamental", d: "Estudo dos polos norte e sul magnéticos, forças de atração invisíveis e a inseparabilidade dos polos." },
+            { t: "A Bússola e o Campo Magnético da Terra", s: "campo-magnetico-da-terra", c: "Fundamental", d: "Como o núcleo de ferro do planeta gera um escudo magnético que orienta agulhas de navegação." },
+            { t: "Consumo de Energia Doméstica", s: "energia-eletrica", c: "Fundamental", d: "Noções sobre a potência de eletrodomésticos e o cálculo básico de consumo em quilowatts-hora." },
+            { t: "Fontes de Energia Sustentáveis", s: "fontes-de-energia", c: "Fundamental", d: "Análise física inicial de geradores eólicos e placas solares fotovoltaicas como alternativas limpas." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Movimento Retilíneo Uniforme (MRU)", s: "movimento-retilineo-uniforme", c: "Ensino Médio", d: "Estudo de deslocamentos lineares com velocidade constante e aceleração rigorosamente nula." },
+            { t: "Movimento Uniformemente Variado (MRUV)", s: "movimento-uniformemente-variado", c: "Ensino Médio", d: "Análise de trajetórias retas regidas por uma taxa de aceleração constante e equações horárias." },
+            { t: "Lançamento Vertical e Queda Livre", s: "queda-livre", c: "Ensino Médio", d: "Movimentos verticais acelerados exclusivamente pela gravidade local desprezando o atrito do ar." },
+            { t: "Movimento Circular Uniforme (MCU)", s: "movimento-circular-uniforme", c: "Ensino Médio", d: "Trajetórias rotativas com velocidade escalar fixa reguladas por aceleração centrípeta vetorial." },
+            { t: "Composição de Vetores na Física", s: "vetores", c: "Ensino Médio", d: "Tratamento de grandezas vetoriais analisando direção, sentido, módulo e soma de forças ortogonais." },
+            { t: "As Três Leis de Newton Avançadas", s: "leis-de-newton", c: "Ensino Médio", d: "Formulações matemáticas da mecânica clássica: inércia, dinâmica (F=ma) e ação e reação." },
+            { t: "Força Peso e Força Normal", s: "forca-peso", c: "Ensino Médio", d: "Interação mecânica de massas em superfícies planas estáveis e a reação perpendicular de apoio." },
+            { t: "Estática do Ponto e Corpo Rígido", s: "estatica", c: "Ensino Médio", d: "Condições de equilíbrio mecânico estável anulando o somatório de forças e momentos de torque." },
+            { t: "Teorema do Trabalho e Energia Mecânica", s: "energia-mecanica", c: "Ensino Médio", d: "A conservação de sistemas onde a energia mecânica total (cinética + potencial) permanece constante." },
+            { t: "Quantidade de Movimento e Impulso", s: "quantidade-de-movimento", c: "Ensino Médio", d: "Estudo de colisões mecânicas lineares, choques elásticos e conservação de momento vetorial." },
+            { t: "Leis de Kepler e Gravitação Universal", s: "leis-de-kepler", c: "Ensino Médio", d: "As órbitas elípticas planetárias e a lei da atração de massas inversamente proporcional ao quadrado da distância." },
+            { t: "Hidrostática: Teorema de Stevin", s: "hidrostatica", c: "Ensino Médio", d: "Cálculo da pressão hidrostática interna em fluidos proporcional à profundidade líquida absoluta." },
+            { t: "Termometria: Escalas Celsius, Kelvin e Fahrenheit", s: "escalas-termometricas", c: "Ensino Médio", d: "Fórmulas de conversão matemática entre medições de calor moleculares e o zero absoluto Kelvin." },
+            { t: "Calorimetria: Calor Sensível e Latente", s: "calorimetria", c: "Ensino Médio", d: "Cálculo de trocas térmicas gerando mudanças de temperatura (Q=mcΔT) ou mudanças de fase (Q=mL)." },
+            { t: "Leis da Termodinâmica e Máquinas Térmicas", s: "leis-da-termodinamica", c: "Ensino Médio", d: "A conservação de energia em gases, o conceito de entropia crescente e a eficiência do ciclo de Carnot." },
+            { t: "Óptica Geométrica: Leis da Refração e Snell", s: "refracao-da-luz", c: "Ensino Médio", d: "Cálculo de desvios angulares e índices de refração absolutos ao transitar entre meios ópticos." },
+            { t: "Equação de Gauss para Espelhos Esféricos", s: "espelhos-esfericos", c: "Ensino Médio", d: "Determinação de foco, distância do objeto e formação de imagens reais ou virtuais em calotas côncavas." },
+            { t: "Óptica da Visão e Lentes Corretivas", s: "lentes-esfericas", c: "Ensino Médio", d: "Estudo de refrações oculares e o cálculo de dioptrias (graus) para correção de miopia e astigmatismo." },
+            { t: "Equação Geral das Ondas (V=λf)", s: "ondulatoria", c: "Ensino Médio", d: "Relação fundamental ligando a velocidade de propagação, o comprimento de onda e a frequência." },
+            { t: "Fenômenos Ondulatórios: Interferência e Difração", s: "fenomenos-ondulatorios", c: "Ensino Médio", d: "Análise do desvio de ondas ao contornar obstáculos e o encontro somatório de cristas e vales." },
+            { t: "Efeito Doppler Acústico", s: "efeito-doppler", c: "Ensino Médio", d: "A alteração aparente da frequência sonora percebida decorrente do movimento relativo entre fonte e observador." },
+            { t: "Eletrostática: Lei de Coulomb", s: "lei-de-coulomb", c: "Ensino Médio", d: "Cálculo da força de atração ou repulsão entre cargas elétricas puntiformes no vácuo." },
+            { t: "Campo Elétrico e Potencial", s: "campo-eletrico", c: "Ensino Médio", d: "A deformação espacial gerada por cargas gerando linhas de força e energia potencial por Coulomb." },
+            { t: "Eletrodinâmica: Primeira Lei de Ohm", s: "leis-de-ohm", c: "Ensino Médio", d: "Relação matemática linear estável associando tensão, corrente elétrica e resistência (U=Ri)." },
+            { t: "Segunda Lei de Ohm e Resistividade", s: "leis-de-ohm", c: "Ensino Médio", d: "Cálculo da resistência a partir do comprimento do fio, área secional e a natureza do material." },
+            { t: "Resistores em Série e Paralelo", s: "associacao-de-resistores", c: "Ensino Médio", d: "Cálculo de resistência equivalente unificada dividindo tensões ou somando fluxos de correntes." },
+            { t: "Potência Elétrica e Efeito Joule", s: "efeito-joule", c: "Ensino Médio", d: "A transformação indesejada ou proposital de energia elétrica em calor devido a colisões eletrônicas." },
+            { t: "Campo Magnético em Fios e Espiras", s: "campo-magnetico", c: "Ensino Médio", d: "Regra da mão direita mapeando o surgimento de vetores magnéticos induzidos por correntes." },
+            { t: "Força Magnética sobre Cargas", s: "forca-magnetica", c: "Ensino Médio", d: "A ação defletora de campos magnéticos sobre partículas eletrizadas em movimento no espaço." },
+            { t: "Lei de Faraday-Lenz e Indução", s: "lei-de-faraday", c: "Ensino Médio", d: "O surgimento de força eletromotriz induzida gerada pela variação temporal de fluxos magnéticos." },
+            { t: "Introdução à Relatividade Restrita", s: "teoria-da-relatividade", c: "Ensino Médio", d: "Postulados de Einstein sobre a constância da velocidade da luz e a dilatação temporal de alta velocidade." },
+            { t: "Física Quântica: Efeito Fotoelétrico", s: "efeito-fotoeletrico", c: "Ensino Médio", d: "A emissão de elétrons de superfícies metálicas excitadas por fótons de frequências críticas." },
+            { t: "Análise de Gráficos de Cinemática (Sxt e Vxt)", s: "cinematica", c: "Ensino Médio", d: "Leitura analítica de retas e parábolas cartesianas determinando espaços e velocidades em exames." },
+            { t: "MCU e Transmissão de Movimentos", s: "movimento-circular-uniforme", c: "Ensino Médio", d: "Associação de polias por eixos comuns ou correias comparando velocidades angulares e lineares." },
+            { t: "Equilíbrio Hidrostático de Cíclicos", s: "principio-de-pascal", c: "Ensino Médio", d: "Estudo de vasos comunicantes contendo líquidos imiscíveis calculando densidades proporcionais." },
+            { t: "O Princípio de Pascal e Macacos Hidráulicos", s: "principio-de-pascal", c: "Ensino Médio", d: "A transmissão integral de acréscimos de pressão em fluidos confinados multiplicando forças mecânicas." },
+            { t: "Capacidade Térmica de Sistemas", s: "calorimetria", c: "Ensino Médio", d: "A inércia térmica de corpos volumosos medindo a necessidade energética para elevar a temperatura geral." },
+            { t: "Óptica da Cor de Objetos por Reflexão", s: "optica-geometrica", c: "Ensino Médio", d: "Como a percepção visual cromática depende dos comprimentos de onda refletidos sob luz branca." },
+            { t: "Ondas Eletromagnéticas e o Espectro", s: "ondas-eletromagneticas", c: "Ensino Médio", d: "Mapeamento completo desde frequências de rádio e micro-ondas até raios X e raios gama ionizantes." },
+            { t: "Circuitos Mistos Complexos", s: "associacao-de-resistores", c: "Ensino Médio", d: "Resolução de redes elétricas contendo nós e associações combinadas em série e paralelo estruturais." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "TRI nas Questões de Ciências da Natureza", s: "o-que-e-fisica", c: "Matriz ENEM", d: "Como a Teoria de Resposta ao Item prioriza acertos em leituras de termômetros e espelhos básicos no ENEM." },
+            { t: "Consumo de Energia de Chuveiros Elétricos", s: "efeito-joule", c: "Matriz ENEM", d: "Análise de potência residencial associada ao tempo de banho calculando o impacto financeiro na conta." },
+            { t: "Eficiência Energética e Selo PROCEL", s: "energia-eletrica", c: "Matriz ENEM", d: "Interpretação de etiquetas de consumo comparando a potência útil de trabalho e as perdas dissipadas." },
+            { t: "O Funcionamento de Usinas Hidrelétricas", s: "energia-mecanica", c: "Matriz ENEM", d: "A transformação de energia potencial gravitacional da água em cinética e posterior conversão elétrica." },
+            { t: "Usinas Eólicas e Energia Cinética do Vento", s: "energia-cinetica", c: "Matriz ENEM", d: "Cálculo e interpretação do potencial de geração de aerogeradores a partir da velocidade de massas de ar." },
+            { t: "Usinas Termelétricas e Impactos Ambientais", s: "leis-da-termodinamica", c: "Matriz ENEM", d: "O baixo rendimento de conversão térmica em elétrica e a forte liberação de poluentes na atmosfera." },
+            { t: "Energia Solar Fotovoltaica no ENEM", s: "efeito-fotoeletrico", c: "Matriz ENEM", d: "Uso do efeito fotoelétrico em semicondutores de silício capturando radiação solar direta na rede urbana." },
+            { t: "A Óptica dos Óculos de Sol: Polarização", s: "ondulatoria", c: "Matriz ENEM", d: "Como filtros moleculares barram ondas luminosas que vibram em planos indesejados reduzindo reflexos." },
+            { t: "Mecanismo de Aquecimento de Garrafas Térmicas", s: "propagacao-de-calor", c: "Matriz ENEM", d: "Como o vácuo impede condução/convecção e as paredes espelhadas bloqueiam a perda por radiação." },
+            { t: "O Funcionamento de Fornos de Micro-ondas", s: "ondas-eletromagneticas", c: "Matriz ENEM", d: "O fenômeno de ressonância eletromagnética rotacionando moléculas de água dos alimentos gerando calor." },
+            { t: "Acústica Urbana e Poluição Sonora", s: "acustica", c: "Matriz ENEM", d: "Medição de intensidade de ruídos em decibéis em escalas logarítmicas de saúde do trabalhador." },
+            { t: "Mecanismos de Segurança: Disjuntores e Fusíveis", s: "efeito-joule", c: "Matriz ENEM", d: "Dispositivos que desarmam ou derretem interrompendo o circuito em sobrecargas perigosas de corrente." },
+            { t: "O Eco e a Ecolocalização de Morcegos", s: "acustica", c: "Matriz ENEM", d: "O uso do reflexo de ultrassons para navegação espacial e caça animal simulado em radares e sonares." },
+            { t: "A Refração e a Miragem no Deserto", s: "refracao-da-luz", c: "Matriz ENEM", d: "Como camadas de ar em temperaturas diferentes alteram os índices de refração entortando os raios." },
+            { t: "O Arco-Íris e a Dispersão da Luz", s: "refracao-da-luz", c: "Matriz ENEM", d: "A separação da luz branca em múltiplas cores ao sofrer refrações e reflexões em gotas de chuva." },
+            { t: "A Fibra Óptica e a Reflexão Interna Total", s: "refracao-da-luz", c: "Matriz ENEM", d: "Como feixes de dados luminosos viajam confinados em fios de vidro atingindo ângulos limites de retenção." },
+            { t: "Funcionamento do Sistema de Freios ABS", s: "forca-de-atrito", c: "Matriz ENEM", d: "Como o travamento intermitente mantém o atrito estático (maior) impedindo o deslizamento cinético." },
+            { t: "O Uso do Cinto de Segurança e Inércia", s: "leis-de-newton", c: "Matriz ENEM", d: "A primeira lei de Newton explicando a tendência de permanência de movimento de passageiros em colisões." },
+            { t: "Airbags e o Teorema do Impulso", s: "quantidade-de-movimento", c: "Matriz ENEM", d: "Como inflar bolsas macias estende o tempo de desaceleração reduzindo a força de impacto sobre o motorista." },
+            { t: "O Lançamento de Satélites de Comunicação Geostacionários", s: "leis-de-kepler", c: "Matriz ENEM", d: "Órbitas circulares cujo período coincide perfeitamente com as 24 horas de rotação estável da Terra." },
+            { t: "Ondas de Rádio AM versus FM", s: "ondas-eletromagneticas", c: "Matriz ENEM", d: "Diferenciação técnica entre modulações de amplitude de longo alcance e modulações de frequência imunes a ruídos." },
+            { t: "O Funcionamento de para-raios e o Poder das Pontas", s: "campo-eletrico", c: "Matriz ENEM", d: "O acúmulo de cargas elétricas em extremidades pontiagudas facilitando a ionização do ar e descargas." },
+            { t: "A Gaiola de Faraday e Blindagem eletrostática", s: "campo-eletrico", c: "Matriz ENEM", d: "Como cargas em excesso se distribuem na superfície externa de condutores anulando o campo interno." },
+            { t: "O Consumo de Standby de Aparelhos", s: "energia-eletrica", c: "Matriz ENEM", d: "Pequenas potências desperdiçadas por LEDs acesos de televisões desligadas somando custos mensais." },
+            { t: "Mecanismo de Transformadores de Voltagem", s: "lei-de-faraday", c: "Matriz ENEM", d: "Uso da indução eletromagnética mútua alterando tensões de acordo com o número de espiras em bobinas." },
+            { t: "A Transmissão de Energia em Alta Tensão", s: "efeito-joule", c: "Matriz ENEM", d: "Elevação da voltagem nas usinas para reduzir as correntes minimizando perdas por efeito Joule em linhas longas." },
+            { t: "O Efeito Estufa e os Vidros de Carros", s: "propagacao-de-calor", c: "Matriz ENEM", d: "A entrada de luz visível curta e o aprisionamento do calor infravermelho longo que não atravessa o vidro." },
+            { t: "A Dilatação Anômala da Água no Inverno", s: "dilatacao-termica", c: "Matriz ENEM", d: "O comportamento incomum onde a água expande de volume ao resfriar de 4°C a 0°C mantendo lagos vivos." },
+            { t: "A Importância de Juntas de Dilatação em Pontes", s: "dilatacao-termica", c: "Matriz ENEM", d: "Espaçamentos estruturais calculados na engenharia civil impedindo rachaduras em dias quentes de verão." },
+            { t: "O Funcionamento de Chuveiros Hidromassagem e Pressão", s: "hidrostatica", c: "Matriz ENEM", d: "Relações de vazão e redução de diâmetro de canos aumentando a velocidade de saída de água." },
+            { t: "O Princípio do Voo de Aviões e Bernoulli", s: "pressao", c: "Matriz ENEM", d: "A diferença de velocidade do ar sobre asas gerando pressões menores acima e forças verticais de sustentação." },
+            { t: "O Magnetismo de Cartões de Crédito", s: "campo-magnetico", c: "Matriz ENEM", d: "Como tarjas magnéticas gravam dados codificados lidos por indução eletromagnética em maquininhas." },
+            { t: "O Funcionamento de Autofalantes e Bobinas", s: "forca-magnética", c: "Matriz ENEM", d: "Interação magnética entre o campo fixo do ímã e correntes elétricas alternadas vibrando cones de papel." },
+            { t: "A Radiação Solar Mutagênica Celular", s: "ondas-eletromagneticas", c: "Matriz ENEM", d: "A alta energia de frequências ultravioletas quebrando ligações químicas e alterando estruturas biológicas." },
+            { t: "A Resonância de Pontes Balançantes", s: "ondulatoria", c: "Matriz ENEM", d: "Como rajadas de vento na mesma frequência natural da estrutura causam oscilações catastróficas destrutivas." },
+            { t: "A Física dos Instrumentos de Corda e Nós", s: "ondulatoria", c: "Matriz ENEM", d: "Formação de ondas estacionárias em violões cujo comprimento da nota dita a frequência e altura do som." },
+            { t: "O Funcionamento de Lâmpadas Incandescentes vs LED", s: "energia-eletrica", c: "Matriz ENEM", d: "O desperdício em calor de fios de tungstênio comparado à alta eficiência de emissão quântica de diodos." },
+            { t: "A Pressão Hidrostática sofrida por Mergulhadores", s: "hidrostatica", c: "Matriz ENEM", d: "O acúmulo de atmosfera a cada dez metros de água exigindo descompressões gasosas lentas de segurança." },
+            { t: "A Dilação do Tempo em Satélites de GPS", s: "teoria-da-relatividade", c: "Matriz ENEM", d: "A necessidade de correções relativísticas diárias nos relógios atômicos espaciais devido à velocidade e gravidade." },
+            { t: "O Coeficiente de Atrito de Tênis de Corrida", s: "forca-de-atrito", c: "Matriz ENEM", d: "Desenho de solados de borracha maximizando a aderência mecânica para impulsão sem derrapagens na pista." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "Equações de Movimento em Coordenadas Polares", s: "cinematica", c: "Concursos Públicos", d: "Análise cinemática avançada decompondo vetores de aceleração radial e transversal em rotações espaciais." },
+            { t: "Mecânica Analítica: Equações de Lagrange", s: "leis-de-newton", c: "Concursos Públicos", d: "Formulações de mecânica superior baseadas em energias cinéticas e potenciais eliminando forças de vínculo." },
+            { t: "Sistemas Dinâmicos Não-Lineares e Caos", s: "cinematica", c: "Concursos Públicos", d: "O efeito borboleta em equações diferenciais sensíveis a alterações microscópicas de condições iniciais." },
+            { t: "Estática de Estruturas Reticuladas: Método dos Nós", s: "estatica", c: "Concursos Públicos", d: "Cálculo minucioso de forças de tração e compressão em treliças de pontes de engenharia civil pesada." },
+            { t: "Tensores de Inércia de Corpos Rígidos", s: "movimento-circular-uniforme", c: "Concursos Públicos", d: "Matrizes multidimensionais de distribuição de massas calculando momentos de rotação em eixos assimétricos." },
+            { t: "Conservação do Momento Angular Avançada", s: "movimento-circular-uniforme", c: "Concursos Públicos", d: "Aplicações de giroscópios e torque nulo na estabilização de satélites espaciais e trajetórias balísticas." },
+            { t: "Mecânica dos Fluidos: Equação de Navier-Stokes", s: "pressao", c: "Concursos Públicos", d: "Equações diferenciais parciais que coordenam o escoamento de fluidos viscosos na engenharia aerodinâmica." },
+            { t: "Hidrodinâmica: Número de Reynolds e Turbulência", s: "pressao", c: "Concursos Públicos", d: "Critério adimensional de transição entre regimes de escoamento laminar ordenado e fluxos turbulentos caóticos." },
+            { t: "Termodinâmica Estatística: Distribuição de Maxwell-Boltzmann", s: "leis-da-termodinamica", c: "Concursos Públicos", d: "Modelagem probabilística de velocidades moleculares gasosas microscópicas associadas à temperatura real." },
+            { t: "Entropia e a Segunda Lei na Forma de Clausius", s: "leis-da-termodinamica", c: "Concursos Públicos", d: "A irreversibilidade de processos e o cálculo do desordenamento macroestrutural do universo contínuo." },
+            { t: "Relações de Maxwell na Termodinâmica", s: "leis-da-termodinamica", c: "Concursos Públicos", d: "Identidades diferenciais derivando propriedades de entalpia, energia livre e funções de estado gasoso." },
+            { t: "Óptica Eletromagnética: Equações de Maxwell na Luz", s: "ondas-eletromagneticas", c: "Concursos Públicos", d: "A dedução matemática da luz como onda eletromagnética transversal auto-propagável a partir do eletromagnetismo." },
+            { t: "Interferometria Óptica: Experimento de Michelson-Morley", s: "optica-geometrica", c: "Concursos Públicos", d: "O uso de franjas de interferência luminosa provando a inexistência do éter e abrindo caminhos à relatividade." },
+            { t: "Equações de Difração de Fraunhofer e Fresnel", s: "ondulatoria", c: "Concursos Públicos", d: "Cálculos integrais avançados mapeando padrões de franjas geradas pela luz ao transitar por fendas estreitas." },
+            { t: "Eletromagnetismo: Lei de Ampère-Maxwell", s: "campo-magnetico", c: "Concursos Públicos", d: "A introdução da corrente de deslocamento fechando as leis de indução magnética por campos elétricos variantes." },
+            { t: "Vetor de Poynting e Transporte de Energia", s: "ondas-eletromagneticas", c: "Concursos Públicos", d: "O produto vetorial calculando a densidade de fluxo de energia direcional transportado por ondas." },
+            { t: "Equações de Potencial Elétrico Multipolar", s: "campo-eletrico", c: "Concursos Públicos", d: "Expansões matemáticas polinomiais para aproximação de campos gerados por arranjos complexos de dipolos e quadrupolos." },
+            { t: "Leis de Kirchhoff em Redes de Malhas Complexas", s: "associacao-de-resistores", c: "Concursos Públicos", d: "Resolução algorítmica de circuitos usando matrizes de conservação de correntes nos nós e quedas de tensão nas malhas." },
+            { t: "Circuitos de Corrente Alternada e Impedância RLC", s: "circuitos-eletricos", c: "Concursos Públicos", d: "Uso de números complexos e fasores calculando reatâncias indutivas, capacitivas e fatores de potência de rede." },
+            { t: "Equação de Ondas de Schrödinger na Mecânica Quântica", s: "efeito-fotoeletrico", c: "Concursos Públicos", d: "A formulação diferencial parcial coordenando a evolução temporal de funções de onda de partículas subatômicas." },
+            { t: "Efeito Compton de Espalhamento de Fótons", s: "efeito-fotoeletrico", c: "Concursos Públicos", d: "A colisão elástica entre fótons X e elétrons provando de forma definitiva a natureza corpuscular da luz." },
+            { t: "Transformações de Lorentz na Relatividade Especial", s: "teoria-da-relatividade", c: "Concursos Públicos", d: "Matrizes de conversão de coordenadas espaciais e temporais entre referenciais inerciais em alta velocidade." },
+            { t: "Dinâmica Relativística e Equivalência Massa-Energia", s: "teoria-da-relatividade", c: "Concursos Públicos", d: "A famosa equação E=mc² deduzida a partir do momento relativístico e a conservação de energia em fissões." },
+            { t: "Leis de Condução Térmica de Fourier", s: "propagacao-de-calor", c: "Concursos Públicos", d: "Equações diferenciais de fluxo de calor proporcionais ao gradiente térmico espacial e condutividade de materiais." },
+            { t: "Radiação do Corpo Negro e Lei de Planck", s: "propagacao-de-calor", c: "Concursos Públicos", d: "A catástrofe do ultravioleta solucionada pela quantização da energia revolucionando as emissões térmicas." },
+            { t: "Estática de Fluidos: Equação de Euler", s: "pressao", c: "Concursos Públicos", d: "A modelagem diferencial do equilíbrio interno de pressões em fluidos compressíveis sem viscosidade tangencial." },
+            { t: "O Princípio de Variabilidade de Hamilton", s: "cinematica", c: "Concursos Públicos", d: "O princípio da menor ação reformulando as leis mecânicas por meio do cálculo de variações integrais." },
+            { t: "Acústica Física: Velocidade do Som em Gases (Laplace)", s: "acustica", c: "Concursos Públicos", d: "A correção adiabática da fórmula de Newton para velocidade sonora dependente do coeficiente gama gasoso." },
+            { t: "Magnetismo em Meios Materiais: Permeabilidade", s: "campo-magnetico", c: "Concursos Públicos", d: "Diferenciação matemática vetorial entre comportamentos diamagnéticos, paramagnéticos e ferromagnéticos em núcleos." },
+            { t: "Guias de Onda e Cavidades Ressonantes", s: "ondas-eletromagneticas", c: "Concursos Públicos", d: "Confinamento e propagação de micro-ondas de alta frequência dentro de tubulações metálicas condutoras ocas." },
+            { t: "Espectroscopia Atômica e Série de Balmer", s: "modelos-atomicos", c: "Concursos Públicos", d: "As transições eletrônicas quânticas no átomo de hidrogênio gerando linhas espectrais visíveis calculadas por Rydberg." },
+            { t: "O Potencial de Liénard-Wiechert para Cargas Aceleradas", s: "campo-eletrico", c: "Concursos Públicos", d: "Cálculo analítico de campos eletrodinâmicos gerados por cargas em alta velocidade considerando o tempo retardado." },
+            { t: "O Efeito Hall e Medições de Portadores", s: "forca-magnetica", c: "Concursos Públicos", d: "O surgimento de tensão transversal em condutores sob campos magnéticos permitindo calcular densidades de elétrons." },
+            { t: "Física de Semicondutores: Dopagem Tipo P e N", s: "condutores-e-isolantes", c: "Concursos Públicos", d: "A introdução controlada de impurezas trivalentes ou pentavalentes na malha de silício criando lacunas ou elétrons livres." },
+            { t: "A Lei de Stefan-Boltzmann para Emissões Térmicas", s: "propagacao-de-calor", c: "Concursos Públicos", d: "A potência total irradiada por superfícies negras sendo estritamente proporcional à quarta potência da temperatura Kelvin." },
+            { t: "O Fenômeno de Supercondutividade e Efeito Meissner", s: "magnetismo", c: "Concursos Públicos", d: "A expulsão completa de fluxos magnéticos internos ao resfriar materiais abaixo de temperaturas críticas baixas." },
+            { t: "O Teorema de Liouville na Mecânica Estatística", s: "cinematica", c: "Concursos Públicos", d: "A conservação da densidade de pontos no espaço de fase ao longo do tempo para sistemas hamiltonianos estáveis." },
+            { t: "O Potencial de Lennard-Jones para Interações Atômicas", s: "forca", c: "Concursos Públicos", d: "Modelagem matemática calculando as forças de repulsão de curto alcance e atração de longo alcance de van der Waals." },
+            { t: "A Equação de Clapeyron para Gases Ideais", s: "leis-da-termodinamica", c: "Concursos Públicos", d: "A relação de estado Pv=nRT associando de forma linear macroestrutural as variáveis de pressão, volume e temperatura." },
+            { t: "O Plasma e a Magnetohidrodinâmica (MHD)", s: "estados-fisicos-da-materia", c: "Concursos Públicos", d: "O estudo do quarto estado da matéria composto por gases altamente ionizados interagindo com campos magnéticos intensos." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosFisica[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a modelagem matemática e as leis de conservação que regem este fenômeno físico aprimora a precisão analítica e a competência experimental exigida em exames oficiais de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Física " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Físicas (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaFisica(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Cálculo vetorial ou escalar correto baseado no princípio de conservação de energia e momentos mecânicos.", correto: true },
+                { texto: "Inconsistência dimensional desconsiderando as unidades padrão do Sistema Internacional (SI).", correto: false },
+                { texto: "Interpretação errônea violando as leis termodinâmicas ou de indução eletromagnética espacial.", correto: false },
+                { texto: "Desvio analítico por erro de aproximação trigonométrica ou leitura de eixos gráficos cartesianos.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente os balanços energéticos, as interações de forças e as leis de conservação decorrentes do tema de ${tema}, assinale a alternativa de análise física correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaFisica(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Inglês</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Inglês</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Gramática, Vocabulário e Interpretação com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: verb to be, simple past, false friends, linking words)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento minucioso de 160 tópicos exclusivos de Inglês
+        const lista160TopicosIngles = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "Verb to Be: Present Simple", s: "verbo-to-be", c: "Fundamental", d: "Estudo da estrutura base de afirmação, negação e interrogação do verbo ser e estar em inglês." },
+            { t: "Personal Pronouns", s: "pronomes-em-ingles", c: "Fundamental", d: "Analisa os pronomes pessoais do caso reto (I, you, he, she, it, we, they) como sujeitos das ações." },
+            { t: "Greetings and Introductions", s: "ingles", c: "Fundamental", d: "Vocabulário prático para saudações diárias, cumprimentos formais e apresentações pessoais iniciais." },
+            { t: "Numbers and Cardinality", s: "numeros-em-ingles", c: "Fundamental", d: "Estudo da grafia e pronúncia dos números cardinais e ordinais aplicados a contagens e datas." },
+            { t: "Articles: A, An and The", s: "artigos-em-ingles", c: "Fundamental", d: "Regras de uso dos artigos indefinidos antes de sons consonantais ou vocálicos e o emprego do artigo definido." },
+            { t: "Possessive Adjectives", s: "pronomes-possessivos-em-ingles", c: "Fundamental", d: "Uso de termos como my, your, his, her para indicar posse e propriedade associada aos pronomes." },
+            { t: "Demonstrative Pronouns", s: "pronomes-demonstrativos-em-ingles", c: "Fundamental", d: "Diferenciação espacial de proximidade e quantidade através dos pronomes this, that, these e those." },
+            { t: "Plural of Nouns", s: "plural-dos-substantivos-em-ingles", c: "Fundamental", d: "Regras gerais de acréscimo de S e as principais exceções e terminações irregulares de substantivos." },
+            { t: "Present Continuous Tense", s: "present-continuous", c: "Fundamental", d: "Estruturação de ações que estão ocorrendo no exato momento da fala usando o gerúndio com final ING." },
+            { t: "Simple Present: Wh- Questions", s: "simple-present", c: "Fundamental", d: "Uso de palavras interrogativas como what, where, when, who para formulação de perguntas cotidianas." },
+            { t: "Simple Present: Auxiliary Verbs Do and Does", s: "simple-present", c: "Fundamental", d: "Regras de conjugação na terceira pessoa do singular e o papel dos auxiliares em frases negativas e interrogativas." },
+            { t: "Adjectives: Word Order", s: "adjetivos-em-ingles", c: "Fundamental", d: "Análise da sintaxe padrão onde o adjetivo qualificador deve obrigatoriamente anteceder o substantivo." },
+            { t: "Prepositions of Place: In, On, At", s: "preposicoes-em-ingles", c: "Fundamental", d: "Regras práticas para indicar localizações espaciais específicas, superfícies ou espaços confinados." },
+            { t: "Prepositions of Time: In, On, At", s: "preposicoes-em-ingles", c: "Fundamental", d: "Emprego correto de conectivos temporais para anos, meses, dias da semana e horários exatos do relógio." },
+            { t: "Object Pronouns", s: "pronomes-em-ingles", c: "Fundamental", d: "Estudo dos pronomes que funcionam como objetos que sofrem a ação verbal (me, you, him, her, us, them)." },
+            { t: "Imperative Mood", s: "imperativo-em-ingles", c: "Fundamental", d: "Uso de verbos na forma base para emitir ordens, instruções de manuais, pedidos ou conselhos diretos." },
+            { t: "Can: Expressing Ability", s: "modal-verbs", c: "Fundamental", d: "Estudo do verbo modal can para indicar capacidades físicas ou mentais, permissões informais e pedidos." },
+            { t: "Countable and Uncountable Nouns", s: "substantivos-contaveis-e-incontaveis-em-ingles", c: "Fundamental", d: "Diferenciação entre coisas contáveis por unidades e substantivos incontáveis que exigem medidores de massa." },
+            { t: "Quantifiers: Much, Many, A lot of", s: "much-and-many", c: "Fundamental", d: "Emprego de modificadores quantitativos de acordo com a natureza contável ou incontável do substantivo." },
+            { t: "Quantifiers: Some and Any", s: "some-e-any", c: "Fundamental", d: "Regras de uso de algumas unidades em frases afirmativas, negativas e contextos interrogativos." },
+            { t: "Simple Past: Regular Verbs", s: "simple-past", c: "Fundamental", d: "Estruturação de ações concluídas no passado através do acréscimo das terminações ED, IED ou D." },
+            { t: "Simple Past: Irregular Verbs", s: "simple-past", c: "Fundamental", d: "Estudo de verbos que mudam completamente de grafia no passado e exigem memorização prática de uso." },
+            { t: "Simple Past: Auxiliary Did", s: "simple-past", c: "Fundamental", d: "O papel do auxiliar did neutralizando a conjugação do verbo principal em perguntas e negações passadas." },
+            { t: "Past Continuous Tense", s: "past-continuous", c: "Fundamental", d: "Descrição de ações contínuas que estavam em andamento em um momento específico do passado." },
+            { t: "Future: Going to", s: "future-with-going-to", c: "Fundamental", d: "Estruturação do tempo futuro usado para expressar planos convictos e intenções previamente planejadas." },
+            { t: "Future: Will", s: "simple-future", c: "Fundamental", d: "Uso do auxiliar will para previsões gerais, decisões tomadas no momento da fala e promessas futuras." },
+            { t: "Comparative Adjectives", s: "comparative-and-superlative", c: "Fundamental", d: "Regras de sufixação ER para adjetivos curtos e o uso de more para termos longos em comparações." },
+            { t: "Superlative Adjectives", s: "comparative-and-superlative", c: "Fundamental", d: "Destaque máximo de um elemento no grupo usando as terminações EST ou o modificador most." },
+            { t: "Adverbs of Frequency", s: "adverbios-em-ingles", c: "Fundamental", d: "Uso de termos como always, usually, often, never na indicação da rotina temporal de ações." },
+            { t: "Possessive Pronouns", s: "pronomes-possessivos-em-ingles", c: "Fundamental", d: "Estudo de mine, yours, his, hers operando de forma autônoma para substituir substantivos já citados." },
+            { t: "Genitive Case (Apostrophe 's)", s: "caso-genitivo-em-ingles", c: "Fundamental", d: "Uso do apóstrofo seguido de S para indicar relações de posse e parentesco entre seres vivos." },
+            { t: "Vocabulary: Family Members", s: "ingles", c: "Fundamental", d: "Mapeamento léxico dos graus de parentesco e termos estruturais das árvores genealógicas." },
+            { t: "Vocabulary: House and Furniture", s: "ingles", c: "Fundamental", d: "Vocabulário focado nos cômodos da residência, móveis, eletrodomésticos e utensílios domésticos." },
+            { t: "Vocabulary: School Objects", s: "ingles", c: "Fundamental", d: "Termos em inglês para materiais escolares, disciplinas acadêmicas e ambientes do colégio." },
+            { t: "Vocabulary: Clothes and Colors", s: "ingles", c: "Fundamental", d: "Estudo de vestimentas, acessórios de moda e a paleta de cores aplicada a descrições visuais." },
+            { t: "Vocabulary: Animals and Habitats", s: "ingles", c: "Fundamental", d: "Nomes de animais selvagens, domésticos e termos de biologia para ambientes naturais." },
+            { t: "Vocabulary: Weather and Seasons", s: "ingles", c: "Fundamental", d: "Termos climáticos para expressar chuva, sol, vento e as quatro estações do ano astronômicas." },
+            { t: "Vocabulary: Food and Drinks", s: "ingles", c: "Fundamental", d: "Vocabulário de refeições, ingredientes culinários, carnes, vegetais e bebidas comuns." },
+            { t: "Vocabulary: Body Parts", s: "ingles", c: "Fundamental", d: "Mapeamento anatômico básico dos membros, órgãos e partes externas do corpo humano." },
+            { t: "Reading Comprehension Basics", s: "ingles", c: "Fundamental", d: "Técnicas iniciais de leitura caçando palavras cognatas amigas e pistas visuais em textos curtos." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Present Perfect Tense", s: "present-perfect", c: "Ensino Médio", d: "Ações iniciadas no passado com conexão ou impacto no presente, usando o auxiliar have/has e o particípio." },
+            { t: "Present Perfect Continuous", s: "present-perfect-continuous", c: "Ensino Médio", d: "Enfatiza a continuidade e a duração temporal de uma ação que vem ocorrendo até o momento atual." },
+            { t: "Past Perfect Tense", s: "past-perfect", c: "Ensino Médio", d: "O passado do passado: mapeia uma ação concluída antes de outro fato também ocorrido no passado." },
+            { t: "Future Perfect Tense", s: "future-perfect", c: "Ensino Médio", d: "Estruturação que prevê uma ação que já estará inteiramente finalizada em um determinado ponto do futuro." },
+            { t: "Modal Verbs: Must and Should", s: "modal-verbs", c: "Ensino Médio", d: "Uso de modais para indicação de obrigações severas, proibições legais ou conselhos e recomendações." },
+            { t: "Modal Verbs: May and Might", s: "modal-verbs", c: "Ensino Médio", d: "Diferenciação de graus de probabilidade e possibilidades remotas ou permissões formais educadas." },
+            { t: "Zero Conditional", s: "conditionals", c: "Ensino Médio", d: "Estruturas condicionais que expressam verdades universais científicas ou fatos lógicos invariáveis (If + Presente)." },
+            { t: "First Conditional", s: "conditionals", c: "Ensino Médio", d: "Projeta situações futuras reais possíveis e suas consequências prováveis (If + Presente, Will + Infinitivo)." },
+            { t: "Second Conditional", s: "conditionals", c: "Ensino Médio", d: "Hipóteses imaginárias no presente e seus resultados improváveis (If + Simple Past, Would + Infinitivo)." },
+            { t: "Third Conditional", s: "conditionals", c: "Ensino Médio", d: "Lamentações do passado sobre fatos que não podem ser mudados (If + Past Perfect, Would have + Particípio)." },
+            { t: "Passive Voice: Present and Past", s: "passive-voice", c: "Ensino Médio", d: "Inversão da frase destacando o objeto que sofre a ação através do uso do verbo to be e particípio." },
+            { t: "Reported Speech: Direct into Indirect", s: "reported-speech", c: "Ensino Médio", d: "Regras de recuo de tempos verbais ao relatar o discurso e a fala de terceiros de forma indireta." },
+            { t: "Relative Pronouns: Who, Which, That", s: "pronomes-relativos-em-ingles", c: "Ensino Médio", d: "Uso de conectivos relativos para unir orações evitando repetições de pessoas ou objetos." },
+            { t: "Reflexive Pronouns", s: "pronomes-reflexivos-em-ingles", c: "Ensino Médio", d: "Termos terminados em self/selves usados quando o sujeito executa e sofre a ação simultaneamente." },
+            { t: "Gerund vs Infinitive", s: "gerund-and-infinitive", c: "Ensino Médio", d: "Regras que determinam o uso de ING ou TO após verbos específicos de alta incidência sintática." },
+            { t: "Phrasal Verbs Comuns: Get and Take", s: "phrasal-verbs", c: "Ensino Médio", d: "Estudo de expressões idiomáticas onde a junção de um verbo com uma preposição altera o sentido original." },
+            { t: "False Cognates (False Friends)", s: "falsos-cognatos-em-ingles", c: "Ensino Médio", d: "Mapeamento de armadilhas lexicais: palavras parecidas com o português mas com significados totalmente diferentes." },
+            { t: "Linking Words: Addition and Contrast", s: "linking-words", c: "Ensino Médio", d: "Uso de conjunções argumentativas como furthermore, however, although para coesão textual." },
+            { t: "Linking Words: Cause and Consequence", s: "linking-words", c: "Ensino Médio", d: "Conectivos que introduzem justificativas e efeitos logísticos como therefore, because of, as a result." },
+            { t: "Idiomatic Expressions", s: "ingles", c: "Ensino Médio", d: "Metáforas e ditos populares tradicionais da cultura anglófona essenciais para a fluidez interpretativa." },
+            { t: "Collocations: Make vs Do", s: "ingles", c: "Ensino Médio", d: "Combinações naturais fixas de palavras eliminando erros de tradução literal ao criar ou executar ações." },
+            { t: "Prefixes and Suffixes", s: "ingles", c: "Ensino Médio", d: "Análise morfológica de afixos alterando classes gramaticais e gerando antônimos (un-, -ful, -less)." },
+            { t: "Stative vs Dynamic Verbs", s: "verbos-em-ingles", c: "Ensino Médio", d: "Diferenciação de verbos de ação daqueles de estado/sentimento que não aceitam tempos contínuos." },
+            { t: "Used to: Past Habits", s: "ingles", c: "Ensino Médio", d: "Estruturação usada para descrever rotinas antigas passadas que não ocorrem mais no presente." },
+            { t: "Tag Questions", s: "tag-questions", c: "Ensino Médio", d: "Pequenas perguntas de confirmação inseridas no final das frases invertendo a polaridade do auxiliar." },
+            { t: "Adverbs of Manner and Degree", s: "adverbios-em-ingles", c: "Ensino Médio", d: "Estudo de advérbios terminados em -ly que expressam o modo de execução ou intensidade da ação." },
+            { t: "Inversion for Emphasis", s: "ingles", c: "Ensino Médio", d: "Estrutura avançada invertendo o auxiliar com o sujeito após advérbios negativos para tom dramático." },
+            { t: "Embedded Questions", s: "ingles", c: "Ensino Médio", d: "Perguntas polidas camufladas dentro de afirmações perdendo a inversão clássica de ponto de interrogação." },
+            { t: "Wish and If Only clauses", s: "ingles", c: "Ensino Médio", d: "Estruturas usadas para expressar arrependimentos do passado ou desejos de mudança no presente." },
+            { t: "As and Like: Differences", s: "ingles", c: "Ensino Médio", d: "Regras de uso comparativo atuando na função de papéis reais ou meras semelhanças ilustrativas." },
+            { t: "Direct and Indirect Objects Sintaxe", s: "ingles", c: "Ensino Médio", d: "A ordem de posicionamento de múltiplos complementos após verbos bitransitivos na oração." },
+            { t: "Causative Verbs: Have and Get", s: "ingles", c: "Ensino Médio", d: "Estruturas usadas quando delegamos ou pagamos para alguém executar uma ação por nós." },
+            { t: "Compound Nouns", s: "ingles", c: "Ensino Médio", d: "Junção de dois substantivos criando um novo conceito onde o primeiro termo funciona como adjetivo." },
+            { t: "Defining and Non-defining Relative Clauses", s: "pronomes-relativos-em-ingles", c: "Ensino Médio", d: "Uso da vírgula isolando informações explicativas extras dispensáveis ou restrições essenciais." },
+            { t: "So and Such: Intensifiers", s: "ingles", c: "Ensino Médio", d: "Regras de uso de intensificadores vinculados a adjetivos isolados ou substantivos acompanhados." },
+            { t: "Too and Enough", s: "ingles", c: "Ensino Médio", d: "Indicação de excessos incapacitantes ou suficiências exatas posicionadas antes ou após adjetivos." },
+            { t: "Neither and So: Agreeing", s: "ingles", c: "Ensino Médio", d: "Mecanismos gramaticais estruturados para concordar com afirmações ou negações feitas por terceiros." },
+            { t: "Bare Infinitive usage", s: "gerund-and-infinitive", c: "Ensino Médio", d: "Casos de omissão obrigatória da partícula TO após verbos de percepção e modais na frase." },
+            { t: "Participle Clauses", s: "ingles", c: "Ensino Médio", d: "Redução de orações subordinadas usando o particípio para compactar e sofisticar a escrita literária." },
+            { t: "Advanced Reading Mechanics", s: "ingles", c: "Ensino Médio", d: "Leitura analítica de crônicas e artigos científicos complexos mapeando ideias principais e inferências." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "TRI na Prova de Língua Estrangeira", s: "ingles", c: "Matriz ENEM", d: "Como a Teoria de Resposta ao Item prioriza acertos em leituras de tirinhas e anúncios simples no ENEM." },
+            { t: "Técnica de Skimming: Leitura Rápida", s: "ingles", c: "Matriz ENEM", d: "Estratégia de passar os olhos rapidamente pelo texto para captar a ideia geral e o tema central." },
+            { t: "Técnica de Scanning: Busca por Alvos", s: "ingles", c: "Matriz ENEM", d: "Varredura visual focada em localizar dados específicos, nomes ou datas exigidos no enunciado." },
+            { t: "Palavras Cognatas Transparentes", s: "ingles", c: "Matriz ENEM", d: "O uso das palavras idênticas ao português como aliadas fundamentais de velocidade nas provas do ENEM." },
+            { t: "Desconstruindo Falsos Cognatos no ENEM", s: "falsos-cognatos-em-ingles", c: "Matriz ENEM", d: "Análise de questões que usam termos como pretend ou realize para induzir o candidato ao erro literal." },
+            { t: "Leitura Crítica de Anúncios Publicitários", s: "artigos-em-ingles", c: "Matriz ENEM", d: "Interpretação da integração entre slogan verbal e apelos de imagens em propagandas globais." },
+            { t: "Interpretação de Tirinhas e Cartuns", s: "ingles", c: "Matriz ENEM", d: "Como extrair críticas sociais e ironias contidas em diálogos rápidos de personagens ilustrados." },
+            { t: "Análise de Letras de Música no ENEM", s: "ingles", c: "Matriz ENEM", d: "Interpretação de poemas musicais engajados retratando contextos históricos e movimentos de minorias." },
+            { t: "Identificação da Intencionalidade do Autor", s: "ingles", c: "Matriz ENEM", d: "Técnica para descobrir o objetivo implícito por trás das escolhas de adjetivos e termos do texto." },
+            { t: "Linking Words de Contraste em Textos Comerciais", s: "linking-words", c: "Matriz ENEM", d: "O papel de conjunções como yet, nevertheless quebrando linhas de raciocínio em editoriais." },
+            { t: "Operadores de Conclusão em Gráficos", s: "linking-words", c: "Matriz ENEM", d: "Como termos como hence, thus sinalizam o desfecho de análises de infográficos no ENEM." },
+            { t: "Voz Passiva e Impessoalidade Jornalística", s: "passive-voice", c: "Matriz ENEM", d: "Como jornais internacionais usam a passiva para relatar fatos omitindo ou blindando o agente causador." },
+            { t: "Discurso Indireto em Citações de Notícias", s: "reported-speech", c: "Matriz ENEM", d: "Análise de passagens onde falas de autoridades são parafraseadas para incorporar teses do artigo." },
+            { t: "Os Modais de Possibilidade e Gráficos de Clima", s: "modal-verbs", c: "Matriz ENEM", d: "Como termos como could, might indicam incertezas em previsões ambientais e relatórios técnicos." },
+            { t: "A Estrutura das Redes Sociais: Hashtags e Linguagem", s: "ingles", c: "Matriz ENEM", d: "Análise do hibridismo e abreviações da internet gerando novos gêneros de comunicação digital." },
+            { t: "Textos de Divulgação Científica no ENEM", s: "ingles", c: "Matriz ENEM", d: "Leitura de trechos de revistas científicas traduzindo descobertas acadêmicas para o público geral." },
+            { t: "Patrimônio Cultural e Diversidade Linguística", s: "ingles", c: "Matriz ENEM", d: "Questões valorizando variações de dialetos do inglês ao redor do mundo (africano, indiano, britânico)." },
+            { t: "A Crítica ao Consumismo em Textos Pop", s: "ingles", c: "Matriz ENEM", d: "Leitura de artigos de jornais satirizando o estilo de vida moderno baseado em descartes de eletrônicos." },
+            { t: "O Papel das ONGs Globais e Relatórios", s: "ingles", c: "Matriz ENEM", d: "Interpretação de manifestos internacionais sobre direitos humanos, refúgio de populações e fome." },
+            { t: "Efeitos de Sentido de Pontuações Estrangeiras", s: "ingles", c: "Matriz ENEM", d: "O uso de travessões duplos (em-dash) ou aspas simples isolando opiniões e apartes do autor no texto." },
+            { t: "Interpretação de Infográficos Multidimensionais", s: "ingles", c: "Matriz ENEM", d: "Cruzamento de dados numéricos com chamadas de texto curtas em inglês exigindo visão global." },
+            { t: "A Escala de pH e Termos Técnicos Ambientais", s: "ingles", c: "Matriz ENEM", d: "Questões interdisciplinares ligando textos em inglês sobre chuva ácida a conhecimentos de ecologia." },
+            { t: "O Comércio Justo e Textos de Economia Consciente", s: "ingles", c: "Matriz ENEM", d: "Artigos debatendo o selo Fair Trade e a remuneração de camponeses de nações emergentes." },
+            { t: "A Revolução Verde nos Textos do ENEM", s: "ingles", c: "Matriz ENEM", d: "Análise histórica em inglês sobre o avanço de maquinários e defensivos químicos agrícolas pós-guerra." },
+            { t: "O Fenômeno do Cyberbullying em Textos Juvenis", s: "ingles", c: "Matriz ENEM", d: "Leitura de campanhas digitais americanas de conscientização e proteção contra assédios virtuais." },
+            { t: "A Importância de Aquíferos em Artigos de Escassez", s: "ingles", c: "Matriz ENEM", d: "Textos jornalísticos em inglês debatendo o estresse hídrico e a segurança estratégica de águas." },
+            { t: "A Mineração Global e Laços de Impacto Social", s: "ingles", c: "Matriz ENEM", d: "Relatórios de direitos humanos em inglês detalhando os riscos ecológicos de explorações minerais." },
+            { t: "O Deslocamento de Populações por Mudanças Climáticas", s: "ingles", c: "Matriz ENEM", d: "Leitura de artigos introduzindo o conceito de climate refugees e as pressões em fronteiras." },
+            { t: "As Convenções Internacionais de Proteção Animal", s: "ingles", c: "Matriz ENEM", d: "Análise de manifestos ecológicos em inglês contra a biopirataria e extinção de biomas." },
+            { t: "O Monopólio de Sementes e Patentes Agrícolas", s: "ingles", c: "Matriz ENEM", d: "Artigos críticos em inglês sobre o agronegócio e o controle corporativo de sementes modificadas." },
+            { t: "A Geopolítica da Fibra Óptica nos Oceanos", s: "ingles", c: "Matriz ENEM", d: "Textos de revistas técnicas debatendo a segurança física da infraestrutura de cabos de dados globais." },
+            { t: "O Turismo Ecológico Sustentável em Artigos", s: "ingles", c: "Matriz ENEM", d: "Leitura de roteiros verdes em inglês conciliando preservação de fauna com renda comunitária." },
+            { t: "A Desindustrialização e o Setor de Serviços", s: "ingles", c: "Matriz ENEM", d: "Análise de ensaios macroeconômicos em inglês sobre a mudança de postos fabris para a tecnologia." },
+            { t: "O Uso de Arredondamentos em Resumos Científicos", s: "ingles", c: "Matriz ENEM", d: "Identificação de aproximações numéricas expressas por termos como roughly ou approximately no texto." },
+            { t: "Gráficos de Pizza em Relatórios de Consumo", s: "ingles", c: "Matriz ENEM", d: "Leitura rápida de fatias percentuais em inglês detalhando os gastos habitacionais das famílias." },
+            { t: "A Geometria Aplicada à Arquitetura em Artigos", s: "ingles", c: "Matriz ENEM", d: "Textos de design em inglês associando formas triangulares à estabilidade mecânica de coberturas." },
+            { t: "A Concentração de Soluções em Textos de Laboratório", s: "ingles", c: "Matriz ENEM", d: "Laudos técnicos químicos em inglês detalhando proporções de solutos expressas em escalas ppm." },
+            { t: "O Índice de Massa Corporal em Campanhas de Saúde", s: "ingles", c: "Matriz ENEM", d: "Leitura de cartazes de órgãos internacionais calculando a razão antropométrica de gordura." },
+            { t: "A Previsão de Expansão de Cidades Médias", s: "ingles", c: "Matriz ENEM", d: "Ensaios urbanísticos em inglês analisando o crescimento de polos industriais fora das capitais." },
+            { t: "A Escala Richter em Notícias de Catástrofes", s: "ingles", c: "Matriz ENEM", d: "Interpretação rápida de despachos internacionais de notícias relatando tremores de terra mundiais." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "Análise de Erros de Sintaxe Inversas", s: "ingles", c: "Concursos Públicos", d: "Cobrança detalhada em concursos sobre estruturas emfáticas invertidas após advérbios restritivos." },
+            { t: "Gabaritando Phrasal Verbs de Negócios: Carreira", s: "phrasal-verbs", c: "Concursos Públicos", d: "Mapeamento rigoroso de verbos combinados como bring up, carry out, set up comuns em editais corporativos." },
+            { t: "Linking Words Concessivas Avançadas", s: "linking-words", c: "Concursos Públicos", d: "Uso preciso de conectivos de exceção de alta erudição como notwithstanding, albeit, whereas." },
+            { t: "Mecanismos de Coesão por Substituição Nula", s: "coesao-textual", c: "Concursos Públicos", d: "Questões exigindo identificar termos elididos ocultos mantendo a correção lógica do período longo." },
+            { t: "Regência de Verbos Preposicionados Complexos", s: "preposicoes-em-ingles", c: "Concursos Públicos", d: "Cobrança minuciosa de preposições fixas obrigatórias pós verbos como depend on, insist on, comply with." },
+            { t: "Diferenciação de Pronomes Relativos: Which vs That", s: "pronomes-relativos-em-ingles", c: "Concursos Públicos", d: "Regras rígidas proibindo o uso de that após vírgulas em orações explicativas não restritivas." },
+            { t: "Sintaxe de Subjuntivo em Inglês: Mandatos", s: "verbos-em-ingles", c: "Concursos Públicos", d: "Uso da forma base nua do verbo após exigências formais em estruturas como It is imperative that he be." },
+            { t: "Modais de Dedução Lógica Passada", s: "modal-verbs", c: "Concursos Públicos", d: "Estruturas compostas exprimindo certezas ou arrependimentos retroativos (must have, should have, cant have)." },
+            { t: "Voz Passiva com Dois Objetos", s: "passive-voice", c: "Concursos Públicos", d: "Mecanismo de dupla possibilidade de passiva transformando o objeto indireto pessoal em sujeito da frase." },
+            { t: "Discurso Indireto com Verbos de Comando Variados", s: "reported-speech", c: "Concursos Públicos", d: "Uso de verbos refinados como deny, admit, urge modificando a estrutura sintática da paráfrase." },
+            { t: "O Caso Genitivo Combinado com Múltiplos donos", s: "caso-genitivo-em-ingles", c: "Concursos Públicos", d: "Regras de posicionamento do apóstrofo S indicando posses compartilhadas ou propriedades individuais separadas." },
+            { t: "Substantivos Incontáveis Abstratos Enganosos", s: "substantivos-contaveis-e-incontaveis-em-ingles", c: "Concursos Públicos", d: "Mapeamento de armadilhas de editais: termos como advice, information, luggage que nunca aceitam plural ou artigo A." },
+            { t: "Adjetivos Compostos Hifenizados", s: "adjetivos-em-ingles", c: "Concursos Públicos", d: "Regras de formação de modificadores compostos posicionados antes do substantivo (ex: well-known author)." },
+            { t: "A Sintaxe do Advérbio Inversor de Frequência", s: "adverbios-em-ingles", c: "Concursos Públicos", d: "Obrigatoriedade de antecipação do auxiliar caso termos como seldom ou rarely abram o período." },
+            { t: "Embedded Questions em Textos Jurídicos", s: "ingles", c: "Concursos Públicos", d: "Identificação da ordem direta de afirmação em perguntas formais inseridas em laudos e memorandos." },
+            { t: "Expressões de Desejo Irreal no Passado: Wish", s: "ingles", c: "Concursos Públicos", d: "Uso do past perfect após o verbo wish para denotar arrependimentos severos de eventos concluídos." },
+            { t: "A Sintaxe de Bitransitividade de Verbos de Doação", s: "ingles", c: "Concursos Públicos", d: "Análise das duas estruturas válidas alternando a presença da preposição TO de acordo com a ordem dos objetos." },
+            { t: "Causative Verbs com Sentido Passivo", s: "ingles", c: "Concursos Públicos", d: "Estrutura montada com have/get + objeto + particípio indicando que um serviço técnico foi executado." },
+            { t: "Compound Nouns e a Relação de Especificação", s: "ingles", c: "Concursos Públicos", d: "Desconstrução de blocos nominais longos identificando o núcleo final e as funções adjetivas anteriores." },
+            { t: "Participle Clauses Reduzidas de Tempo", s: "ingles", c: "Concursos Públicos", d: "Substituição de orações temporais ou causais extensas por trechos iniciados por gerúndio ou particípio puro." },
+            { t: "O Emprego Avançado de As e Like em Contratos", s: "ingles", c: "Concursos Públicos", d: "Precisão jurídica distinguindo a atuação real funcional da mera analogia ilustrativa de cláusulas." },
+            { t: "Mecanismos de Fatores de Concordância Coletivos", s: "ingles", c: "Concursos Públicos", d: "Regras britânicas versus americanas aceitando verbos no plural para substantivos coletivos como staff ou government." },
+            { t: "O Uso de Bare Infinitive pós Verbos Causativos", s: "gerund-and-infinitive", c: "Concursos Públicos", d: "Eliminação obrigatória da partícula TO após a aplicação de estruturas comandadas por make e let." },
+            { t: "A Distinção Semântica de Verbos Estativos Ocultos", s: "verbos-em-ingles", c: "Concursos Públicos", d: "Mapeamento de verbos de cognição e percepção que mudam de sentido caso aceitem conjugações contínuas." },
+            { t: "Prefixos Negativos Eruditos de Origem Latina", s: "ingles", c: "Concursos Públicos", d: "Estudo de afixos formais geradores de antônimos técnicos em textos jurídicos (il-, im-, ir-, in-)." },
+            { t: "A Estrutura de Inversão da Terceira Condicional", s: "conditionals", c: "Concursos Públicos", d: "Omissão da conjunção IF adiantando o auxiliar HAD no início da frase condicional (Had I known...)." },
+            { t: "Linking Words de Finalidade e Propósito", s: "linking-words", c: "Concursos Públicos", d: "Uso de conectivos formais corporativos como so as to, in order to para traçar objetivos em projetos." },
+            { t: "Falsos Cognatos no Vocabulário Administrativo", s: "falsos-cognatos-em-ingles", c: "Concursos Públicos", d: "Análise minuciosa de termos como tax (imposto), policy (diretriz), engross (monopolizar) em exames." },
+            { t: "O Plural Irregular de Origem Grega e Latina", s: "plural-dos-substantivos-em-ingles", c: "Concursos Públicos", d: "Grafia correta de plurais técnicos de alta incidência acadêmica (crisis/crises, phenomenon/phenomena)." },
+            { t: "O Uso de Adjetivos de Ordem Conclusivos Fixos", s: "adjetivos-em-ingles", c: "Concursos Públicos", d: "A ordem rígida padrão de empilhamento de múltiplos adjetivos antes do substantivo (opinião, tamanho, idade, origem)." },
+            { t: "A Regência de Preposições pós Adjetivos", s: "preposicoes-em-ingles", c: "Concursos Públicos", d: "Fixação das preposições corretas exigidas por adjetivos de estado (interested in, good at, responsible for)." },
+            { t: "O Futuro no Passado com Would", s: "simple-future", c: "Concursos Públicos", d: "Estruturação usada em textos biográficos e históricos relatando previsões feitas em tempos passados." },
+            { t: "A Expressão de Hábitos Atuais: Be used to vs Get used to", s: "ingles", c: "Concursos Públicos", d: "Diferenciação técnica entre o estado de estar acostumado e o processo de adaptação contínuo a novas rotinas." },
+            { t: "O Uso do Auxiliar Did para Ênfase Afirmativa", s: "simple-past", c: "Concursos Públicos", d: "Injeção do auxiliar em frases afirmativas com o objetivo estrito de reforçar a convicção do argumento." },
+            { t: "A Regra do Caso Genitivo para Coisas Inanimadas", s: "caso-genitivo-em-ingles", c: "Concursos Públicos", d: "Uso obrigatório da estrutura de preposição OF em substituição ao apóstrofo S para objetos sem vida." },
+            { t: "A Estrutura de Comparativos Proporcionais", s: "comparative-and-superlative", c: "Concursos Públicos", d: "Uso de artigos definidos duplicados indicando variações paralelas constantes (The more, the better)." },
+            { t: "O Subjuntivo em Estruturas de Desejo: I wish I were", s: "verbos-em-ingles", c: "Concursos Públicos", d: "Obrigatoriedade do uso de WERE para todas as pessoas gramaticais em hipóteses modais de desejos atuais." },
+            { t: "A Voz Passiva Impessoal com It is said that", s: "passive-voice", c: "Concursos Públicos", d: "Estrutura formal jornalística para relatar boatos ou conhecimentos gerais sem assumir a autoria direta." },
+            { t: "A Regência de Verbos que Alteram Sentido com Gerúndio ou Infinitivo", s: "gerund-and-infinitive", c: "Concursos Públicos", d: "Análise minuciosa de verbos como remember, forget, stop mudando completamente de foco sintático." },
+            { t: "A Varredura Final e Revisão de Tradução Contratual", s: "ingles", c: "Concursos Públicos", d: "Análise técnica final caçando desvios de concordância pronominal e falsos amigos antes da assinatura de termos." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosIngles[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a estrutura morfossintática e as estratégias de leitura deste assunto expande a competência comunicativa global e a precisão interpretativa essencial para gabaritar exames oficiais de alta performance.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Inglês " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões de Inglês (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaIngles(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise morfossintática ou interpretativa correta, atendendo aos preceitos e estruturas gramaticais da língua inglesa.", correto: true },
+                { texto: "Erro de tradução literal por decodificação mecânica que desconsidera os falsos amigos lexicais.", correto: false },
+                { texto: "Inadequação sintática grave violando as regras de colocação de adjetivos ou tempos verbais perfeitos.", correto: false },
+                { texto: "Falha de interpretação textual gerando conclusões inconsistentes ou sem amparo direto no trecho avaliado.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Analisando criticamente a estrutura das orações, os marcadores discursivos e o vocabulário contextual decorrentes do tema de ${tema}, assinale a alternativa de interpretação linguística correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excellent! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaIngles(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

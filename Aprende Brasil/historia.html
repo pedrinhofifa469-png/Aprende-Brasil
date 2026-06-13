@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • História</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de História</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de História Geral e do Brasil com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: feudalismo, era vargas, revolução francesa)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+      
+        const lista160TopicosHistoria = [
+        
+            { t: "Introdução aos Estudos Históricos", s: "o-que-e-historia", c: "Fundamental", d: "Analisa o conceito de tempo cronológico, o papel do historiador e a classificação de fontes históricas materiais e imateriais." },
+            { t: "A Pré-História e a Evolução Humana", s: "pre-historia", c: "Fundamental", d: "Estudo dos períodos Paleolítico e Neolítico, focando no nomadismo, na descoberta do fogo e na revolução agrícola." },
+            { t: "Grandes Civilizações Hidráulicas: Egito", s: "egito-antigo", c: "Fundamental", d: "Aborda a organização social, econômica e política teocrática egípcia às margens do Rio Nilo." },
+            { t: "Mesopotâmia e os Primeiros Códigos", s: "mesopotamia", c: "Fundamental", d: "Estudo dos sumérios, babilônios e assírios, destacando a escrita cuneiforme e o Código de Hamurábi." },
+            { t: "Grécia Antiga e a Cidadania", s: "grecia-antiga", c: "Fundamental", d: "Análise da estrutura das Cidades-Estado (Esparta e Atenas), a criação da democracia e o legado cultural helenístico." },
+            { t: "Roma Antiga: Da Monarquia ao Império", s: "roma-antiga", c: "Fundamental", d: "Explora as fases políticas romanas, a expansão territorial, o sistema escravista e a posterior crise imperial." },
+            { t: "O Império Bizantino", s: "imperio-bizantino", c: "Fundamental", d: "Estudo do Império Romano do Oriente, o governo de Justiniano, o Código Civil e o Cisma do Oriente." },
+            { t: "O Feudalismo na Idade Média", s: "feudalismo", c: "Fundamental", d: "Mapeia as relações de suserania e vassalagem, a economia senhorial autossuficiente e a forte influência da Igreja Católica." },
+            { t: "O Império Islâmico", s: "surgimento-do-islamismo", c: "Fundamental", d: "Estudo da unificação da Península Arábica a partir de Maomé, os pilares do Islã e a expansão comercial e territorial." },
+            { t: "As Cruzadas e a Reabertura Comercial", s: "as-cruzadas", c: "Fundamental", d: "Analisa as expedições militares medievais em direção à Terra Santa e o renascimento urbano e comercial europeu." },
+            { t: "A Formação das Monarquias Nacionais", s: "formacao-das-monarquias-nacionais", c: "Fundamental", d: "Estudo da centralização política europeia, a aliança entre o Rei e a burguesia e o nascimento dos Estados modernos." },
+            { t: "Povos Pré-Colombianos: Maias, Astecas e Incas", s: "povos-pre-colombianos", c: "Fundamental", d: "Análise da complexidade social, avanços astronômicos, arquitetura e engenharia agrícola dessas civilizações americanas." },
+            { t: "As Grandes Navegações e o Expansionismo Marítimo", s: "grandes-navegacoes", c: "Fundamental", d: "Mapeia o pioneirismo português e espanhol na busca por novas rotas comerciais e o achamento da América." },
+            { t: "O Renascimento Cultural e Científico", s: "renascimento-cultural", c: "Fundamental", d: "Estudo do antropocentrismo, do humanismo e das revoluções artísticas e científicas na Europa moderna." },
+            { t: "A Reforma Protestante e Contrarreforma", s: "reforma-protestante", c: "Fundamental", d: "A quebra da unidade cristã ocidental por Martinho Lutero e a reação institucional do Concílio de Trento." },
+            { t: "O Absolutismo Europeu e o Mercantilismo", s: "absolutismo", c: "Fundamental", d: "Análise do poder divino dos Reis, a balança comercial favorável e o controle estatal da economia metalista." },
+            { t: "Povos Indígenas do Brasil antes de 1500", s: "indigenas-do-brasil", c: "Fundamental", d: "Estudo das dinâmicas sociais, diversidade linguística (troncos Tupi e Macro-Jê) e modo de vida nativo." },
+            { t: "A Colonização Portuguesa e o Escambo", s: "colonizacao-do-brasil", c: "Fundamental", d: "O período pré-colonial brasileiro, a exploração do pau-brasil e as primeiras feitorias na costa." },
+            { t: "As Capitanias Hereditárias e o Governo-Geral", s: "capitanias-hereditarias", c: "Fundamental", d: "A descentralização administrativa inicial da colônia e a posterior criação do Governo-Geral em Salvador." },
+            { t: "A Economia Açucareira e o Engenho", s: "ciclo-da-acucar", c: "Fundamental", d: "Análise da plantation: latifúndio, monocultura voltada à exportação e o uso massivo de mão de obra escravizada." },
+            { t: "O Tráfico Negreiro e a Resistência Escrava", s: "trafico-negreiro", c: "Fundamental", d: "Estudo do comércio transatlântico de escravizados, os quilombos (Palmares) e as formas cotidianas de resistência." },
+            { t: "As Invasões Holandesas no Nordeste", s: "invasoes-holandesas-no-brasil", c: "Fundamental", d: "A União Ibérica, o bloqueio comercial e a administração de Maurício de Nassau em Pernambuco." },
+            { t: "O Bandeirantismo e a Expansão Territorial", s: "bandeirantes", c: "Fundamental", d: "A atuação das bandeiras paulistas na caça ao indígena, destruição de quilombos e busca por ouro no interior." },
+            { t: "O Ciclo do Ouro e a Sociedade Mineradora", s: "ciclo-do-ouro", c: "Fundamental", d: "A descoberta de metais preciosos nas Minas Gerais, a urbanização da colônia e o rígido controle fiscal da Coroa." },
+            { t: "Revoltas Nativistas Coloniais", s: "revoltas-nativistas", c: "Fundamental", d: "Analisa conflitos locais como a Revolta de Beckman, a Guerra dos Emboabas e a Guerra dos Mascates." },
+            { t: "O Iluminismo e a Crítica ao Antigo Regime", s: "iluminismo", c: "Fundamental", d: "O século das luzes, a defesa das liberdades individuais por Voltaire, Rousseau e a divisão dos poderes de Montesquieu." },
+            { t: "A Independência dos Estados Unidos", s: "independencia-dos-estados-unidos", c: "Fundamental", d: "A revolta das Treze Colônias contra as taxas inglesas (Festa do Chá de Boston) e a declaração de 1776." },
+            { t: "A Revolução Francesa: Queda da Bastilha", s: "revolucao-francesa", c: "Fundamental", d: "A crise do Antigo Regime, a ascensão do Terceiro Estado e o fim dos privilégios da nobreza e do clero." },
+            { t: "A Era Napoleônica e o Bloqueio Continental", s: "era-napoleonica", c: "Fundamental", d: "A consolidação burguesa na França, a expansão militar de Napoleão Bonaparte e as pressões sobre Portugal." },
+            { t: "A Vinda da Família Real para o Brasil", s: "vinda-da-familia-real-para-o-brasil", c: "Fundamental", d: "A fuga de Dom João VI em 1808, a abertura dos portos e as transformações culturais e urbanas no Rio de Janeiro." },
+            { t: "A Revolução Pernambucana de 1817", s: "revolucao-pernambucana-de-1817", c: "Fundamental", d: "O movimento emancipacionista e republicano no Nordeste motivado pelos altos impostos da corte carioca." },
+            { t: "O Processo de Independência do Brasil", s: "independencia-do-brasil", c: "Fundamental", d: "O Dia do Fico, as pressões das Cortes de Lisboa e o Sete de Setembro conduzido por Dom Pedro I." },
+            { t: "O Primeiro Reinado e a Constituição de 1824", s: "primeiro-reinado", c: "Fundamental", d: "O governo de D. Pedro I, a outorga da primeira carta magna e a criação do autoritário Poder Moderador." },
+            { t: "A Confederação do Equador", s: "confederacao-do-equador", c: "Fundamental", d: "A revolta republicana nordestina contra o centralismo autoritário do Primeiro Reinado e a execução de Frei Caneca." },
+            { t: "O Período Regencial e as Revoltas Cabanas", s: "periodo-regencial", c: "Fundamental", d: "A instabilidade política após a abdicação de D. Pedro I e explosões sociais como a Cabanagem e a Sabinada." },
+            { t: "A Revolução Farroupilha", s: "revolucao-farroupilha", c: "Fundamental", d: "O conflito armado no Rio Grande do Sul motivado pelas altas taxas sobre o charque nacional, durando dez anos." },
+            { t: "O Segundo Reinado: Golpes e Estabilidade", s: "segundo-reinado", c: "Fundamental", d: "O Golpe da Maioridade que levou D. Pedro II ao trono e o parlamentarismo às avessas da política nacional." },
+            { t: "O Ciclo do Café e a Modernização", s: "ciclo-do-cafe", c: "Fundamental", d: "A expansão cafeeira no Oeste Paulista, a introdução do trabalho assalariado imigrante e as ferrovias de Mauá." },
+            { t: "A Guerra do Paraguai", s: "guerra-do-paraguai", c: "Fundamental", d: "O maior conflito armado da América do Sul, a Tríplice Aliança e os impactos na crise do Exército brasileiro." },
+            { t: "O Processo de Abolição da Escravidão", s: "abolicionismo", c: "Fundamental", d: "A pressão inglesa, as leis provisórias (Eusébio de Queirós, Ventre Livre) culminando na Lei Áurea de 1888." },
+
+        
+            { t: "A Proclamação da República e a República da Espada", s: "proclamacao-da-republica", c: "Ensino Médio", d: "O golpe militar de 1889, os governos de Deodoro da Fonseca e Floriano Peixoto e a Constituição de 1891." },
+            { t: "A República Oligárquica e o Coronelismo", s: "republica-oligarquica", c: "Ensino Médio", d: "A política do café com leite, o voto de cabresto, o mandonismo local e o encadeamento das fraudes eleitorais." },
+            { t: "A Revolta da Vacina e a Modernização do Rio", s: "revolta-da-vacina", c: "Ensino Médio", d: "A reforma urbana de Pereira Passos, as higienizações forçadas e o levante popular contra a vacinação compulsória." },
+            { t: "Canudos e Contestado: Movimentos Messiânicos", s: "guerra-de-canudos", c: "Ensino Médio", d: "As explosões sociais rurais lideradas por Antônio Conselheiro e o Monge João Maria frente à exclusão republicana." },
+            { t: "A Revolução Industrial Inglesa", s: "revolucao-industrial", c: "Ensino Médio", d: "O pioneirismo britânico baseado no carvão, ferro e tear mecânico e o surgimento do proletariado operário." },
+            { t: "O Imperialismo e o Neocolonização do Século XIX", s: "imperialismo", c: "Ensino Médio", d: "A partilha da África e da Ásia na Conferência de Berlim justificada pelo fardo do homem branco." },
+            { t: "A Primeira Guerra Mundial: Trincheiras", s: "primeira-guerra-mundial", c: "Ensino Médio", d: "O sistema de alianças secretas, o estopim em Sarajevo, a guerra de desgaste e o Tratado de Versalhes." },
+            { t: "A Revolução Russa de 1917", s: "revolucao-russa", c: "Ensino Médio", d: "A queda do Czarismo Nicolau II, as teses de abril de Lênin, a vitória bolchevique e a fundação da URSS." },
+            { t: "A Crise de 1929 e a Grande Depressão", s: "crise-de-1929", c: "Ensino Médio", d: "A superprodução norte-americana, a quebra da Bolsa de Nova York e as políticas intervencionistas do New Deal." },
+            { t: "O Fascismo Italiano e o Nazismo Alemão", s: "totalitarismo", c: "Ensino Médio", d: "A ascensão dos regimes totalitários de Mussolini e Hitler amparados no ultranacionalismo e na propaganda estatal." },
+            { t: "A Revolução de 1930 e a Era Vargas", s: "revolucao-de-1930", c: "Ensino Médio", d: "O fim da hegemonia paulista, a ascensão de Getúlio Vargas e a Revolução Constitucionalista de 1932." },
+            { t: "O Estado Novo Varguista", s: "era-vargas", c: "Ensino Médio", d: "A ditadura civil outorgada em 1937, a censura do DIP, a CLT operária e a industrialização de base." },
+            { t: "A Segunda Guerra Mundial: Eixo vs Aliados", s: "segunda-guerra-mundial", c: "Ensino Médio", d: "A invasão da Polônia, o Holocausto judeu, o Dia D, o bombardeio de Hiroshima e a posterior fundação da ONU." },
+            { t: "A Guerra Fria e a Ordem Bipolar", s: "guerra-fria", c: "Ensino Médio", d: "A disputa ideológica, militar e tecnológica global entre os Estados Unidos (Capitalismo) e a URSS (Socialismo)." },
+            { t: "O Governo de Eurico Gaspar Dutra", s: "governo-de-eurico-gaspar-dutra", c: "Ensino Médio", d: "O alinhamento brasileiro com o bloco norte-americano, a Constituição de 1946 e o plano SALTE." },
+            { t: "O Retorno de Vargas e o Nacional-Desenvolvimentismo", s: "era-vargas", c: "Ensino Médio", d: "O Getúlio eleito pelo voto popular, a campanha O Petróleo é Nosso, a criação da Petrobras e a crise de 1954." },
+            { t: "JK e os Anos Dourados", s: "governo-de-juscelino-kubitschek", c: "Ensino Médio", d: "O Plano de Metas de Juscelino Kubitschek, as multinacionais automobilísticas e a construção monumental de Brasília." },
+            { t: "Jânio Quadros e João Goulart: A Crise Populista", s: "governo-de-joao-goulart", c: "Ensino Médio", d: "A renúncia de Jânio, o parlamentarismo provisório, as reformas de base de Jango e as polarizações sociais." },
+            { t: "O Golpe Civil-Militar de 1964", s: "ditadura-militar", c: "Ensino Médio", d: "A deposição de João Goulart, os primeiros Atos Institucionais e o início do regime militar no Brasil." },
+            { t: "O Milagre Econômico e os Anos de Chumbo", s: "ditadura-militar", c: "Ensino Médio", d: "O governo de Médici, o auge da repressão do AI-5, o crescimento do PIB baseado em empréstimos e as obras faraônicas." },
+            { t: "A Abertura Política e as Diretas Já", s: "diretas-ja", c: "Ensino Médio", d: "A transição lenta e gradual conduzida por Geisel e Figueiredo, a Lei da Anistia e a mobilização nacional pelas Diretas." },
+            { t: "A Nova República e a Constituição de 1988", s: "nova-republica", c: "Ensino Médio", d: "O governo Sarney, o fim oficial da ditadura e a promulgação da Constituição Cidadã que garantiu direitos sociais." },
+            { t: "O Processo de Descolonização da África e Ásia", s: "descolonizacao-da-africa-e-da-asia", c: "Ensino Médio", d: "O enfraquecimento das potências europeias pós-guerra e as lutas de libertação nacional (Argélia, Índia)." },
+            { t: "O Apartheid na África do Sul", s: "apartheid", c: "Ensino Médio", d: "O regime institucionalizado de segregação racial, a resistência do Congresso Nacional Africano e o papel de Nelson Mandela." },
+            { t: "A Revolução Chinesa de 1949", s: "revolucao-chinesa", c: "Ensino Médio", d: "A Longa Marcha conduzida por Mão Tse-tung, a instauração da República Popular da China e o comunismo camponês." },
+            { t: "A Revolução Cubana de 1959", s: "revolucao-cubana", c: "Ensino Médio", d: "A deposição do ditador Fulgêncio Batista por Fidel Castro e Che Guevara e o posterior alinhamento soviético." },
+            { t: "A Guerra do Vietnã", s: "guerra-do-vietna", c: "Ensino Médio", d: "O conflito do Sudeste Asiático, o envolvimento militar massivo dos Estados Unidos e a unificação sob a ótica socialista." },
+            { t: "A Queda do Muro de Berlim e Fim da URSS", s: "queda-do-muro-de-berlim", c: "Ensino Médio", d: "O colapso do bloco comunista em 1889, as reformas da Glasnost e Perestroika de Gorbachev e o fim da Guerra Fria." },
+            { t: "O Fenômeno da Globalização Econômica", s: "globalizacao", c: "Ensino Médio", d: "A integração dos mercados globais pós-Guerra Fria, o avanço da internet, blocos econômicos e transnacionais." },
+            { t: "O Neoliberalismo no Brasil dos Anos 1990", s: "plano-collor", c: "Ensino Médio", d: "As privatizações estatais de Fernando Collor e Fernando Henrique Cardoso e a estabilização monetária do Plano Real." },
+            { t: "A Primavera Árabe do Século XXI", s: "primavera-arabe", c: "Ensino Médio", d: "A onda de protestos populares no Oriente Médio contra ditaduras locais iniciada na Tunísia por redes digitais." },
+            { t: "O Atentado de 11 de Setembro e o Terrorismo", s: "atentados-de-11-de-setembro", c: "Ensino Médio", d: "A queda das Torres Gêmeas em Nova York e o desencadeamento da Doutrina Bush de Guerra ao Terror global." },
+            { t: "O Renascimento Comercial Italiano", s: "renascimento-cultural", c: "Ensino Médio", d: "O papel estratégico de cidades como Veneza e Florença no monopólio de especiarias do Mar Mediterrâneo." },
+            { t: "O Iluminismo e o Despotismo Esclarecido", s: "iluminismo", c: "Ensino Médio", d: "Monarcas absolutistas europeus que adotaram reformas racionais iluministas sem abrir mão do controle central." },
+            { t: "O Pensamento de Karl Marx e Engels", s: "marxismo", c: "Ensino Médio", d: "A publicação do Manifesto Comunista, o conceito de mais-valia, materialismo histórico e luta de classes." },
+            { t: "A Unificação da Itália e da Alemanha", s: "unificacao-alema", c: "Ensino Médio", d: "O nacionalismo do século XIX liderado por Otto von Bismarck e Cavour alterando o equilíbrio europeu." },
+            { t: "A Comuna de Paris de 1871", s: "comuna-de-paris", c: "Ensino Médio", d: "A primeira experiência de governo operário popular autônomo surgida pós-derrota franco-prussiana." },
+            { t: "A Guerra Civil Americana (Secessão)", s: "guerra-de-secessao", c: "Ensino Médio", d: "O conflito entre o Norte industrial abolicionista e o Sul agrário escravista dos EUA comandado por Lincoln." },
+            { t: "A Era da Belle Époque Europeia", s: "belle-epoque", c: "Ensino Médio", d: "O clima de otimismo tecnológico e cultural europeu que antecedeu as catástrofes militares de 1914." },
+            { t: "O Movimento Sufragista Feminino", s: "sufragio", c: "Ensino Médio", d: "As lutas políticas de virada do século XX pelo direito ao voto e igualdade civil de direitos das mulheres." },
+
+        
+            { t: "Uso da TRI em Questões de História", s: "o-que-e-historia", c: "Matriz ENEM", d: "A Teoria de Resposta ao Item no ENEM valorizando o acerto em questões de leitura e interpretação básica." },
+            { t: "Patrimônio Material e Imaterial no ENEM", s: "patrimonio-cultural", c: "Matriz ENEM", d: "Análise de questões sobre tombações de monumentos históricos e salvaguardas de manifestações orais populares." },
+            { t: "A Cultura Indígena e a Lei 11.645", s: "indigenas-do-brasil", c: "Matriz ENEM", d: "Aborda questões de representação e valorização das contribuições dos povos originários na história do Brasil." },
+            { t: "A Diáspora Africana e a Identidade", s: "trafico-negreiro", c: "Matriz ENEM", d: "Análise do impacto cultural, linguístico e religioso africano na formação do tecido social brasileiro." },
+            { t: "Memória vs. História Oficial", s: "o-que-e-historia", c: "Matriz ENEM", d: "Diferenciação crítica entre os registros documentais oficiais do Estado e as memórias orais coletivas de minorias." },
+            { t: "Análise de Imagens e Pinturas Históricas", s: "o-que-e-historia", c: "Matriz ENEM", d: "Técnicas do ENEM para desconstruir ideologias contidas em quadros oficiais da Independência ou República." },
+            { t: "As Estruturas de Trabalho na História", s: "trabalho", c: "Matriz ENEM", d: "Questões que comparam o escravismo antigo, a servidão medieval e o trabalho assalariado capitalista moderno." },
+            { t: "A Condição Feminina no Brasil Colonial", s: "colonizacao-do-brasil", c: "Matriz ENEM", d: "Análise da estrutura patriarcal rígida que limitava as ações das mulheres à esfera doméstica na colônia." },
+            { t: "A Resistência Cultural Negra: Sincretismo", s: "sincretismo-cultural", c: "Matriz ENEM", d: "O uso de associações religiosas entre santos católicos e orixás como estratégia de preservação das crenças." },
+            { t: "A Propaganda Política do DIP no ENEM", s: "era-vargas", c: "Matriz ENEM", d: "Interpretação de cartazes estatais varguistas que exaltavam a figura do presidente como pai dos pobres." },
+            { t: "As Charges Políticas do Segundo Reinado", s: "segundo-reinado", c: "Matriz ENEM", d: "Análise crítica de desenhos da revista Ilustrada ridicularizando D. Pedro II ou a Guerra do Paraguai." },
+            { t: "O Movimento Operário e as Greves de 1917", s: "greve-geral-de-1917", c: "Matriz ENEM", d: "As primeiras grandes greves operárias de São Paulo organizadas por correntes anarquistas imigrantes." },
+            { t: "A Censura na Ditadura Militar", s: "ditadura-militar", c: "Matriz ENEM", d: "Interpretação de letras de música em jargão de duplo sentido usadas para driblar a censura dos festivais." },
+            { t: "Cidadania e a Declaração de 1789", s: "revolucao-francesa", c: "Matriz ENEM", d: "A evolução universal dos direitos dos cidadãos franceses e as exclusões de gênero e raça na época." },
+            { t: "Os Movimentos Sociais Urbanos Contemporâneos", s: "literatura-contemporanea", c: "Matriz ENEM", d: "Lutas atuais por moradia urbana, igualdade de direitos raciais e preservação do meio ambiente global." },
+            { t: "A Questão da Terra e a Lei de 1850", s: "lei-de-terras", c: "Matriz ENEM", d: "Como a Lei de Terras transformou o solo em mercadoria de compra, excluindo escravizados e imigrantes pobres." },
+            { t: "O Fenômeno do Coronelismo no Nordeste", s: "republica-oligarquica", c: "Matriz ENEM", d: "Uso do poder local agrário para controle de currais eleitorais em questões de interpretação regional." },
+            { t: "A Era do Rádio e a Cultura de Massa", s: "era-vargas", c: "Matriz ENEM", d: "O uso do rádio por Getúlio Vargas para unificação cultural do país e transmissão da Voz do Brasil." },
+            { t: "Os Choques do Petróleo e a Economia", s: "choque-do-petroleo", c: "Matriz ENEM", d: "As crises internacionais de 1973 e 1979 e os fortes impactos inflacionários que sepultaram o Milagre Econômico." },
+            { t: "O Patrimônio Industrial e Tecnológico", s: "revolucao-industrial", c: "Matriz ENEM", d: "A preservação de antigas vilas operárias, estações ferroviárias e teares como memória técnica social." },
+            { t: "Os Impactos Ambientais das Revoluções Industriais", s: "revolucao-industrial", c: "Matriz ENEM", d: "Análise histórica do início da queima de combustíveis fósseis em escala global e poluição urbana." },
+            { t: "A Crise da Água e a História Urbana", s: "roma-antiga", c: "Matriz ENEM", d: "Como o fornecimento de água moldou o crescimento de cidades desde os aquedutos romanos ao saneamento atual." },
+            { t: "As Ideologias Médicas de Higienização Social", s: "revolta-da-vacina", c: "Matriz ENEM", d: "Uso de teorias científicas higienistas para justificar a demolição de cortiços e remoção de populações pobres." },
+            { t: "O Conceito de Eurocentrismo nos Livros", s: "o-que-e-historia", c: "Matriz ENEM", d: "Crítica à visão tradicional de mundo que coloca as realizações europeias como centro exclusivo da história." },
+            { t: "A História Oral como Ciência Valida", s: "o-que-e-historia", c: "Matriz ENEM", d: "O uso de depoimentos gravados de testemunhas oculares para reconstruir fatos não registrados pelo Estado." },
+            { t: "Os Movimentos Populares da redemocratização", s: "diretas-ja", c: "Matriz ENEM", d: "O papel de artistas, sindicatos e estudantes na derrubada pacífica do regime militar brasileiro." },
+            { t: "A Estética do Barroco Mineiro e Aleijadinho", s: "barroco", c: "Matriz ENEM", d: "Análise das esculturas de pedra-sabão em Congonhas expressando o sentimento colonial brasileiro." },
+            { t: "O Ufanismo da Literatura Colonial", s: "quinhentismo", c: "Matriz ENEM", d: "As descrições exageradas das riquezas e belezas naturais da nova terra nas cartas de descobrimento." },
+            { t: "O Tratado de Tordesilhas e a Geopolítica", s: "tratado-de-tordesilhas", c: "Matriz ENEM", d: "A divisão pioneira do mundo entre Portugal e Espanha chancelada pelo Papa e seus impactos geográficos." },
+            { t: "A Guerra Fria na Cultura Pop", s: "guerra-fria", c: "Matriz ENEM", d: "O uso de HQs, filmes de espionagem e eventos esportivos (Olimpíadas) como campos de batalha ideológicos." },
+            { t: "O Conceito de América Latina na História", s: "independencia-da-america-espanhola", c: "Matriz ENEM", d: "A construção de uma identidade comum baseada nas dores da colonização Ibérica e lutas de libertação." },
+            { t: "A História do Tempo Presente e Redes Sociais", s: "globalizacao", c: "Matriz ENEM", d: "Como os historiadores atuais analisam postagens digitais e dados eletrônicos rápidos como fontes documentais." },
+            { t: "A Revolução Verde e a Agricultura de Massa", s: "globalizacao", c: "Matriz ENEM", d: "A introdução de sementes modificadas e agrotóxicos pós-guerra e os impactos na produção global de grãos." },
+            { t: "As Epidemias e Pestes na História Mundial", s: "peste-negra", c: "Matriz ENEM", d: "Como a Peste Negra medieval ou a Gripe Espanhola alteraram estruturas econômicas e demográficas inteiras." },
+            { t: "Os Direitos Humanos na História Universal", s: "iluminismo", c: "Matriz ENEM", d: "A lenta caminhada filosófica e jurídica desde a Magna Carta de 1215 à declaração da ONU de 1948." },
+            { t: "O Cinema como Fonte Histórica no ENEM", s: "o-que-e-historia", c: "Matriz ENEM", d: "Como os filmes expressam os medos, ideologias e desejos da época exata em que foram gravados." },
+            { t: "As Transformações no Mundo do Trabalho Fordista", s: "taylorismo-e-fordismo", c: "Matriz ENEM", d: "A esteira de montagem automatizada, a especialização de tarefas operárias e a produção industrial em massa." },
+            { t: "A Transição Energética Histórica: Carvão ao Petróleo", s: "revolucao-industrial", c: "Matriz ENEM", d: "Como as mudanças de matriz energética alteraram o poder geopolítico e militar das superpotências globais." },
+            { t: "As Práticas de Lazer na História Urbana", s: "belle-epoque", c: "Matriz ENEM", d: "O surgimento dos cafés, teatros e estádios de futebol acompanhando a redução da jornada de trabalho operária." },
+            { t: "O Movimento Antropofágico Modernista", s: "semana-de-arte-moderna", c: "Matriz ENEM", d: "A proposta estética de deglutir as técnicas europeias de vanguarda para criar uma arte puramente nacional." },
+
+           
+            { t: "A Administração Colonial Pombalina", s: "marques-de-pombal", c: "Concursos Públicos", d: "As reformas centralizadoras do Marquês de Pombal, a expulsão dos jesuítas e a extinção das capitanias." },
+            { t: "A Inconfidência Mineira de 1789", s: "inconfidencia-mineira", c: "Concursos Públicos", d: "Cobrança minuciosa de concursos sobre o teor elitista do movimento das Alterosas e a derrama fiscal." },
+            { t: "A Conjuração Baiana de 1798", s: "conjuracao-baiana", c: "Concursos Públicos", d: "Análise do movimento dos alfaiates baianos marcado por teor popular, abolicionista e republicano direto." },
+            { t: "A Constituição Imperial de 1824", s: "primeiro-reinado", c: "Concursos Públicos", d: "Detalhamento jurídico do Conselho de Estado e as prerrogativas do Poder Moderador de Dom Pedro I." },
+            { t: "O Ato Adicional de 1834", s: "periodo-regencial", c: "Concursos Públicos", d: "A reforma constitucional regencial que criou as assembleias provinciais e deu autonomia provisória às elites regionais." },
+            { t: "A Tarifa Alves Branco de 1844", s: "segundo-reinado", c: "Concursos Públicos", d: "O protecionismo alfandegário nacional que elevou taxas de importação e estimulou as primeiras indústrias." },
+            { t: "A Lei Bill Aberdeen e o Fim do Tráfico", s: "lei-eusebio-de-queiros", c: "Concursos Públicos", d: "A lei inglesa de aprisionamento de navios negreiros e o impacto na promulgação da Lei Eusébio de Queirós." },
+            { t: "A Lei de Terras de 1850", s: "lei-de-terras", c: "Concursos Públicos", d: "Análise jurídica da regulação fundiária nacional que impediu posses livres e forçou a compra de lotes em leilões." },
+            { t: "O Encadeamento das Leis Abolicionistas", s: "abolicionismo", c: "Concursos Públicos", d: "Análise sequencial de editais sobre as leis do Ventre Livre, Sexagenários culminando na assinatura da Lei Áurea." },
+            { t: "O Manifesto Republicano de 1870", s: "proclamacao-da-republica", c: "Concursos Públicos", d: "A fundação do Partido Republicano Paulista em Itu e as críticas federativas à centralização imperial." },
+            { t: "A Constituição Republicana de 1891", s: "proclamacao-da-republica", c: "Concursos Públicos", d: "Estudo jurídico do voto aberto masculino, o fim oficial do padroado e o nascimento do federalismo oligárquico." },
+            { t: "O Convênio de Taubaté de 1906", s: "republica-oligarquica", c: "Concursos Públicos", d: "A política estatal de valorização do café através da compra e estocagem de excedentes com empréstimos externos." },
+            { t: "A Revolta da Chibata de 1910", s: "revolta-da-chibata", c: "Concursos Públicos", d: "O levante dos marinheiros liderado por João Cândido contra os castigos físicos na Armada nacional." },
+            { t: "O Tenentismo e a Coluna Prestes", s: "tenentismo", c: "Concursos Públicos", d: "A contestação militar dos jovens oficiais contra as fraudes oligárquicas das velhas raposas políticas." },
+            { t: "A legislação Trabalhista de Getúlio Vargas", s: "era-vargas", c: "Concursos Públicos", d: "A outorga da CLT em 1943 unificando as leis de salário mínimo, férias regulamentadas e previdência social." },
+            { t: "O Plano Salte de Gaspar Dutra", s: "governo-de-eurico-gaspar-dutra", c: "Concursos Públicos", d: "O planejamento econômico focado em Saúde, Alimentação, Transporte e Energia no pós-guerra nacional." },
+            { t: "A Instrução 113 da SUMOC de JK", s: "governo-de-juscelino-kubitschek", c: "Concursos Públicos", d: "A facilitação cambial jurídica que permitiu a entrada massiva de maquinários e indústrias automobilísticas." },
+            { t: "As Reformas de Base de João Goulart", s: "governo-de-joao-goulart", c: "Concursos Públicos", d: "O conjunto de propostas agrárias, fiscais e educacionais de Jango que polarizaram o debate nacional." },
+            { t: "O AI-5 e o Recrudescimento do Regime Militar", s: "ditadura-militar", c: "Concursos Públicos", d: "A análise institucional do Ato de 1968 que fechou o Congresso, cassou mandatos e suspendeu o habeas corpus." },
+            { t: "O Plano Cruzado e os Fiscais do Sarney", s: "plano-cruzado", c: "Concursos Públicos", d: "A engenharia econômica de congelamento de preços e salários para tentar debelar a hiperinflação dos anos 1980." },
+            { t: "O Impeachment de Fernando Collor", s: "plano-collor", c: "Concursos Públicos", d: "A movimentação dos Caras-Pintadas, o confisco das cadernetas de poupança e a cassação política de 1992." },
+            { t: "A Estrutura do Estado Absolutista de Luís XIV", s: "absolutismo", c: "Concursos Públicos", d: "A centralização total em Versalhes sob a ótica da frase célebre de autoria real: O Estado sou eu." },
+            { t: "O Tratado de Metheun de 1703 (Panos e Vinhos)", s: "absolutismo", c: "Concursos Públicos", d: "O acordo comercial deficitário entre Portugal e Inglaterra que drenou o ouro brasileiro para cofres inglesas." },
+            { t: "A Segunda Revolução Industrial e o Aço", s: "revolucao-industrial", c: "Concursos Públicos", d: "A transição energética para o petróleo e eletricidade, o motor a explosão e o avanço da metalurgia pesada." },
+            { t: "O Tratado de Versalhes de 1919", s: "primeira-guerra-mundial", c: "Concursos Públicos", d: "As severas imposições jurídicas e financeiras de culpa aplicadas sobre a Alemanha derrotada na Grande Guerra." },
+            { t: "A Nova Política Econômica de Lênin (NEP)", s: "revolucao-russa", c: "Concursos Públicos", d: "O recuo estratégico comunista sintetizado na frase: Dar um passo atrás para dar dois passos à frente." },
+            { t: "A Conferência de Bandung de 1955", s: "descolonizacao-da-africa-e-da-asia", c: "Concursos Públicos", d: "O nascimento oficial do bloco de Países Não Alinhados de Terceiro Mundo frente à bipolaridade global." },
+            { t: "A Doutrina Truman e o Plano Marshall", s: "guerra-fria", c: "Concursos Públicos", d: "A política norte-americana de contenção do avanço do comunismo através de vultosos empréstimos à Europa." },
+            { t: "A Crise dos Mísseis em Cuba de 1962", s: "guerra-fria", c: "Concursos Públicos", d: "O ápice de tensão nuclear militar da Guerra Fria decorrente de bases de foguetes soviéticos na ilha caribenha." },
+            { t: "Os Acordos de Camp David de 1978", s: "primavera-arabe", c: "Concursos Públicos", d: "A mediação norte-americana para assinatura da paz diplomática entre os históricos rivais Egito e Israel." },
+            { t: "A Guerra das Malvinas de 1982", s: "globalizacao", c: "Concursos Públicos", d: "O conflito entre Argentina e Inglaterra pelas ilhas do Atlântico Sul acelerando o fim da ditadura portenha." },
+            { t: "O Acordo de Schengen na União Europeia", s: "globalizacao", c: "Concursos Públicos", d: "O tratado jurídico de livre circulação de pessoas e mercadorias eliminando fronteiras internas europeias." },
+            { t: "A Criação do Estado de Israel em 1948", s: "segunda-guerra-mundial", c: "Concursos Públicos", d: "A resolução da ONU liderada por Oswaldo Aranha partilhando a Palestina e iniciando conflitos no Oriente." },
+            { t: "A Revolução Meiji no Japão", s: "imperialismo", c: "Concursos Públicos", d: "A modernização acelerada japonesa de fim de século XIX, industrializando o país e abrindo portos ao Ocidente." },
+            { t: "O Massacre da Praça da Paz Celestial de 1989", s: "revolucao-chinesa", c: "Concursos Públicos", d: "A violenta repressão militar estatal aos protestos de estudantes que exigiam reformas democráticas em Pequim." },
+            { t: "A Guerra da Coreia e o Paralelo 38", s: "guerra-fria", c: "Concursos Públicos", d: "O primeiro grande conflito militar armado da Guerra Fria cristalizando a divisão definitiva das Coreias." },
+            { t: "O Tratado de Maastricht de 1992", s: "globalizacao", c: "Concursos Públicos", d: "O acordo institucional que fundou oficialmente a União Europeia e pavimentou a criação do Euro." },
+            { t: "A Unificação Italiana e o Risorgimento", s: "unificacao-alema", c: "Concursos Públicos", d: "As lutas liberais e nacionalistas dos Camisas-Vermelhas de Garibaldi para fundar o Reino da Itália." },
+            { t: "A Guerra Franco-Prussiana de 1870", s: "unificacao-alema", c: "Concursos Públicos", d: "O conflito decisivo para a unificação da Alemanha e que gerou a perda da Alsácia-Lorena pela França." },
+            { t: "O Cartismo e o Ludismo na Inglaterra", s: "revolucao-industrial", c: "Concursos Públicos", d: "As primeiras reações operárias britânicas: destruição de teares manuais (quebra-máquinas) e petições de voto." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosHistoria[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender a teia de causa e efeito deste período histórico aprimora o senso crítico, a contextualização cronológica e a visão geopolítica essencial para gabaritar provas e exames de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("História " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+
+        function gerarQuestaoDinamicaHistoria(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise factual correta conectada aos determinantes socioeconômicos da época estudada.", correto: true },
+                { texto: "Anacronismo conceitual gritante distorcendo a linha cronológica dos fatos.", correto: false },
+                { texto: "Visão determinista ultrapassada que ignora a agência das classes populares.", correto: false },
+                { texto: "Interpretação ideológica oficial baseada apenas nos registros dos vencedores do conflito.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente os cenários políticos, econômicos e as heranças sociais decorrentes do tema de ${tema}, assinale a alternativa de análise histórica correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+          
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaHistoria(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>

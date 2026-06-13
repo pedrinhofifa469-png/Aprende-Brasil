@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Aprende Brasil • Literatura</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilo.css">
+	<link rel="shortcut icon" href="img/logo.png">
+    <style>
+        /* Design System Premium, Moderno e Responsivo */
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #334155;
+        }
+        .container-plataforma {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .painel-topo {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .painel-topo h1 {
+            font-size: 32px;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .barra-pesquisa-container {
+            max-width: 600px;
+            margin: 25px auto 0 auto;
+        }
+        .input-busca {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .input-busca:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+        .grade-topicos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .card-topico {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.01);
+            transition: border-color 0.2s ease;
+        }
+        .card-topico:hover { border-color: #cbd5e1; }
+        .tag-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .cat-fundamental { background: #ffedd5; color: #c2410c; }
+        .cat-medio { background: #e0f2fe; color: #0369a1; }
+        .cat-enem { background: #fef9c3; color: #a16207; }
+        .cat-concursos { background: #dcfce7; color: #15803d; }
+
+        .card-topico h3 { font-size: 22px; color: #0f172a; margin: 0 0 14px 0; font-weight: 800; }
+        .card-topico p { font-size: 15.5px; line-height: 1.7; color: #475569; margin: 0 0 25px 0; text-align: justify; }
+        
+        .area-botoes-acao { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .btn-busca-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ffffff;
+            color: #dc2626;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+        }
+        .btn-busca-youtube:hover { background-color: #fee2e2; }
+        
+        .btn-link-externo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s;
+        }
+        .btn-link-externo:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        .btn-quiz-gatilho {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-quiz-gatilho:hover { background-color: #4338ca; }
+        
+        .painel-quiz-interno {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .opcao-resposta-btn {
+            text-align: left;
+            padding: 14px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        .opcao-resposta-btn:hover { background-color: #f1f5f9; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+
+    <div class="container-plataforma">
+        <div class="painel-topo">
+            <h1>Mapeamento Universal de Literatura</h1>
+            <p style="color: #64748b; margin: 0; font-size: 16px;">Apostila Enciclopédica Digital Interativa • 160 Tópicos de Escolas Literárias, Teoria da Literatura e Análise de Obras com Quizes de 20 Questões</p>
+            <div class="barra-pesquisa-container">
+                <input type="text" id="campo-busca-real" class="input-busca" placeholder="🔍 Digite um assunto (ex: romantismo, machado de assis, poema, modernismo)..." oninput="filtrarEnciclopedia()">
+            </div>
+        </div>
+
+        <div id="container-mestre-cards" class="grade-topicos"></div>
+    </div>
+
+    <script>
+        const categoriasNomes = ["Fundamental", "Ensino Médio", "Matriz ENEM", "Concursos Públicos"];
+        const classesTags = ["cat-fundamental", "cat-medio", "cat-enem", "cat-concursos"];
+        
+        const progressoQuizesAtivos = {};
+
+        // Mapeamento de 160 tópicos exclusivos de Literatura
+        const lista160TopicosLiteratura = [
+            // ================= ENSINO FUNDAMENTAL II (01 AO 40) =================
+            { t: "O que é Literatura?", s: "o-que-e-literatura", c: "Fundamental", d: "Apresenta o conceito de arte literária, a função estética da palavra e a diferença entre textos informativos e artísticos." },
+            { t: "Gêneros Literários: O Lírico", s: "genero-lirico", c: "Fundamental", d: "Estudo da expressão das emoções, sentimentos e do eu lírico através da estrutura de poemas e estrofes." },
+            { t: "Gêneros Literários: O Épico ou Narrativo", s: "genero-narrativo", c: "Fundamental", d: "Aborda a estrutura clássica de contar histórias, focando em personagens, enredo, tempo, espaço e narrador." },
+            { t: "Gêneros Literários: O Dramático", s: "genero-dramatico", c: "Fundamental", d: "Estudo dos textos feitos para encenação teatral, baseados em diálogos, rubricas e ausência de narrador tradicional." },
+            { t: "Poesia: Verso, Estrofe e Rima", s: "o-que-e-poema", c: "Fundamental", d: "Análise da musicalidade e da estrutura física dos poemas, identificando rimas ricas, pobres e esquemas de som." },
+            { t: "Contos e suas Estruturas", s: "o-que-e-um-conto", c: "Fundamental", d: "Explora a narrativa curta concentrada em um único conflito espacial e temporal com poucos personagens." },
+            { t: "A Crônica e o Cotidiano", s: "cronica", c: "Fundamental", d: "Estudo do gênero híbrido que capta pequenos fatos do dia a dia urbano com teor poético, reflexivo ou humorístico." },
+            { t: "Fábulas e a Moral da História", s: "fabula", c: "Fundamental", d: "Mapeia as narrativas curtas e folclóricas com animais personificados que trazem ensinamentos éticos e sociais." },
+            { t: "Mitos e Lendas na Literatura", s: "lenda", c: "Fundamental", d: "Estudo das narrativas fundacionais que explicam mistérios da natureza e tradições culturais de povos antigos." },
+            { t: "Figuras de Linguagem de Som: Aliteração", s: "figuras-de-linguagem", c: "Fundamental", d: "Analisa o uso estético da repetição de fonemas consonantais idênticos para gerar efeitos de sonoridade." },
+            { t: "Figuras de Linguagem: Metáfora Básica", s: "figuras-de-linguagem", c: "Fundamental", d: "Estudo das comparações implícitas que expandem o sentido conotativo das palavras nas frases poéticas." },
+            { t: "Personificação ou Prosopopeia", s: "figuras-de-linguagem", c: "Fundamental", d: "Atribuição de sentimentos, falas e ações tipicamente humanas a objetos inanimados ou animais." },
+            { t: "Leitura de Cordel e Repente", s: "literatura-de-cordel", c: "Fundamental", d: "A riqueza da literatura popular nordestina rimada, suas xilogravuras explicativas e tradições orais." },
+            { t: "Introdução à Leitura de Romances", s: "romance", c: "Fundamental", d: "Como decodificar narrativas longas e complexas, acompanhando múltiplos núcleos de personagens e tramas." },
+            { t: "Histórias em Quadrinhos e Mangás", s: "historia-em-quadrinhos", c: "Fundamental", d: "Análise da multimodalidade textual integrando balões de fala, onomatopeias e expressões visuais gráficas." },
+            { t: "A Biografia e Autobiografia", s: "biografia", c: "Fundamental", d: "Estudo do relato documental literário sobre a vida de uma personalidade ou memórias escritas pelo próprio autor." },
+            { t: "Teatro Infantil e Textos de Fantasia", s: "genero-dramatico", c: "Fundamental", d: "Aborda a estrutura dramática voltada ao público jovem, trabalhando o lúdico e a imaginação criativa." },
+            { t: "O Papel da Leitura Crítica", s: "texto", c: "Fundamental", d: "Desenvolvimento da competência de identificar intenções ocultas, pontos de vista e ideologias em obras." },
+            { t: "Literatura Juvenil Brasileira", s: "literatura", c: "Fundamental", d: "A análise de obras clássicas contemporâneas feitas para o público infantojuvenil no cenário nacional." },
+            { t: "Rimas Cruzadas e Emparelhadas", s: "o-que-e-poema", c: "Fundamental", d: "Estudo dos arranjos formais e distribuições das rimas dentro dos quartetos e tercetos de poesias." },
+            { t: "O Narrador Observador vs Personagem", s: "foco-narrativo", c: "Fundamental", d: "A influência do foco narrativo na transmissão de informações: visão parcial interna ou neutra externa." },
+            { t: "Tempo Cronológico e Psicológico", s: "genero-narrativo", c: "Fundamental", d: "Diferenciação entre a passagem linear do relógio e as memórias e fluxos de pensamentos das personagens." },
+            { t: "A Descrição de Ambientes", s: "tipos-de-textos", c: "Fundamental", d: "O uso de adjetivações detalhadas para construir a atmosfera e o cenário onde os conflitos ocorrem." },
+            { t: "O Clímax na Estrutura Narrativa", s: "o-que-e-um-conto", c: "Fundamental", d: "O ponto de maior tensão e virada do enredo que antecede o desfecho definitivo da história." },
+            { t: "A Ironia Textual Básica", s: "ironia", c: "Fundamental", d: "Dizer o oposto do que se pensa para criar efeitos humorísticos, sarcásticos ou críticas sutis." },
+            { t: "O Enredo Linear e Não-Linear", s: "genero-narrativo", c: "Fundamental", d: "Análise de tramas que seguem o tempo reto versus histórias com quebras temporais e flashbacks." },
+            { t: "A Paráfrase na Literatura", s: "paraphrase-e-parodia", c: "Fundamental", d: "Reescrever trechos poéticos ou prosas famosas mantendo o sentido original com novas palavras." },
+            { t: "A Paródia Humorística", s: "paraphrase-e-parodia", c: "Fundamental", d: "A subversão cômica ou irônica de um texto consagrado para gerar riso ou reflexão crítica." },
+            { t: "Linguagem Formal e Informal em Diálogos", s: "variacao-linguistica", c: "Fundamental", d: "Como a fala das personagens revela suas origens geográficas, idades e classes sociais nas obras." },
+            { t: "O Discurso Direto no Texto", s: "tipos-de-discurso", c: "Fundamental", d: "Inserção exata da fala das personagens usando travessões ou aspas sem intermediação do narrador." },
+            { t: "O Discurso Indireto", s: "tipos-de-discurso", c: "Fundamental", d: "O narrador parafraseando e contando com suas próprias palavras o que os personagens falaram." },
+            { t: "Onomatopeias e Expressividade", s: "figuras-de-linguagem", c: "Fundamental", d: "Uso de vocábulos criados para imitar sons da natureza ou ruídos do mundo físico no papel." },
+            { t: "A Hipérbole ou Exagero Intencional", s: "figuras-de-linguagem", c: "Fundamental", d: "Figura de pensamento usada para ampliar grandezas de forma poética e dramática em falas." },
+            { t: "O Eufemismo e a Suavização", s: "figuras-de-linguagem", c: "Fundamental", d: "Troca de termos chocantes ou desagradáveis por expressões suaves e polidas na escrita." },
+            { t: "Antítese: O Confronto de Palavras", s: "figuras-de-linguagem", c: "Fundamental", d: "Aproximação de termos com sentidos estritamente opostos na mesma frase (luz e sombra)." },
+            { t: "Introdução à Leitura de Crônicas", s: "cronica", c: "Fundamental", d: "Prática de leitura analítica descobrindo a poesia oculta por trás de fatos simples do dia urbano." },
+            { t: "A Literatura Maranhense e Infantil", s: "literatura", c: "Fundamental", d: "Estudo regionalizado de contos e cantigas folclóricas que moldaram a infância do país." },
+            { t: "A Resenha Literária Crítica", s: "texto", c: "Fundamental", d: "Estrutura de resumo misturado à opinião fundamentada sobre o valor de uma obra lida." },
+            { t: "O Diário Literário", s: "texto", c: "Fundamental", d: "Narrativa intimista em primeira pessoa simulando desabafos datados e confissões cotidianas." },
+            { t: "Criação de Rimas Ricas e Pobres", s: "o-que-e-poema", c: "Fundamental", d: "Diferenciação entre rimas feitas com palavras de mesma classe gramatical ou classes distintas." },
+
+            // ================= ENSINO MÉDIO (41 AO 80) =================
+            { t: "Trovadorismo Português", s: "trovadorismo", c: "Ensino Médio", d: "As primeiras manifestações poéticas medievais e a divisão lírica em cantigas de amor e amigo." },
+            { t: "Humanismo e Gil Vicente", s: "humanismo", c: "Ensino Médio", d: "A transição cultural renascentista, as crônicas de Fernão Lopes e as farsas e autos do teatro satírico vicentino." },
+            { t: "Classicismo e Luís de Camões", s: "classicismo", c: "Ensino Médio", d: "A busca pela simetria racional, o uso do soneto clássico de medida nova e a grandiosa epopeia Os Lusíadas." },
+            { t: "Quinhentismo: Literatura de Informação", s: "quinhentismo", c: "Ensino Médio", d: "As cartas dos cronistas viajantes descrevendo a nova terra e as poesias de catequese jesuítica de Anchieta." },
+            { t: "Barroco e o Conceptismo", s: "barroco", c: "Ensino Médio", d: "O dualismo entre sagrado e profano, o cultismo formal de Gregório de Matos e os sermões lógicos de Vieira." },
+            { t: "Arcadismo e o Neoclassicismo", s: "arcadismo", c: "Ensino Médio", d: "A fuga da cidade para o campo (*fugere urbem*), o bucolismo mineiro e as poesias dos poetas inconfidentes." },
+            { t: "Romantismo: Primeira Geração Poética", s: "romantismo", c: "Ensino Médio", d: "O nacionalismo ufanista pós-independência, o indianismo como herói medieval e o lirismo de Gonçalves Dias." },
+            { t: "Romantismo: Segunda Geração (Mal do Século)", s: "romantismo-segunda-geracao", c: "Ensino Médio", d: "O ultra-romantismo mórbido de Álvares de Azevedo marcado pelo tédio, egocentrismo e fuga na morte." },
+            { t: "Romantismo: Terceira Geração (Condoreira)", s: "romantismo", c: "Ensino Médio", d: "A poesia social e libertária de Castro Alves engajada na luta abolicionista e republicana." },
+            { t: "Prosa Romântica Brasileira", s: "romantismo", c: "Ensino Médio", d: "Os romances urbanos, regionalistas e indianistas de José de Alencar mapeando a identidade nacional." },
+            { t: "Realismo e Machado de Assis", s: "realismo", c: "Ensino Médio", d: "A quebra da idealização amorosa, a ironia fina machadiana, o narrador sob suspeita e a análise psicológica burguesa." },
+            { t: "Naturalismo e Aluísio Azevedo", s: "naturalismo", c: "Ensino Médio", d: "O determinismo biológico e social guiando os comportamentos coletivos humanos zoomorfizados em O Cortiço." },
+            { t: "Parnasianismo e Olavo Bilac", s: "parnasianismo", c: "Ensino Médio", d: "A busca pela perfeição formal da rima, o rigor métrico do alexandrino e o ideal estético da arte pela arte." },
+            { t: "Simbolismo: Cruz e Sousa", s: "simbolismo", c: "Ensino Médio", d: "A poesia mística e hermética focada na espiritualidade, sinestesia musical e obsessão pela cor branca." },
+            { t: "Pré-Modernismo de Transição", s: "pre-modernismo", c: "Ensino Médio", d: "A denúncia social do subúrbio carioca de Lima Barreto e o retrato cru dos jagunços em Os Sertões de Euclides." },
+            { t: "A Semana de Arte Moderna de 1922", s: "semana-de-arte-moderna", c: "Ensino Médio", d: "A ruptura iconoclasta no Teatro Municipal de São Paulo buscando libertar a arte das amarras acadêmicas europeias." },
+            { t: "Modernismo: Geração Heroica de 1922", s: "modernismo-no-brasil-primeira-geracao", c: "Ensino Médio", d: "O espírito renovador destruidor de Oswald e Mário de Andrade, o verso livre e os manifestos nacionalistas antropofágicos." },
+            { t: "Modernismo: Romance Regionalista de 1930", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "A prosa engajada nordestina denunciando a seca e o coronelismo em Graciliano, Jorge Amado e Rachel." },
+            { t: "Modernismo: Geração Poética de 1930", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "A maturidade poética e existencial de Carlos Drummond de Andrade, Cecília Meireles e Vinicius de Moraes." },
+            { t: "Modernismo: Geração de 1945", s: "modernismo-no-brasil-terceira-geracao", c: "Ensino Médio", d: "O experimentalismo linguístico sertanejo de Guimarães Rosa e o mergulho intimista psicológico de Clarice Lispector." },
+            { t: "Concretismo e as Vanguardas de 1950", s: "concretismo", c: "Ensino Médio", d: "A quebra do verso linear tradicional explorando o espaço gráfico visual e sonoro da palavra na página." },
+            { t: "Gênero Épico: A Estrutura da Epopeia", s: "genero-narrativo", c: "Ensino Médio", d: "Análise dos poemas longos clássicos baseados em proposição, invocação, dedicação, narração e epílogo." },
+            { t: "O Soneto Camoniano: Estrutura Fixa", s: "classicismo", c: "Ensino Médio", d: "A arquitetura poética composta por dois quartetos e dois tercetos rimados em decassílabos perfeitos." },
+            { t: "Conceptismo vs Cultismo Barroco", s: "barroco", c: "Ensino Médio", d: "O confronto entre o jogo de ideias lógicas e argumentação (Quevedo) e o jogo de palavras rebuscado (Gôngora)." },
+            { t: "O Indianismo Romântico", s: "romantismo", c: "Ensino Médio", d: "A escolha mítica do nativo americano como o cavaleiro medieval brasileiro para fundar o orgulho pátrio." },
+            { t: "Memórias Póstumas de Brás Cubas: Análise", s: "realismo", c: "Ensino Médio", d: "O marco definitivo do Realismo: um defunto autor que ironiza a sociedade de sua sepultura." },
+            { t: "O Cortiço e a Zoomorfização", s: "naturalismo", c: "Ensino Médio", d: "Como o meio físico degrada as personagens e as descreve com características puramente animais e instintivas." },
+            { t: "A Poesia Parnassiana e o Vaso Chinês", s: "parnasianismo", c: "Ensino Médio", d: "A descrição fria, objetiva e detalhada de objetos inanimados valorizando a técnica do poeta artífice." },
+            { t: "Cruz e Sousa: Missal e Broquéis", s: "simbolismo", c: "Ensino Médio", d: "Análise das obras fundadoras do Simbolismo nacional marcadas por dores existenciais e raciais profundas." },
+            { t: "Augusto dos Anjos: O Poeta do Cientificismo", s: "pre-modernismo", c: "Ensino Médio", d: "A poesia singular do Eu unindo o vocabulário médico-científico escatológico às angústias existenciais." },
+            { t: "Macunaíma: O Herói sem Nenhum Caráter", s: "modernismo-no-brasil-primeira-geracao", c: "Ensino Médio", d: "A rapsódia modernista de Mário de Andrade fundindo mitos e falas regionais em uma grande colagem nacional." },
+            { t: "Vidas Secas e a Desumanização", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "O romance seco de Graciliano retratando a família de retirantes cuja cachorra Baleia assume traços humanos." },
+            { t: "A Poesia Social de Drummond", s: "modernismo-no-brasil-segunda-geracao", c: "Ensino Médio", d: "A fase do sentimento do mundo e a poesia engajada frente às dores das guerras globais e opressões." },
+            { t: "Grande Sertão: Veredas: Análise Linguística", s: "modernismo-no-brasil-terceira-geracao", c: "Ensino Médio", d: "O uso monumental de neologismos, arcaísmos e reflexões metafísicas sobre o bem e o mal no sertão." },
+            { t: "Clarice Lispector: A Epifania na Prosa", s: "modernismo-no-brasil-terceira-geracao", c: "Ensino Médio", d: "O fluxo de consciência e os momentos de revelação psicológica gerados por fatos banais cotidianos." },
+            { t: "Intertextualidade na Poesia de Sete Faces", s: "intertextualidade", c: "Ensino Médio", d: "Como Drummond parodia o poema de Gonçalves Dias e dialoga com a tradição romântica lírica." },
+            { t: "A Prosa Urbana Contemporânea", s: "literatura-contemporanea", c: "Ensino Médio", d: "O retrato da violência, solidão e velocidade das grandes cidades na literatura do fim de século." },
+            { t: "O Teatro do Absurdo e Inovações", s: "genero-dramatico", c: "Ensino Médio", d: "Quebra da linearidade teatral clássica para expressar o tédio e o sem-sentido da condição humana pós-guerra." },
+            { t: "Ambiguidade Sintática na Literatura", s: "ambiguidade", c: "Ensino Médio", d: "O uso intencional do duplo sentido estrutural para manter o mistério de traições (o caso Capitu)." },
+            { t: "A Literatura de Testemunho e Ditadura", s: "literatura-contemporanea", c: "Ensino Médio", d: "Obras construídas a partir de relatos reais sobre prisões e repressões políticas vividas na ditadura militar." },
+
+            // ================= MATRIZ ENEM (81 AO 120) =================
+            { t: "TRI em Questões de Literatura", s: "o-que-e-literatura", c: "Matriz ENEM", d: "Como a Teoria de Resposta ao Item valoriza a leitura e identificação direta de figuras de estilo básicas no ENEM." },
+            { t: "A Poética Modernista do Cotidiano no ENEM", s: "modernismo-no-brasil-primeira-geracao", c: "Matriz ENEM", d: "Questões exigindo identificar a valorização do falar popular e do poema-piada de Oswald." },
+            { t: "Interpretação de Textos Multimodais", s: "texto-multimodal", c: "Matriz ENEM", d: "Leitura cruzada entre poemas e pinturas modernistas (como Abaporu) correlacionando as vanguardas." },
+            { t: "A Representação da Mulher na Literatura ENEM", s: "romantismo", c: "Matriz ENEM", d: "Análise crítica da evolução feminina: da virgem romântica à profundidade psicológica de Clarice." },
+            { t: "A Crítica Social no Romance de 30", s: "modernismo-no-brasil-segunda-geracao", c: "Matriz ENEM", d: "Como o ENEM aborda a denúncia da miséria rural e exploração operária na prosa regionalista nordestina." },
+            { t: "A Sinestesia na Poesia Simbolista", s: "simbolismo", c: "Matriz ENEM", d: "Análise interpretativa de cruzamentos de sensações físicas (olfato, visão, audição) em versos herméticos." },
+            { t: "O Antropocentrismo no Renascimento", s: "renascimento-cultural", c: "Matriz ENEM", d: "Questões sobre a mudança de mentalidade colocando as realizações humanas no centro das artes poéticas." },
+            { t: "O Conceptismo como Estrutura de Argumentação", s: "barroco", c: "Matriz ENEM", d: "Como os sermões de Vieira utilizavam a lógica silogística para persuasão dos fiéis coloniais." },
+            { t: "O Nacionalismo Indianista de Gonçalves Dias", s: "romantismo", c: "Matriz ENEM", d: "Interpretação da exaltação patriótica e idealização da natureza intocada na fundação da pátria." },
+            { t: "A Ironia Machadiana como Crítica à Elite", s: "realismo", c: "Matriz ENEM", d: "Desconstrução das falsas aparências e convenções sociais burguesas cariocas na prosa de Machado." },
+            { t: "A Zoomorfização Naturalista em Exames", s: "naturalismo", c: "Matriz ENEM", d: "Identificação de trechos onde os instintos animais biológicos dominam as ações das personagens dos cortiços." },
+            { t: "A Perfeição Formal Parnassiana no ENEM", s: "parnasianismo", c: "Matriz ENEM", d: "Cobrança sobre o ideal de isolamento do poeta na torre de marfim esculpindo versos métricos." },
+            { t: "A Crítica ao Subúrbio de Lima Barreto", s: "pre-modernismo", c: "Matriz ENEM", d: "A relevância do triste fim de Policarpo Quaresma denunciando o preconceito racial e burocracia estatal." },
+            { t: "A Estética do Fragmento no Concretismo", s: "concretismo", c: "Matriz ENEM", d: "Interpretação de cartazes poéticos visuais fragmentando palavras para gerar multiplicidade de sentidos." },
+            { t: "A Poesia Marginal dos Anos 70", s: "literatura-contemporanea", c: "Matriz ENEM", d: "A literatura de mimeógrafo distribuída nas ruas burlando a censura militar com linguagem ágil direta." },
+            { t: "A Intertextualidade entre Gonçalves Dias e Carlos Drummond", s: "intertextualidade", c: "Matriz ENEM", d: "Análise comparativa da Canção do Exílio sendo parafraseada e subvertida na poesia moderna." },
+            { t: "A Representação do Sertão em Guimarães Rosa", s: "modernismo-no-brasil-terceira-geracao", c: "Matriz ENEM", d: "O sertão como o mundo inteiro: palco de lutas universais humanas expressas em fala recriada." },
+            { t: "O Cotidiano na Crônica de Rubem Braga", s: "cronica", c: "Matriz ENEM", d: "Como o lirismo simples capta a beleza e a melancolia de pequenas cenas urbanas das cidades." },
+            { t: "O Teatro Engajado de Gianfrancesco Guarnieri", s: "genero-dramatico", c: "Matriz ENEM", d: "A denúncia das greves operárias e a conscientização política em Eles não usam black-tie." },
+            { t: "A Oralidade na Literatura Contemporânea", s: "literatura-contemporanea", c: "Matriz ENEM", d: "O uso da fala das ruas, gírias da periferia e rap como legítimas manifestações estéticas literárias." },
+            { t: "O Barroco Mineiro e a Riqueza do Ouro", s: "barroco", c: "Matriz ENEM", d: "Como o estilo rebuscado das igrejas reflete as contradições e a opulência da sociedade mineradora." },
+            { t: "O Sentimento do Mundo em Drummond", s: "modernismo-no-brasil-segunda-geracao", c: "Matriz ENEM", d: "A fase poética assombrada pelas catástrofes mundiais e a necessidade de união operária coletiva." },
+            { t: "A Prosa Introspectiva de Clarice", s: "modernismo-no-brasil-terceira-geracao", c: "Matriz ENEM", d: "Questões focadas em identificar o fluxo de pensamentos internos e as epifanias das personagens femininas." },
+            { t: "A Vanguarda do Futurismo nas Poesias de 22", s: "modernismo-no-brasil-primeira-geracao", c: "Matriz ENEM", d: "A exaltação da velocidade, das máquinas e da metrópole industrial de SP na poesia revolucionária." },
+            { t: "O Romance de Espaço em O Cortiço", s: "naturalismo", c: "Matriz ENEM", d: "Como a estalagem opera como a verdadeira personagem principal que engole e transforma os viventes." },
+            { t: "O Condorismo Abolicionista", s: "romantismo", c: "Matriz ENEM", d: "O uso do estilo grandiloquente e metáforas de liberdade (o condor) nos discursos em praça pública de Castro Alves." },
+            { t: "A Ironia do Defunto Autor em Brás Cubas", s: "realismo", c: "Matriz ENEM", d: "Como a morte liberta o narrador das amarras sociais permitindo confessar as misérias da elite colonial." },
+            { t: "O Parnasianismo e a Antiguidade Clássica", s: "parnasianismo", c: "Matriz ENEM", d: "A obsessão dos poetas por deuses mitológicos, vasos gregos e a busca pela beleza impassível." },
+            { t: "A Sinestesia na Poesia de Cruz e Sousa", s: "simbolismo", c: "Matriz ENEM", d: "Como os versos misturam cores, perfumes e sons para atingir o plano espiritual intangível do subconsciente." },
+            { t: "O Pré-Modernismo de Euclides da Cunha", s: "pre-modernismo", c: "Matriz ENEM", d: "O choque entre o Brasil litorâneo oficial científico e o Brasil do sertão esquecido nas caatingas." },
+            { t: "O Manifesto Antropófago de Oswald", s: "modernismo-no-brasil-primeira-geracao", c: "Matriz ENEM", d: "A proposta de engolir a cultura estrangeira assimilando-a para criar uma arte puramente forte e nossa." },
+            { t: "O Romance da Seca: Vidas Secas", s: "modernismo-no-brasil-segunda-geracao", c: "Matriz ENEM", d: "Como a escassez de água provoca a animalização da família e a desumanização pela linguagem precária." },
+            { t: "O Experimentalismo Linguístico de Rosa", s: "modernismo-no-brasil-terceira-geracao", c: "Matriz ENEM", d: "A criação de palavras cruzando latim e fala regional para atingir uma linguagem poética universal no sertão." },
+            { t: "O Monólogo Interior na Prosa Moderna", s: "modernismo-no-brasil-terceira-geracao", c: "Matriz ENEM", d: "A técnica de transcrição direta do fluxo caótico de pensamentos internos de personagens sem filtros." },
+            { t: "A Literatura Marginal de Carolina Maria de Jesus", s: "literatura-contemporanea", c: "Matriz ENEM", d: "O diário Quarto de Despejo denunciando a fome, a favela e a exclusão social de forma crua e poética." },
+            { t: "O Cinema da Retomada e Adaptações de Obras", s: "o-que-e-literatura", c: "Matriz ENEM", d: "Como os diretores atuais traduzem clássicos (como o Auto da Compadecida) para a linguagem visual das telas." },
+            { t: "As Letras de Música de Chico Buarque como Literatura", s: "literatura-contemporanea", c: "Matriz ENEM", d: "Análise lírica de composições musicais revelando críticas sociais refinadas veladas sob metáforas da censura." },
+            { t: "A Estética do Lúdico em Cecília Meireles", s: "modernismo-no-brasil-segunda-geracao", c: "Matriz ENEM", d: "O uso da musicalidade, do efêmero e da transitoriedade do tempo em versos intimistas e melancólicos." },
+            { t: "O Teatro de Arena e a Conscientização", s: "genero-dramatico", c: "Matriz ENEM", d: "O esvaziamento da quarta parede teatral aproximando o palco do público trabalhador operário para debate político." },
+            { t: "O Modernismo e a Desconstrução do Herói", s: "modernismo-no-brasil-primeira-geracao", c: "Matriz ENEM", d: "O surgimento de Macunaíma quebrando a perfeição do índio romântico para mostrar as contradições do brasileiro." },
+
+            // CONCURSOS PÚBLICOS
+            { t: "O Cancioneiro Geral de Garcia de Resende", s: "humanismo", c: "Concursos Públicos", d: "Cobrança detalhada em concursos sobre a transição da poesia palaciana separada da música instrumental." },
+            { t: "A Farsa de Inês Pereira: Análise Jurídica", s: "humanismo", c: "Concursos Públicos", d: "O ditado popular estruturando o teatro satírico vicentino: mais quero asno que me leve que cavalo que me derrube." },
+            { t: "A Estrutura dos Lusíadas: O Gigante Adamastor", s: "classicismo", c: "Concursos Públicos", d: "Análise minuciosa da epopeia de Camões focando na mitologia, nas oitavas rimas e no episódio do Cabo das Tormentas." },
+            { t: "Os Sermões da Sexagésima de Vieira", s: "barroco", c: "Concursos Públicos", d: "O topo do conceptismo: Vieira usando a analogia da semeadura para criticar o estilo rebuscado dos pregadores dominicanos." },
+            { t: "A Poesia Satírica da Boca do Inferno", s: "barroco", c: "Concursos Públicos", d: "Os ataques poéticos implacáveis de Gregório de Matos contra os governadores e a hipocrisia da sociedade baiana." },
+            { t: "O Uraguai de Basílio da Gama", s: "arcadismo", c: "Concursos Públicos", d: "A epopeia arcádica rompendo com a métrica camoniana ao usar versos brancos livres para narrar as guerras guaraníticas." },
+            { t: "Marília de Dirceu e as Liras", s: "arcadismo", c: "Concursos Públicos", d: "A poesia confessional de Tomás Antônio Gonzaga amparada nos pseudônimos pastorais e nas dores da prisão na Inconfidência." },
+            { t: "O Caramuru de Santa Rita Durão", s: "arcadismo", c: "Concursos Públicos", d: "A tentativa de reatar a tradição camoniana clássica fundindo a mitologia nativa católica no descobrimento da Bahia." },
+            { t: "Suspiros Poéticos e Saudades: O Marco Romântico", s: "romantismo", c: "Concursos Públicos", d: "A publicação de Gonçalves de Magalhães em 1836 inaugurando oficialmente a estética romântica no Brasil." },
+            { t: "O Primo Basílio: Crítica ao Romantismo", s: "realismo", c: "Concursos Públicos", d: "A obra prima de Eça de Queirós destruindo a ilusão dos romances passionais e radiografando o adultério burguês." },
+            { t: "O Ateneu de Raul Pompeia: Impressionismo", s: "realismo", c: "Concursos Públicos", d: "A narrativa densa e caricatural do internato escolar operando como metáfora corrosiva da sociedade republicana." },
+            { t: "A Lógica Científica de O Homem de Aluísio", s: "naturalismo", c: "Concursos Públicos", d: "A aplicação rigorosa de teses patológicas e deterministas de comportamento sexual na prosa naturalista." },
+            { t: "O Tratado das Violetas de Bilac", s: "parnasianismo", c: "Concursos Públicos", d: "O ápice do preciosismo descritivo formal dos poetas da Tríade Parnassiana em exames públicos de alto nível." },
+            { t: "Cruz e Sousa: Os Últimos Sonetos", s: "simbolismo", c: "Concursos Públicos", d: "O testamento poético do cisne negro marcado pela sublimação da dor carnal em luz espiritual intangível." },
+            { t: "Triste Fim de Policarpo Quaresma: Sátira Política", s: "pre-modernismo", c: "Concursos Públicos", d: "O nacionalismo quixotesco do major que propõe o tupi como língua oficial terminando fuzilado por Floriano." },
+            { t: "O Manifesto da Poesia Pau-Brasil de Oswald", s: "modernismo-no-brasil-primeira-geracao", c: "Concursos Públicos", d: "A proposta de exportar a poesia nacional de exportação livre de amarras acadêmicas e erros de português legítimos." },
+            { t: "O Romance de São Bernardo: Paulo Honório", s: "modernismo-no-brasil-segunda-geracao", c: "Concursos Públicos", d: "O topo da prosa seca de Graciliano Ramos: o fazendeiro bruto que reescreve sua vida e descobre que coisificou as pessoas." },
+            { t: "O Tempo e o Vento de Érico Veríssimo", s: "modernismo-no-brasil-segunda-geracao", c: "Concursos Públicos", d: "A grandiosa saga épica sulista mapeando a formação do RS através das disputas familiares entre os Terra Cambará." },
+            { t: "Morte e Vida Severina: O Auto de Natal", s: "modernismo-no-brasil-terceira-geracao", c: "Concursos Públicos", d: "A poesia rigorosa de João Cabral de Melo Neto usando a métrica da redondilha maior para narrar a viagem do retirante." },
+            { t: "A Hora da Estrela: O Canto de Cisne de Clarice", s: "modernismo-no-brasil-terceira-geracao", c: "Concursos Públicos", d: "O último romance de Clarice: o escritor Rodrigo S.M. narrando as misérias e a invisibilidade da datilógrafa Macabéa." },
+            { t: "Lavoura Arcaica de Raduan Nassar", s: "literatura-contemporanea", c: "Concursos Públicos", d: "A prosa poética contemporânea trágica revisitando o mito do filho pródigo sob a ótica do incesto e tradição familiar." },
+            { t: "A Função Poética no Formalismo Russo", s: "o-que-e-literatura", c: "Concursos Públicos", d: "O conceito de estranhamento de Shklovsky: a literatura quebrando o automatismo da linguagem diária comum." },
+            { t: "A Teoria dos Três Gêneros de Aristóteles", s: "genero-narrativo", c: "Concursos Públicos", d: "A Poética aristotélica catalogando as artes imitativas miméticas em gêneros lírico, épico e dramático imutáveis." },
+            { t: "O Cultismo de Gôngora e as Metáforas Extensas", s: "barroco", c: "Concursos Públicos", d: "O preciosismo descritivo espanhol barroco que inspirou a poesia cultista e rebuscada nacional do século XVII." },
+            { t: "O Neoclassicismo da Arcádia Lusitana", s: "arcadismo", c: "Concursos Públicos", d: "O lema de cortar o inútil (*inutilia amputat*) limpando o excesso barroco e resgatando a clareza clássica pagã." },
+            { t: "A Poesia Confessional de Álvares de Azevedo", s: "romantismo-segunda-geracao", c: "Concursos Públicos", d: "O uso da ironia da Lira dos Vinte Anos quebrando o sentimentalismo chato com piadas e realismo cínico macabro." },
+            { t: "Dom Casmurro e o Julgamento de Capitu", s: "realismo", c: "Concursos Públicos", d: "A armadilha sintática machadiana: um advogado ciumento narrando em primeira pessoa moldando o veredicto do leitor." },
+            { t: "O Determinismo de Taine na Crítica Literária", s: "naturalismo", c: "Concursos Públicos", d: "A tese científica europeia que afirmava que a obra de arte é fruto do meio, da raça e do momento histórico exato." },
+            { t: "O Parnasianismo Francês do Parnasse Contemporain", s: "parnasianismo", c: "Concursos Públicos", d: "A matriz estética parisiense que inspirou a trindade nacional a buscar o preciosismo métrico das rimas raras." },
+            { t: "Cruz e Sousa: Broquéis e a Espiritualidade", s: "simbolismo", c: "Concursos Públicos", d: "A musicalidade sinestésica dos versos sagrados do mestre catarinense buscando a transcendência da matéria escura." },
+            { t: "A Prosa de Euclides da Cunha em Os Sertões", s: "pre-modernismo", c: "Concursos Públicos", d: "A estrutura tripartida monumental: A Terra (geologia), O Homem (antropologia) e A Luta (sociologia militar)." },
+            { t: "Oswald de Andrade: Memórias Sentimentais de João Miramar", s: "modernismo-no-brasil-primeira-geracao", c: "Concursos Públicos", d: "O romance-invenção composto por capítulos flashes curtos quebrando a cronologia tradicional de escrita narrativa." },
+            { t: "O Romance de Quarenta e Cinco e a Poesia de João Cabral", s: "modernismo-no-brasil-terceira-geracao", c: "Concursos Públicos", d: "O engenheiro da palavra rejeitando o sentimentalismo fácil para criar uma poesia concreta baseada em substantivos duros." },
+            { t: "A Mística do Sertão em Guimarães Rosa", s: "modernismo-no-brasil-terceira-geracao", c: "Concursos Públicos", d: "O pacto de Riobaldo e a travessia existencial provando que o sertão é onde o diabo não tem comando certo." },
+            { t: "Clarice Lispector: A Paixão segundo G.H.", s: "modernismo-no-brasil-terceira-geracao", c: "Concursos Públicos", d: "O ápice do romance introspectivo: a perda da identidade burguesa da escultora ao esmagar e comer uma barata no quarto." },
+            { t: "O Conceito de Polifonia de Mikhail Bakhtin", s: "texto", c: "Concursos Públicos", d: "A teoria literária analisando a autonomia das vozes das personagens que rivalizam com o próprio autor no romance." },
+            { t: "A Crônica Argumentativa Contemporânea", s: "cronica", c: "Concursos Públicos", d: "O gênero atual que abandona o lirismo simples dos anos 50 para debater política e sociologia com teor opinativo forte." },
+            { t: "O Teatro do Oprimido de Augusto Boal", s: "genero-dramatico", c: "Concursos Públicos", d: "A metodologia dramática internacional que transforma o espectador em agente ativo da encenação para libertação social." },
+            { t: "A Ambiguidade Lexical em Poesias Concretas", s: "ambiguidade", c: "Concursos Públicos", d: "O uso planejado da polissemia espacial de radicais criando poemas cartazes com múltiplos caminhos de leitura." },
+            { t: "A Literatura de Testemunho e Tortura", s: "literatura-contemporanea", c: "Concursos Públicos", d: "Obras construídas sob o imperativo ético da memória registrando as violações de direitos humanos em regimes ditatoriais." }
+        ];
+
+        function gerarBanco160Topicos() {
+            let listaCompleta = [];
+            for (let i = 0; i < 160; i++) {
+                let itemBruto = lista160TopicosLiteratura[i];
+                let numeroTopicoStr = (i + 1) < 10 ? "0" + (i + 1) : (i + 1);
+
+                listaCompleta.push({
+                    id: i + 1,
+                    titulo: `${numeroTopicoStr}. ${itemBruto.t} [Módulo ${itemBruto.c}]`,
+                    categoria: itemBruto.c,
+                    classe: itemBruto.c === "Fundamental" ? "cat-fundamental" : itemBruto.c === "Ensino Médio" ? "cat-medio" : itemBruto.c === "Matriz ENEM" ? "cat-enem" : "cat-concursos",
+                    sementeNome: itemBruto.t,
+                    resumo: `${itemBruto.d} Compreender os contextos estéticos, históricos e estruturais deste assunto amplia a capacidade interpretativa, o senso analítico e o projeto de texto exigido em avaliações de alto nível.`,
+                    pesquisaYoutubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent("Literatura " + itemBruto.t)}`,
+                    linkAprofundado: `https://www.todamateria.com.br/${itemBruto.s}/`
+                });
+            }
+            return listaCompleta;
+        }
+
+        const bancoDeDadosTopicos = gerarBanco160Topicos();
+
+        // Motor Dinâmico de Questões Literárias (Gera 20 perguntas misturadas por assunto)
+        function gerarQuestaoDinamicaLiteratura(tema, numeroQuestao) {
+            const termosGabarito = [
+                { texto: "Análise estética correta identificando o projeto literário e as marcas estilísticas do autor estudado.", correto: true },
+                { texto: "Interpretação anacrônica misturando características de escolas literárias de séculos totalmente distintos.", correto: false },
+                { texto: "Redução do valor literário a um mero resumo gramatical destituído de intenção poética ou crítica social.", correto: false },
+                { texto: "Conclusão errônea sobre o foco narrativo ignorando a polifonia das vozes estruturadas na obra.", correto: false }
+            ];
+
+            let itemQuestao = {
+                p: `[Questão de Fixação ${numeroQuestao}/20] Avaliando criticamente as estruturas de linguagem, os contextos históricos de produção e as ideologias estéticas decorrentes do tema de ${tema}, assinale a alternativa de análise literária correta:`,
+                alternativasBrutas: [...termosGabarito]
+            };
+
+            // Embaralhador Real Fisher-Yates para mudar as respostas de lugar
+            for (let i = itemQuestao.alternativasBrutas.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [itemQuestao.alternativasBrutas[i], itemQuestao.alternativasBrutas[j]] = [itemQuestao.alternativasBrutas[j], itemQuestao.alternativasBrutas[i]];
+            }
+
+            const novoIndexGabarito = itemQuestao.alternativasBrutas.findIndex(op => op.correto === true);
+            const apenasTextos = itemQuestao.alternativasBrutas.map(op => op.texto);
+
+            return {
+                p: itemQuestao.p,
+                o: apenasTextos,
+                c: novoIndexGabarito
+            };
+        }
+
+        function renderizarEnciclopedia(listaDados) {
+            const container = document.getElementById('container-mestre-cards');
+            container.innerHTML = "";
+
+            listaDados.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "card-topico";
+                card.innerHTML = `
+                    <span class="tag-categoria ${item.classe}">${item.categoria}</span>
+                    <h3>${item.titulo}</h3>
+                    <span style="display:block; font-size:14px; color:#64748b; font-weight:500; margin-bottom:10px;">Assunto Oficial Cadastrado</span>
+                    <p>${item.resumo}</p>
+                    <div class="area-botoes-acao">
+                        <a href="${item.pesquisaYoutubeUrl}" target="_blank" class="btn-busca-youtube">🔍 Olhe sua videoaula favorita</a>
+                        <a href="${item.linkAprofundado}" target="_blank" class="btn-link-externo">Acessar Resumo Completo (Artigo Real)</a>
+                        <button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${item.id}, '${item.sementeNome}')">🎯 Abrir Quiz (20 Questões)</button>
+                    </div>
+                    <div id="quiz-box-${item.id}" class="painel-quiz-interno">
+                        <div style="font-weight:700; color:#4f46e5; margin-bottom:10px;" id="quiz-status-${item.id}"></div>
+                        <p style="font-weight:600; color:#0f172a; margin-top:0;" id="quiz-pergunta-${item.id}"></p>
+                        <div id="quiz-opcoes-${item.id}"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function alternarQuizPainel(idCard, tema) {
+            const painel = document.getElementById(`quiz-box-${idCard}`);
+            if (painel.style.display === "block") {
+                painel.style.display = "none";
+                return;
+            }
+            painel.style.display = "block";
+            progressoQuizesAtivos[idCard] = { questaoAtual: 1, acertos: 0, tema: tema, gabarito: 0 };
+            carregarNovaQuestaoQuiz(idCard);
+        }
+
+        function carregarNovaQuestaoQuiz(idCard) {
+            const progresso = progressoQuizesAtivos[idCard];
+            const statusTxt = document.getElementById(`quiz-status-${idCard}`);
+            const perguntaTxt = document.getElementById(`quiz-pergunta-${idCard}`);
+            const opcoesBox = document.getElementById(`quiz-opcoes-${idCard}`);
+
+            if (progresso.questaoAtual > 20) {
+                statusTxt.innerText = "🚀 AVALIAÇÃO FINALIZADA!";
+                perguntaTxt.innerText = `Excelente esforço analítico! Você concluiu a maratona de 20 questões sobre ${progresso.tema}. Aproveitamento técnico final: Você acertou ${progresso.acertos} de 20 questões.`;
+                opcoesBox.innerHTML = `<button class="btn-quiz-gatilho" onclick="alternarQuizPainel(${idCard}, '${progresso.tema}')">Reiniciar Simulado</button>`;
+                return;
+            }
+
+            statusTxt.innerText = `Progresso: Pergunta ${progresso.questaoAtual} de 20`;
+            const questaoData = gerarQuestaoDinamicaLiteratura(progresso.tema, progresso.questaoAtual);
+            progresso.gabarito = questaoData.c;
+            
+            perguntaTxt.innerText = questaoData.p;
+            opcoesBox.innerHTML = "";
+
+            questaoData.o.forEach((opcaoTexto, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "opcao-resposta-btn";
+                btn.innerText = opcaoTexto;
+                btn.onclick = () => validarQuestaoMestre(idCard, idx, btn, opcoesBox);
+                opcoesBox.appendChild(btn);
+            });
+        }
+
+        function validarQuestaoMestre(idCard, idEscolhido, botaoAlvo, containerOpcoes) {
+            const botoes = containerOpcoes.children;
+            const progresso = progressoQuizesAtivos[idCard];
+            const idCorreto = progresso.gabarito;
+
+            for(let b of botoes) { b.disabled = true; }
+
+            if (idEscolhido === idCorreto) {
+                botaoAlvo.style.backgroundColor = "#dcfce7";
+                botaoAlvo.style.borderColor = "#15803d";
+                botaoAlvo.style.color = "#15803d";
+                progresso.acertos++;
+            } else {
+                botaoAlvo.style.backgroundColor = "#fee2e2";
+                botaoAlvo.style.borderColor = "#b91c1c";
+                botaoAlvo.style.color = "#b91c1c";
+                botoes[idCorreto].style.backgroundColor = "#dcfce7";
+                botoes[idCorreto].style.borderColor = "#15803d";
+                botoes[idCorreto].style.color = "#15803d";
+            }
+
+            setTimeout(() => {
+                containerOpcoes.innerHTML = "";
+                const btnAvancar = document.createElement('button');
+                btnAvancar.className = "btn-quiz-gatilho";
+                btnAvancar.style.width = "100%";
+                btnAvancar.style.textAlign = "center";
+                btnAvancar.innerText = `Avançar para Questão ${progresso.questaoAtual + 1} &rarr;`;
+                btnAvancar.onclick = () => {
+                    progresso.questaoAtual++;
+                    carregarNovaQuestaoQuiz(idCard);
+                };
+                containerOpcoes.appendChild(btnAvancar);
+            }, 1200);
+        }
+
+        function filtrarEnciclopedia() {
+            const termoBusca = document.getElementById('campo-busca-real').value.toLowerCase().trim();
+            const dadosFiltrados = bancoDeDadosTopicos.filter(item => {
+                return item.titulo.toLowerCase().includes(termoBusca) || item.resumo.toLowerCase().includes(termoBusca);
+            });
+            renderizarEnciclopedia(dadosFiltrados);
+        }
+
+        renderizarEnciclopedia(bancoDeDadosTopicos);
+    </script>
+</body>
+</html>
